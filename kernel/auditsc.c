@@ -2252,12 +2252,12 @@ int audit_signal_info(int sig, struct task_struct *t)
 	if ((audit_pid && t->tgid == audit_pid) &&
 	    (sig == SIGTERM || sig == SIGHUP ||
 	     sig == SIGUSR1 || sig == SIGUSR2)) {
-		audit_sig_pid = task_tgid_nr(tsk);
-		if (uid_valid(tsk->loginuid))
-			audit_sig_uid = tsk->loginuid;
+		audit_sig_pid = task_tgid_nr(t);
+		if (uid_valid(t->loginuid))
+			audit_sig_uid = t->loginuid;
 		else
 			audit_sig_uid = uid;
-		security_task_getsecid(tsk, &audit_sig_sid);
+		security_task_getsecid(t, &audit_sig_sid);
 	}
 
 	if (!audit_signals || audit_dummy_context())

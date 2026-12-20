@@ -2361,7 +2361,7 @@ static int tg_set_max_inflights(struct cgroup_subsys_state *css,
         blkcg->max_inflights = max_inflights;
 
         rcu_read_lock();
-        css_task_iter_start(css, &it);
+        css_task_iter_start(css, 0, &it);
         while ((task = css_task_iter_next(&it))) {
                 if (!task->mm)
                         continue;
@@ -2456,7 +2456,7 @@ skip_check:
 
         rcu_read_lock();
 
-        css_task_iter_start(css, &it);
+        css_task_iter_start(css, 0, &it);
         while ((task = css_task_iter_next(&it))) {
                 if (task_sleep_on_throtl(task))
                         wake_up_process(task);

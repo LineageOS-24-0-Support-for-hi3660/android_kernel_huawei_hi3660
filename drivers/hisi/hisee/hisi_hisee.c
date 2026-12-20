@@ -954,7 +954,7 @@ static ssize_t hisee_powerctrl_show(struct device *dev, struct device_attribute 
 		break;
 	default:
 		pr_err("%s(): invalid powerctrl status\n", __func__);
-		strncpy(buf, "0", sizeof("0"));
+		strcpy(buf, "0");
 		return strlen(buf);
 	}
 	/*save error no in the buf of user.*/
@@ -1086,7 +1086,7 @@ static ssize_t hisee_ioctl_show(struct device *dev, struct device_attribute *att
 	}
 	if (i == ARRAY_SIZE(g_errcode_items_des)) {
 		pr_err("%s(): can't find errcode=%d definition\n", __func__, err_code);
-		strncpy(buf, "-1,failed!", sizeof("-1,failed!"));
+		strcpy(buf, "-1,failed!");
 		return strlen(buf);
 	}
 	if (HISEE_OK == err_code) {
