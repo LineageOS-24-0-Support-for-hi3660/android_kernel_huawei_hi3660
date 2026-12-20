@@ -1005,7 +1005,7 @@ BsGetNextBytePtr:
 .LVL100:
 	add	w0, w0, 4
 	.loc 1 330 0
-	sub	x0, x2, x0, sxtw
+	sub	x0, x2, w0, sxtw
 	ret
 	.cfi_endproc
 .LFE2664:

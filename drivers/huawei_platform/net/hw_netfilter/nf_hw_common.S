@@ -269,7 +269,7 @@ strfinds2:
 .LBB212:
 	.loc 2 43 0
 	add	x9, x9, :lo12:_ctype
-	add	x2, x1, x2, sxtw
+	add	x2, x1, w2, sxtw
 .LVL13:
 .L35:
 .LBE212:
@@ -432,7 +432,7 @@ substring:
 	.loc 1 88 0
 	cbz	x0, .L56
 	.loc 1 90 0
-	add	x0, x0, x20, sxtw
+	add	x0, x0, w20, sxtw
 	sub	x2, x21, x0
 	mov	x1, x24
 	add	w2, w25, w2
@@ -597,7 +597,7 @@ byte_to_hex:
 	.loc 1 116 0
 	sub	w5, w5, #1
 	lsl	w5, w5, 1
-	add	x2, x2, x5, sxtw
+	add	x2, x2, w5, sxtw
 .LVL46:
 	strb	wzr, [x2,1]
 	b	.L57

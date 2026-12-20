@@ -3621,7 +3621,7 @@ REAL9DEC_Decode:
 	mov	x0, x19
 	str	x9, [x29,176]
 	ldr	x1, [x20,11360]
-	add	x1, x1, x9, sxtw
+	add	x1, x1, w9, sxtw
 	bl	BsInit
 .LVL369:
 	.loc 1 1651 0
@@ -4338,7 +4338,7 @@ REAL9DEC_Decode:
 	mov	x0, x19
 	str	x6, [x29,160]
 	ldr	x1, [x1]
-	add	x1, x1, x6, sxtw
+	add	x1, x1, w6, sxtw
 	bl	BsInit
 .LVL417:
 	.loc 1 1937 0
@@ -5119,7 +5119,7 @@ REAL9DEC_Decode_User:
 	str	w2, [x0,3948]
 	.loc 1 2127 0
 	ldr	x2, [x23,64]
-	add	x2, x2, x3, sxtw
+	add	x2, x2, w3, sxtw
 	str	x2, [x22,11360]
 	.loc 1 2128 0
 	ldr	w2, [x23,8]

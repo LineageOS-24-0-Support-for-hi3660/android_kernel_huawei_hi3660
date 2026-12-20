@@ -2143,7 +2143,7 @@ match_url_string.part.6:
 .LBB477:
 .LBB478:
 	.loc 1 339 0
-	adds	x0, x0, x21, sxtw
+	adds	x0, x0, w21, sxtw
 	beq	.L157
 	cbnz	x23, .L161
 .L157:
@@ -2300,7 +2300,7 @@ match_ab_string:
 .LBB489:
 .LBB490:
 	.loc 1 339 0
-	adds	x0, x0, x19, sxtw
+	adds	x0, x0, w19, sxtw
 	beq	.L165
 	ldr	x3, [x29,32]
 .LVL218:

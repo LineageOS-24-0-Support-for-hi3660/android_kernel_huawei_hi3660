@@ -138,7 +138,7 @@ MP2HAL_WriteSliceMsg:
 	strb	w1, [x29,135]
 .LVL11:
 	.loc 1 173 0
-	add	x19, x19, x3, sxtw 2
+	add	x19, x19, w3, sxtw 2
 	lsl	x19, x19, 5
 	ldr	w7, [x29,132]
 	.loc 1 174 0
@@ -1447,7 +1447,7 @@ MP2HAL_CfgDnMsg:
 	csel	w0, w0, w1, lt
 	ubfx	x2, x2, 3, 29
 	asr	w0, w0, 3
-	add	x2, x2, x0, sxtw
+	add	x2, x2, w0, sxtw
 	sub	x2, x2, #8
 	.loc 1 542 0
 	adrp	x1, .LC19
@@ -1542,7 +1542,7 @@ MP2HAL_CfgDnMsg:
 	csel	w0, w0, w1, lt
 	ubfx	x2, x2, 3, 29
 	asr	w0, w0, 3
-	add	x2, x2, x0, sxtw
+	add	x2, x2, w0, sxtw
 	sub	x2, x2, #8
 	.loc 1 562 0
 	adrp	x1, .LC22
@@ -1793,7 +1793,7 @@ MP2HAL_CfgDnMsg:
 	csel	w0, w0, w1, lt
 	ubfx	x2, x2, 3, 29
 	asr	w0, w0, 3
-	add	x2, x2, x0, sxtw
+	add	x2, x2, w0, sxtw
 	sub	x2, x2, #8
 	.loc 1 508 0
 	adrp	x1, .LC17

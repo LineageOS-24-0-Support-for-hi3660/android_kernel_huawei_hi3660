@@ -100,7 +100,7 @@ bs_get_spritetrajectory:
 	.cfi_restore_state
 	.loc 1 236 0
 	add	x22, x22, :lo12:.LANCHOR0
-	add	x22, x22, x20, uxtw 3
+	add	x22, x22, w20, uxtw 3
 	ldrb	w1, [x22,4]
 	mov	x0, x21
 	bl	BsSkip
@@ -1321,7 +1321,7 @@ Mp4SearchStartCode:
 	add	x2, x0, 2
 .LVL113:
 	.loc 1 723 0
-	add	x4, x0, x1, sxtw
+	add	x4, x0, w1, sxtw
 .LVL114:
 .L101:
 	.loc 1 724 0 discriminator 1
@@ -1741,7 +1741,7 @@ Mp4_Syntax_UserData:
 	.loc 1 1089 0 discriminator 1
 	csel	w1, w1, w0, le
 	.loc 1 1090 0
-	add	x3, x21, x1, sxtw
+	add	x3, x21, w1, sxtw
 	.loc 1 1096 0
 	adrp	x1, .LC1
 	.loc 1 1090 0
@@ -4823,7 +4823,7 @@ GetTrailingOneLen:
 .LVL470:
 .LBB38:
 	.loc 1 3027 0
-	add	x0, x0, x1, sxtw
+	add	x0, x0, w1, sxtw
 .LVL471:
 	ldrb	w1, [x0,-1]
 .LVL472:
@@ -6963,7 +6963,7 @@ MP4_Record_SlcSegID:
 	.loc 1 4310 0
 	add	x3, x1, 12288
 	.loc 1 4306 0
-	add	x0, x0, x2, uxtw 2
+	add	x0, x0, w2, uxtw 2
 	str	w4, [x0,15884]
 	.loc 1 4307 0
 	add	w0, w2, 1
@@ -7032,7 +7032,7 @@ MP4_Record_SlcSegID:
 	.cfi_restore_state
 	.loc 1 4313 0
 	ldr	w3, [x1,15812]
-	add	x0, x1, x0, uxtw 2
+	add	x0, x1, w0, uxtw 2
 	str	w3, [x0,15884]
 	.loc 1 4314 0
 	add	w2, w2, 2
@@ -9258,7 +9258,7 @@ MP4_Record_PacketID:
 	.loc 1 4448 0
 	cmp	w2, 62
 	bgt	.L939
-	add	x0, x0, x2, sxtw 2
+	add	x0, x0, w2, sxtw 2
 	.loc 1 4457 0
 	add	x0, x0, 20480
 	ldr	w5, [x1,15732]
@@ -10860,7 +10860,7 @@ MP4_Renew_CurPacket:
 	.loc 1 4448 0
 	cmp	w1, 62
 	bgt	.L1131
-	add	x2, x19, x1, sxtw 2
+	add	x2, x19, w1, sxtw 2
 	.loc 1 4457 0
 	add	x2, x2, 20480
 	ldr	w4, [x19,15732]

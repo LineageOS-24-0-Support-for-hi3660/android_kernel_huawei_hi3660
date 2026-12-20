@@ -45,7 +45,7 @@ HEVCWriteCabacTab:
 .LVL5:
 .L2:
 	add	x20, x9, :lo12:.LANCHOR0
-	add	x1, x7, x4, sxtw
+	add	x1, x7, w4, sxtw
 	add	w5, w8, w4
 	.loc 1 180 0
 	add	w4, w4, 1
@@ -194,7 +194,7 @@ HEVCGet_VirAddr:
 	.cfi_startproc
 .LVL24:
 	.loc 1 247 0
-	add	x0, x1, x0, uxtw 2
+	add	x0, x1, w0, uxtw 2
 .LVL25:
 	ret
 	.cfi_endproc
@@ -2800,9 +2800,9 @@ HEVCHAL_StartDec:
 	.loc 1 1091 0
 	add	w2, w5, w20
 	.loc 1 1090 0
-	add	x19, x24, x19, sxtw
+	add	x19, x24, w19, sxtw
 	.loc 1 1091 0
-	add	x0, x24, x2, sxtw
+	add	x0, x24, w2, sxtw
 	.loc 1 1090 0
 	add	x19, x8, x19, lsl 2
 	.loc 1 1091 0
@@ -2866,7 +2866,7 @@ HEVCHAL_StartDec:
 .L285:
 	.loc 1 1153 0
 	add	w5, w5, w20
-	add	x5, x24, x5, sxtw
+	add	x5, x24, w5, sxtw
 	add	x5, x8, x5, lsl 2
 	.loc 1 1157 0
 	cmp	w2, w28
@@ -3107,7 +3107,7 @@ HEVCHAL_StartDec:
 	sub	x0, x0, x26
 	add	w1, w1, 4
 	lsl	x0, x0, 4
-	add	x0, x0, x1, sxtw
+	add	x0, x0, w1, sxtw
 	add	x0, x22, x0, lsl 2
 	ldr	w0, [x0,36]
 	bl	HEVCHAL_CutSliceChain

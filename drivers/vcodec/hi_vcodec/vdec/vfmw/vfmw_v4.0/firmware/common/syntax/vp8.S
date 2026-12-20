@@ -5077,7 +5077,7 @@ VP8_Set_DecParam:
 	.loc 1 1687 0
 	ldr	w5, [x27,68]
 	.loc 1 1686 0
-	add	x26, x26, x5, uxtw
+	add	x26, x26, w5, uxtw
 	.loc 1 1694 0
 	lsl	w0, w3, w0
 	.loc 1 1686 0
@@ -5100,7 +5100,7 @@ VP8_Set_DecParam:
 	.loc 1 1699 0
 	sub	w2, w7, #1
 	add	w3, w2, w2, lsl 1
-	add	x24, x1, x3, sxtw
+	add	x24, x1, w3, sxtw
 .LVL437:
 .L415:
 	.loc 1 1702 0 discriminator 1
@@ -5131,7 +5131,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x2, x1, 3
 	.loc 1 1715 0
-	add	x3, x24, x3, uxtw
+	add	x3, x24, w3, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0
@@ -5155,7 +5155,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x2, x1, 6
 	.loc 1 1715 0
-	add	x3, x3, x0, uxtw
+	add	x3, x3, w0, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0
@@ -5179,7 +5179,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x2, x1, 9
 	.loc 1 1715 0
-	add	x3, x3, x0, uxtw
+	add	x3, x3, w0, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0
@@ -5203,7 +5203,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x2, x1, 12
 	.loc 1 1715 0
-	add	x3, x3, x0, uxtw
+	add	x3, x3, w0, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0
@@ -5227,7 +5227,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x2, x1, 15
 	.loc 1 1715 0
-	add	x3, x3, x0, uxtw
+	add	x3, x3, w0, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0
@@ -5251,7 +5251,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x2, x1, 18
 	.loc 1 1715 0
-	add	x0, x3, x0, uxtw
+	add	x0, x3, w0, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0
@@ -5275,7 +5275,7 @@ VP8_Set_DecParam:
 	.loc 1 1714 0
 	add	x3, x1, 21
 	.loc 1 1715 0
-	add	x2, x0, x2, uxtw
+	add	x2, x0, w2, uxtw
 	.loc 1 1702 0 discriminator 1
 	beq	.L419
 	.loc 1 1704 0

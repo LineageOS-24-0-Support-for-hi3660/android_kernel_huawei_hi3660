@@ -3846,7 +3846,7 @@ REAL8DEC_Decode:
 .LBE204:
 	.loc 1 1656 0
 	ldr	x1, [x20,11360]
-	add	x1, x1, x27, sxtw
+	add	x1, x1, w27, sxtw
 	bl	BsInit
 .LVL389:
 .LBB209:
@@ -4593,7 +4593,7 @@ REAL8DEC_Decode:
 	mov	x0, x19
 	str	x6, [x29,152]
 	ldr	x1, [x1]
-	add	x1, x1, x6, sxtw
+	add	x1, x1, w6, sxtw
 	bl	BsInit
 .LVL444:
 	.loc 1 1920 0
@@ -5368,7 +5368,7 @@ REAL8DEC_Decode_User:
 	str	w2, [x0,3972]
 	.loc 1 2100 0
 	ldr	x2, [x23,64]
-	add	x2, x2, x3, sxtw
+	add	x2, x2, w3, sxtw
 	str	x2, [x22,11360]
 	.loc 1 2101 0
 	ldr	w2, [x23,8]

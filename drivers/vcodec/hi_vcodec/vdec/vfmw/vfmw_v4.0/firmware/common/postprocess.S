@@ -557,7 +557,7 @@ PostPro_GetHevcMbGroup:
 	ldr	w3, [x20,840]
 	cmp	w3, 199
 	bgt	.L69
-	add	x10, x20, x3, sxtw 2
+	add	x10, x20, w3, sxtw 2
 	.loc 1 825 0
 	add	w8, w8, w8, lsr 31
 	.loc 1 826 0
@@ -645,7 +645,7 @@ PostPro_GetHevcMbGroup:
 	ldr	w3, [x20,840]
 	cmp	w3, 199
 	bgt	.L72
-	add	x0, x20, x3, sxtw 2
+	add	x0, x20, w3, sxtw 2
 	.loc 1 849 0
 	sub	w9, w9, #1
 	.loc 1 848 0
@@ -737,7 +737,7 @@ PostPro_GetHevcMbGroup:
 	.loc 1 736 0
 	mov	w9, 1
 .L59:
-	add	x0, x1, x7, uxtw 2
+	add	x0, x1, w7, uxtw 2
 	.loc 1 728 0
 	ldrh	w5, [x0,12]
 	.loc 1 728 0 is_stmt 0 discriminator 1
@@ -856,7 +856,7 @@ PostPro_GetHevcMbGroup:
 .L37:
 	.loc 1 777 0 is_stmt 1
 	ldr	w1, [x20,840]
-	add	x3, x20, x1, sxtw 2
+	add	x3, x20, w1, sxtw 2
 	strh	w4, [x3,40]
 	.loc 1 779 0
 	mov	w4, w0
@@ -1075,7 +1075,7 @@ PostPro_GetH264MbGroup:
 	ldr	w5, [x0,840]
 	cmp	w5, 199
 	bgt	.L138
-	add	x10, x0, x5, sxtw 2
+	add	x10, x0, w5, sxtw 2
 .LVL80:
 	.loc 1 1070 0
 	add	w9, w9, w9, lsr 31
@@ -1169,7 +1169,7 @@ PostPro_GetH264MbGroup:
 	ldr	w8, [x0,840]
 	cmp	w8, 199
 	bgt	.L143
-	add	x2, x0, x8, sxtw 2
+	add	x2, x0, w8, sxtw 2
 	.loc 1 1094 0
 	sub	w13, w13, #1
 	.loc 1 1093 0
@@ -1230,7 +1230,7 @@ PostPro_GetH264MbGroup:
 	beq	.L82
 	.loc 1 912 0
 	mul	w6, w10, w6
-	add	x3, x1, x8, uxtw 2
+	add	x3, x1, w8, uxtw 2
 	.loc 1 914 0
 	add	w14, w8, 1
 	.loc 1 915 0
@@ -1250,7 +1250,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 922 0
 	mul	w4, w10, w16
 	.loc 1 921 0
-	add	x14, x1, x14, uxtw 2
+	add	x14, x1, w14, uxtw 2
 	ldr	w16, [x0,24]
 	.loc 1 922 0
 	uxth	w15, w15
@@ -1274,7 +1274,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 932 0
 	add	w8, w8, 3
 	.loc 1 930 0
-	add	x3, x1, x3, uxtw 2
+	add	x3, x1, w3, uxtw 2
 	.loc 1 933 0
 	cmp	w8, 200
 	.loc 1 930 0
@@ -1321,7 +1321,7 @@ PostPro_GetH264MbGroup:
 	bhi	.L144
 	.loc 1 965 0
 	uxth	w3, w3
-	add	x15, x1, x8, uxtw 2
+	add	x15, x1, w8, uxtw 2
 	add	w2, w3, w2, lsr 1
 	.loc 1 967 0
 	add	w6, w8, 1
@@ -1342,7 +1342,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 976 0
 	add	w8, w8, 2
 	.loc 1 974 0
-	add	x6, x1, x6, uxtw 2
+	add	x6, x1, w6, uxtw 2
 	.loc 1 977 0
 	cmp	w8, 200
 	.loc 1 974 0
@@ -1380,7 +1380,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 992 0
 	add	w6, w8, 1
 	.loc 1 990 0
-	add	x4, x1, x8, uxtw 2
+	add	x4, x1, w8, uxtw 2
 	.loc 1 991 0
 	add	w15, w3, w2
 	.loc 1 990 0
@@ -1395,7 +1395,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 1001 0
 	add	w8, w8, 2
 	.loc 1 999 0
-	add	x6, x1, x6, uxtw 2
+	add	x6, x1, w6, uxtw 2
 	.loc 1 1002 0
 	cmp	w8, 200
 	.loc 1 999 0
@@ -1435,7 +1435,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 1598 0
 	ldrh	w5, [x2]
 	add	w3, w3, 1
-	add	x4, x1, x3, uxtw 2
+	add	x4, x1, w3, uxtw 2
 	ldrh	w6, [x4,12]
 	cmp	w5, w6
 	bls	.L88
@@ -1468,7 +1468,7 @@ PostPro_GetH264MbGroup:
 .LBE9:
 .LBE10:
 	.loc 1 1010 0
-	add	x2, x1, x8, uxtw 2
+	add	x2, x1, w8, uxtw 2
 	.loc 1 1012 0
 	add	w8, w8, 1
 	.loc 1 1010 0
@@ -1490,7 +1490,7 @@ PostPro_GetH264MbGroup:
 	.loc 1 942 0
 	add	w14, w14, w15
 	.loc 1 941 0
-	add	x4, x1, x8, uxtw 2
+	add	x4, x1, w8, uxtw 2
 	.loc 1 944 0
 	cmp	w3, 199
 	.loc 1 941 0
@@ -1505,7 +1505,7 @@ PostPro_GetH264MbGroup:
 	bhi	.L83
 	.loc 1 950 0
 	ldr	w4, [x0,24]
-	add	x3, x1, x3, uxtw 2
+	add	x3, x1, w3, uxtw 2
 	.loc 1 952 0
 	add	w8, w8, 2
 	.loc 1 950 0
@@ -1601,7 +1601,7 @@ PostPro_GetMp24MbGroup:
 .LVL107:
 	.loc 1 1126 0
 	ldr	w5, [x1,8]
-	add	x2, x1, x5, uxtw 2
+	add	x2, x1, w5, uxtw 2
 	uxth	w12, w7
 	strh	w12, [x2,14]
 	.loc 1 1125 0
@@ -1643,7 +1643,7 @@ PostPro_GetMp24MbGroup:
 	ldr	w5, [x0,840]
 	cmp	w5, 199
 	bgt	.L168
-	add	x11, x0, x5, sxtw 2
+	add	x11, x0, w5, sxtw 2
 	.loc 1 1168 0
 	strh	w8, [x11,40]
 	.loc 1 1169 0
@@ -1716,7 +1716,7 @@ PostPro_GetMp24MbGroup:
 .LVL111:
 	cmp	w1, 199
 	bgt	.L172
-	add	x2, x0, x1, sxtw 2
+	add	x2, x0, w1, sxtw 2
 .LVL112:
 	.loc 1 1194 0
 	sub	w12, w12, #1
@@ -1869,7 +1869,7 @@ PostPro_GetVc1MbGroup:
 	ldr	w3, [x0,840]
 	cmp	w3, 199
 	bgt	.L187
-	add	x8, x0, x3, sxtw 2
+	add	x8, x0, w3, sxtw 2
 	.loc 1 1255 0
 	strh	w10, [x8,40]
 	.loc 1 1256 0
@@ -1940,7 +1940,7 @@ PostPro_GetVc1MbGroup:
 .LVL132:
 	cmp	w1, 199
 	bgt	.L191
-	add	x2, x0, x1, sxtw 2
+	add	x2, x0, w1, sxtw 2
 .LVL133:
 	.loc 1 1272 0
 	sub	w11, w11, #1
@@ -2079,7 +2079,7 @@ PostPro_GetVp6MbGroup:
 	ldr	w3, [x0,840]
 	cmp	w3, 199
 	bgt	.L206
-	add	x8, x0, x3, sxtw 2
+	add	x8, x0, w3, sxtw 2
 	.loc 1 1332 0
 	strh	w10, [x8,40]
 	.loc 1 1333 0
@@ -2150,7 +2150,7 @@ PostPro_GetVp6MbGroup:
 .LVL152:
 	cmp	w1, 199
 	bgt	.L210
-	add	x2, x0, x1, sxtw 2
+	add	x2, x0, w1, sxtw 2
 .LVL153:
 	.loc 1 1349 0
 	sub	w11, w11, #1
@@ -2289,7 +2289,7 @@ PostPro_GetVp8MbGroup:
 	ldr	w3, [x0,840]
 	cmp	w3, 199
 	bgt	.L225
-	add	x8, x0, x3, sxtw 2
+	add	x8, x0, w3, sxtw 2
 	.loc 1 1408 0
 	strh	w10, [x8,40]
 	.loc 1 1409 0
@@ -2360,7 +2360,7 @@ PostPro_GetVp8MbGroup:
 .LVL172:
 	cmp	w1, 199
 	bgt	.L229
-	add	x2, x0, x1, sxtw 2
+	add	x2, x0, w1, sxtw 2
 .LVL173:
 	.loc 1 1425 0
 	sub	w11, w11, #1
@@ -2519,7 +2519,7 @@ PostPro_GetAvsMbGroup:
 	add	w10, w8, w10
 	.loc 1 1483 0
 	sub	w3, w3, w17
-	add	x8, x11, x9, sxtw 2
+	add	x8, x11, w9, sxtw 2
 	.loc 1 1482 0
 	strh	w10, [x8,40]
 	.loc 1 1484 0
@@ -2576,7 +2576,7 @@ PostPro_GetAvsMbGroup:
 .LVL192:
 	.loc 1 1499 0
 	sub	w13, w13, #1
-	add	x2, x0, x1, sxtw 2
+	add	x2, x0, w1, sxtw 2
 .LVL193:
 	strh	w13, [x2,42]
 	.loc 1 1498 0
@@ -2709,7 +2709,7 @@ PostPro_GetDivx3MbGroup:
 	add	w10, w8, w10
 	.loc 1 1556 0
 	sub	w3, w3, w17
-	add	x8, x11, x9, sxtw 2
+	add	x8, x11, w9, sxtw 2
 	.loc 1 1555 0
 	strh	w10, [x8,40]
 	.loc 1 1557 0
@@ -2766,7 +2766,7 @@ PostPro_GetDivx3MbGroup:
 .LVL205:
 	.loc 1 1572 0
 	sub	w13, w13, #1
-	add	x2, x0, x1, sxtw 2
+	add	x2, x0, w1, sxtw 2
 .LVL206:
 	strh	w13, [x2,42]
 	.loc 1 1571 0
@@ -3099,7 +3099,7 @@ PostPro_GetRepairParam:
 	ldr	w0, [x0,1640]
 .LVL231:
 	.loc 1 300 0
-	add	x1, x2, x0, uxtw 2
+	add	x1, x2, w0, uxtw 2
 	ldr	w1, [x1,308]
 	str	w1, [x26,16]
 	.loc 1 301 0
@@ -4039,7 +4039,7 @@ PostPro_BubbleSort:
 	.loc 1 1598 0
 	ldrh	w4, [x1]
 	add	w2, w2, 1
-	add	x3, x0, x2, uxtw 2
+	add	x3, x0, w2, uxtw 2
 	ldrh	w5, [x3,12]
 	cmp	w4, w5
 	bls	.L414

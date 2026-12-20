@@ -1631,8 +1631,8 @@ net_hw_hook_localout:
 	cmp	x2, x22
 	bhi	.L184
 	.loc 1 394 0
-	add	x0, x2, x0, uxtw
-	add	x1, x22, x4, uxtw
+	add	x0, x2, w0, uxtw
+	add	x1, x22, w4, uxtw
 	cmp	x0, x1
 	bcc	.L184
 	.loc 1 398 0

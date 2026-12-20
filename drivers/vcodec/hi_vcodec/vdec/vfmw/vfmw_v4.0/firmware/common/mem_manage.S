@@ -499,7 +499,7 @@ MEM_Vir2Phy:
 	.loc 1 187 0
 	ldr	x4, [x1,12]
 	.loc 1 187 0 is_stmt 0 discriminator 1
-	add	x2, x4, x2, uxtw
+	add	x2, x4, w2, uxtw
 	.loc 1 187 0
 	cmp	x4, x0
 	bhi	.L52

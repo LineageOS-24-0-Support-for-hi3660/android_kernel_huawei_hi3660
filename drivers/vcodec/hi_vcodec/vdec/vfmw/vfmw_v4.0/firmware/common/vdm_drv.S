@@ -111,7 +111,7 @@ VDMDRV_SetPriority:
 .LVL7:
 	add	x8, x8, 56
 .L7:
-	add	x7, x8, x6, sxtw 2
+	add	x7, x8, w6, sxtw 2
 	.loc 1 133 0 discriminator 3
 	add	w6, w6, 1
 	.loc 1 135 0
@@ -264,7 +264,7 @@ VDMDRV_GetSleepStage:
 	.loc 1 212 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 2
+	add	x0, x1, w0, sxtw 2
 .LVL20:
 	.loc 1 213 0
 	ldr	w0, [x0,48]
@@ -370,7 +370,7 @@ VDMDRV_ExitSleep:
 	.loc 1 233 0
 	adrp	x0, .LANCHOR0
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x19, x0, x19, sxtw 2
+	add	x19, x0, w19, sxtw 2
 .LVL28:
 	str	wzr, [x19,48]
 	.loc 1 234 0
@@ -495,7 +495,7 @@ VDMDRV_IsChanDec:
 	.loc 1 255 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 2
+	add	x0, x1, w0, sxtw 2
 .LVL40:
 	ldr	w0, [x0,312]
 	cmp	w0, wzr
@@ -528,7 +528,7 @@ VDMDRV_SetChanIsDec:
 	add	x2, x2, :lo12:.LANCHOR0
 	.loc 1 266 0
 	.loc 1 267 0
-	add	x2, x2, x0, sxtw 2
+	add	x2, x2, w0, sxtw 2
 	str	w1, [x2,312]
 	.loc 1 268 0
 	bl	VDMDRV_AdjustPriorityAfterDec
@@ -553,7 +553,7 @@ VDMDRV_ClearChanIsDec:
 	.loc 1 275 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 2
+	add	x0, x1, w0, sxtw 2
 .LVL45:
 	str	wzr, [x0,312]
 	.loc 1 277 0
@@ -572,7 +572,7 @@ VDMDRV_IsVdmInISR:
 	.loc 1 1085 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 2
+	add	x0, x1, w0, sxtw 2
 .LVL47:
 	.loc 1 1086 0
 	ldr	w0, [x0,440]
@@ -1015,7 +1015,7 @@ VDMDRV_ActivateVDH:
 .LBB140:
 .LBB138:
 	.loc 1 255 0
-	add	x0, x26, x3, sxtw 2
+	add	x0, x26, w3, sxtw 2
 	ldr	w4, [x0,256]
 .LBE138:
 .LBE140:
@@ -1180,7 +1180,7 @@ VDMDRV_ActivateVDH:
 .LBB160:
 .LBB161:
 	.loc 1 267 0
-	add	x1, x23, x0, sxtw 2
+	add	x1, x23, w0, sxtw 2
 	add	w21, w24, w2
 	str	w21, [x1,312]
 	.loc 1 268 0
@@ -1277,7 +1277,7 @@ VDMDRV_ActivateVDH:
 .LBB172:
 .LBB169:
 	.loc 1 267 0
-	add	x1, x23, x0, sxtw 2
+	add	x1, x23, w0, sxtw 2
 	str	w24, [x1,312]
 	.loc 1 268 0
 	bl	VDMDRV_AdjustPriorityAfterDec
@@ -1346,7 +1346,7 @@ VDMDRV_ActivateVDH:
 .LBB182:
 .LBB179:
 	.loc 1 267 0
-	add	x19, x23, x0, sxtw 2
+	add	x19, x23, w0, sxtw 2
 	str	w24, [x19,312]
 	.loc 1 268 0
 	bl	VDMDRV_AdjustPriorityAfterDec
@@ -1424,7 +1424,7 @@ VDMDRV_ActivateVDH:
 .LBB191:
 .LBB189:
 	.loc 1 267 0
-	add	x20, x26, x0, sxtw 2
+	add	x20, x26, w0, sxtw 2
 	str	w24, [x20,256]
 	.loc 1 268 0
 	bl	VDMDRV_AdjustPriorityAfterDec

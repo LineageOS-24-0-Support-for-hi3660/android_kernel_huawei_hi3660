@@ -1049,7 +1049,7 @@ vfmw_read_proc_scd:
 	ldr	w22, [x0,#:lo12:g_CurProcChan]
 .LVL126:
 	.loc 1 186 0
-	add	x21, x21, x22, sxtw 3
+	add	x21, x21, w22, sxtw 3
 	ldr	x20, [x21,1880]
 .LVL127:
 	.loc 1 187 0

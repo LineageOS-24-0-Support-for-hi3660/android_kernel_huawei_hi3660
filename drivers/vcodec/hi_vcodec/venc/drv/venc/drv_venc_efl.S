@@ -13560,7 +13560,7 @@ VENC_DRV_EflRcFrmRateCtrl:
 .L565:
 	.loc 1 6559 0
 	ldr	w0, [x20,3308]
-	add	x1, x20, x0, sxtw 2
+	add	x1, x20, w0, sxtw 2
 	str	wzr, [x1,3312]
 	.loc 1 6560 0
 	add	w0, w0, 1
@@ -15924,7 +15924,7 @@ UpdateRCParam:
 .LVL777:
 	csel	w0, w0, w2, pl
 	.loc 1 8106 0 is_stmt 1
-	add	x0, x28, x0, sxtw 2
+	add	x0, x28, w0, sxtw 2
 .LVL778:
 	ldr	w2, [x0,4344]
 	.loc 1 8110 0
@@ -17361,7 +17361,7 @@ VENC_DRV_EflRcCloseOneFrm:
 	ldr	w4, [x19,4372]
 	.loc 1 7317 0
 	ldr	w1, [x19,4364]
-	add	x3, x19, x1, sxtw 2
+	add	x3, x19, w1, sxtw 2
 	.loc 1 7316 0
 	mul	w0, w0, w5
 	.loc 1 7315 0
@@ -17381,7 +17381,7 @@ VENC_DRV_EflRcCloseOneFrm:
 	str	w1, [x19,4364]
 .L905:
 	.loc 1 7323 0
-	add	x1, x19, x1, sxtw 2
+	add	x1, x19, w1, sxtw 2
 	ldr	w3, [x1,4344]
 	ldr	w1, [x19,4368]
 	sub	w0, w0, w3
@@ -17411,7 +17411,7 @@ VENC_DRV_EflRcCloseOneFrm:
 .LBE347:
 .LBE349:
 	.loc 1 7328 0
-	add	x5, x19, x1, sxtw 2
+	add	x5, x19, w1, sxtw 2
 .LBB350:
 .LBB348:
 	.loc 1 7196 0
@@ -18492,7 +18492,7 @@ VENC_DRV_EflRcComputeTotalBits:
 	beq	.L1036
 .L1038:
 	.loc 1 8504 0
-	add	x3, x4, x1, sxtw 2
+	add	x3, x4, w1, sxtw 2
 	.loc 1 8506 0
 	subs	w1, w1, #1
 	.loc 1 8504 0
@@ -18663,7 +18663,7 @@ VENC_DRV_EflRcTargetBitsLeftSec:
 	.loc 1 8540 0 discriminator 1
 	cmp	w4, w8
 	.loc 1 8543 0 is_stmt 1
-	add	x6, x0, x2, sxtw 2
+	add	x6, x0, w2, sxtw 2
 	ldr	w6, [x6,3312]
 	.loc 1 8544 0
 	sub	w2, w2, #1
@@ -18882,7 +18882,7 @@ VENC_DRV_EflRcTargetBitsVILTE:
 	.loc 1 8502 0 is_stmt 0 discriminator 2
 	add	w3, w3, 1
 	.loc 1 8504 0 is_stmt 1
-	add	x1, x0, x4, sxtw 2
+	add	x1, x0, w4, sxtw 2
 .LVL1008:
 	csel	w4, w8, w9, mi
 	ldr	w1, [x1,3312]
@@ -23018,7 +23018,7 @@ VENC_DRV_DbgWriteYUV:
 	mov	x1, x0
 	str	x0, [x29,168]
 	lsl	w0, w2, 8
-	add	x0, x1, x0, sxtw
+	add	x0, x1, w0, sxtw
 	str	x0, [x29,224]
 .LVL1367:
 .L1437:
@@ -23055,7 +23055,7 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1433
 .L1588:
 	lsl	w19, w20, 12
-	add	x19, x21, x19, sxtw
+	add	x19, x21, w19, sxtw
 	add	x28, x19, 1024
 	add	x19, x26, x19
 	add	x28, x26, x28
@@ -23168,7 +23168,7 @@ VENC_DRV_DbgWriteYUV:
 	mov	x0, 256
 	sxtw	x19, w19
 	add	x24, x19, 1024
-	add	x21, x20, x21, sxtw
+	add	x21, x20, w21, sxtw
 	umaddl	x0, w1, w28, x0
 	str	x0, [x29,192]
 	mov	w0, 1024
@@ -23204,7 +23204,7 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1450
 .L1587:
 	lsl	w19, w20, 12
-	add	x19, x21, x19, sxtw
+	add	x19, x21, w19, sxtw
 	add	x24, x19, 1024
 	add	x19, x26, x19
 	add	x24, x26, x24
@@ -23282,7 +23282,7 @@ VENC_DRV_DbgWriteYUV:
 .LVL1400:
 	ldr	x0, [x29,208]
 .LVL1401:
-	add	x0, x0, x24, sxtw
+	add	x0, x0, w24, sxtw
 	add	x0, x26, x0
 	bl	VENC_DRV_OsalFwrite
 .LVL1402:
@@ -23295,7 +23295,7 @@ VENC_DRV_DbgWriteYUV:
 .LVL1404:
 	ldr	x0, [x29,240]
 .LVL1405:
-	add	x0, x0, x23, sxtw
+	add	x0, x0, w23, sxtw
 	add	x0, x26, x0
 	bl	VENC_DRV_OsalFwrite
 .LVL1406:
@@ -23344,14 +23344,14 @@ VENC_DRV_DbgWriteYUV:
 	add	x0, x0, x3
 	lsl	w19, w4, 10
 	add	x1, x1, x0
-	add	x20, x22, x19, sxtw
+	add	x20, x22, w19, sxtw
 .LVL1418:
 	sub	w2, w5, #1
 	sub	x20, x20, x26
 	mov	w6, w2
 	sub	x20, x20, x0
 	lsl	w2, w5, 8
-	add	x19, x21, x2, sxtw
+	add	x19, x21, w2, sxtw
 	add	x21, x26, x1
 	add	x19, x19, x22
 	mov	w1, 256
@@ -23371,7 +23371,7 @@ VENC_DRV_DbgWriteYUV:
 	mov	w24, 0
 .L1454:
 	lsl	w3, w24, 12
-	add	x3, x28, x3, sxtw
+	add	x3, x28, w3, sxtw
 	add	x23, x3, 1024
 	add	x25, x26, x3
 .LVL1421:
@@ -23503,7 +23503,7 @@ VENC_DRV_DbgWriteYUV:
 	lsl	w0, w3, 7
 	mov	w2, w0
 	str	w0, [x29,216]
-	add	x0, x1, x2, sxtw
+	add	x0, x1, w2, sxtw
 	str	x0, [x29,144]
 .LVL1449:
 .L1483:
@@ -23537,10 +23537,10 @@ VENC_DRV_DbgWriteYUV:
 	lsl	w21, w23, 6
 	ldr	x0, [x29,200]
 .LVL1452:
-	add	x21, x0, x21, sxtw
+	add	x21, x0, w21, sxtw
 .L1468:
 	lsl	w22, w20, 11
-	add	x22, x21, x22, sxtw
+	add	x22, x21, w22, sxtw
 	add	x19, x22, 512
 	add	x22, x25, x22
 	add	x19, x25, x19
@@ -23579,7 +23579,7 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1474
 	ldr	x0, [x29,104]
 	lsl	w20, w23, 6
-	add	x20, x0, x20, sxtw
+	add	x20, x0, w20, sxtw
 	ldr	x0, [x29,96]
 	add	x19, x0, x20
 	add	x20, x25, x20
@@ -23619,7 +23619,7 @@ VENC_DRV_DbgWriteYUV:
 	mul	w1, w0, w23
 	ldr	x0, [x29,128]
 .LVL1460:
-	add	x1, x0, x1, sxtw
+	add	x1, x0, w1, sxtw
 	mov	x0, 0
 	add	x1, x25, x1
 .L1476:
@@ -23724,7 +23724,7 @@ VENC_DRV_DbgWriteYUV:
 	ldr	w1, [x29,288]
 .LVL1479:
 	ldr	w0, [x29,216]
-	add	x22, x20, x0, sxtw
+	add	x22, x20, w0, sxtw
 .LVL1480:
 	asr	w0, w1, 1
 	str	w0, [x29,240]
@@ -23766,10 +23766,10 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1501
 	mov	w22, 0
 	lsl	w20, w21, 6
-	add	x20, x26, x20, sxtw
+	add	x20, x26, w20, sxtw
 .L1489:
 	lsl	w23, w22, 11
-	add	x23, x20, x23, sxtw
+	add	x23, x20, w23, sxtw
 	add	x19, x23, 512
 	add	x23, x25, x23
 	add	x19, x25, x19
@@ -23811,7 +23811,7 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1495
 	ldr	x0, [x29,136]
 	lsl	w19, w21, 6
-	add	x19, x0, x19, sxtw
+	add	x19, x0, w19, sxtw
 	ldr	x0, [x29,128]
 	add	x20, x0, x19
 	add	x19, x25, x19
@@ -23853,7 +23853,7 @@ VENC_DRV_DbgWriteYUV:
 .LVL1492:
 	mul	w0, w21, w0
 .LVL1493:
-	add	x0, x1, x0, sxtw
+	add	x0, x1, w0, sxtw
 	mov	x1, 0
 	add	x0, x25, x0
 .L1497:
@@ -23976,7 +23976,7 @@ VENC_DRV_DbgWriteYUV:
 	lsl	w26, w23, 11
 	ldr	x0, [x29,232]
 .LVL1511:
-	add	x26, x0, x26, sxtw
+	add	x26, x0, w26, sxtw
 	add	x21, x26, 512
 	add	x21, x25, x21
 	add	x26, x25, x26
@@ -24136,10 +24136,10 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1535
 	mov	w20, 0
 	lsl	w21, w23, 6
-	add	x21, x24, x21, sxtw
+	add	x21, x24, w21, sxtw
 .L1524:
 	lsl	w22, w20, 11
-	add	x22, x21, x22, sxtw
+	add	x22, x21, w22, sxtw
 	add	x19, x22, 512
 	add	x22, x25, x22
 	add	x19, x25, x19
@@ -24181,7 +24181,7 @@ VENC_DRV_DbgWriteYUV:
 	ldr	x0, [x29,120]
 .LVL1539:
 	lsl	w20, w23, 6
-	add	x20, x0, x20, sxtw
+	add	x20, x0, w20, sxtw
 	ldr	x0, [x29,240]
 	add	x19, x0, x20
 	add	x20, x25, x20
@@ -24223,7 +24223,7 @@ VENC_DRV_DbgWriteYUV:
 	ldr	w3, [x29,276]
 	mul	w1, w0, w23
 	ldr	x0, [x29,136]
-	add	x1, x0, x1, sxtw
+	add	x1, x0, w1, sxtw
 	mov	x0, 0
 	add	x1, x25, x1
 .L1532:
@@ -24328,10 +24328,10 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1557
 	mov	w22, 0
 	lsl	w20, w21, 6
-	add	x20, x24, x20, sxtw
+	add	x20, x24, w20, sxtw
 .L1545:
 	lsl	w23, w22, 11
-	add	x23, x20, x23, sxtw
+	add	x23, x20, w23, sxtw
 	add	x19, x23, 512
 	add	x23, x25, x23
 	add	x19, x25, x19
@@ -24374,7 +24374,7 @@ VENC_DRV_DbgWriteYUV:
 	ldr	x0, [x29,192]
 .LVL1565:
 	lsl	w19, w21, 6
-	add	x19, x0, x19, sxtw
+	add	x19, x0, w19, sxtw
 	ldr	x0, [x29,240]
 	add	x20, x0, x19
 	add	x19, x25, x19
@@ -24416,7 +24416,7 @@ VENC_DRV_DbgWriteYUV:
 .LVL1570:
 	mul	w0, w0, w21
 .LVL1571:
-	add	x0, x1, x0, sxtw
+	add	x0, x1, w0, sxtw
 	mov	x1, 0
 	add	x0, x25, x0
 .L1553:
@@ -24486,7 +24486,7 @@ VENC_DRV_DbgWriteYUV:
 	ble	.L1570
 .L1583:
 	lsl	w3, w21, 11
-	add	x3, x23, x3, sxtw
+	add	x3, x23, w3, sxtw
 	add	x20, x3, 512
 	add	x24, x25, x3
 	add	x20, x25, x20
@@ -24686,7 +24686,7 @@ VENC_DRV_DbgWriteYUV:
 	mov	x2, x27
 	ldr	w0, [x29,248]
 .LVL1609:
-	add	x0, x19, x0, sxtw
+	add	x0, x19, w0, sxtw
 	add	x0, x26, x0
 	bl	VENC_DRV_OsalFwrite
 .LVL1610:
@@ -35962,7 +35962,7 @@ VENC_DRV_EflTask:
 	add	x0, x19, :lo12:PriorityTab
 	ldr	x11, [x29,248]
 .LVL2034:
-	add	x19, x0, x11, uxtw
+	add	x19, x0, w11, uxtw
 	ldrb	w0, [x19,8]
 	bl	VENC_DRV_EflSortPriority_2
 .LVL2035:

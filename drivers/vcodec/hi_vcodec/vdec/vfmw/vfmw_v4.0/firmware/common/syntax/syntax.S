@@ -2411,7 +2411,7 @@ SegMan:
 	.loc 1 1436 0
 	add	w20, w4, w20
 	.loc 1 1434 0
-	sub	x2, x2, x4, sxtw
+	sub	x2, x2, w4, sxtw
 	.loc 1 1435 0
 	str	w3, [x19,92]
 	.loc 1 1434 0

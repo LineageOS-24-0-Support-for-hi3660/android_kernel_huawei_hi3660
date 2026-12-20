@@ -3250,7 +3250,7 @@ UnMarkSTRef:
 	ldr	w6, [x3,384]
 	cmp	w6, w2
 	bne	.L361
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 .LVL221:
 	.loc 1 837 0
 	add	x4, x4, 32768
@@ -3293,7 +3293,7 @@ UnMarkSTRef:
 	ldr	w1, [x3,424]
 	cmp	w1, w2
 	bne	.L364
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 .LVL225:
 	.loc 1 863 0
 	add	x4, x4, 32768
@@ -3388,7 +3388,7 @@ UnMarkLTRef:
 	ldr	w6, [x3,380]
 	cmp	w2, w6
 	bne	.L397
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 .LVL229:
 	.loc 1 927 0
 	add	x4, x4, 32768
@@ -3424,7 +3424,7 @@ UnMarkLTRef:
 	ldr	w6, [x3,420]
 	cmp	w2, w6
 	bne	.L400
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 .LVL233:
 	.loc 1 950 0
 	add	x4, x4, 32768
@@ -3549,7 +3549,7 @@ MarkPicLTRef:
 	cmp	w6, w1
 	bne	.L439
 .L440:
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 	.loc 1 1025 0 is_stmt 1
 	add	x4, x4, 32768
 	.loc 1 1024 0
@@ -3606,7 +3606,7 @@ MarkPicLTRef:
 	cmp	w6, w1
 	bne	.L439
 .L443:
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 	.loc 1 1054 0 is_stmt 1
 	add	x4, x4, 32768
 	.loc 1 1053 0
@@ -3678,7 +3678,7 @@ MarkPicLTRef:
 	ldr	w6, [x5,344]
 	cmp	w6, w2
 	bne	.L434
-	add	x4, x0, x4, uxtw 3
+	add	x4, x0, w4, uxtw 3
 	.loc 1 994 0
 	add	x4, x4, 32768
 	.loc 1 993 0
@@ -4844,7 +4844,7 @@ RemoveUnUsedFrameStore:
 	cmp	w20, w24
 	beq	.L610
 .L599:
-	add	x19, x22, x21, uxtw 3
+	add	x19, x22, w21, uxtw 3
 	.loc 1 1285 0
 	add	x19, x19, 32768
 	ldr	w0, [x23]
@@ -7262,7 +7262,7 @@ RepairList:
 	sub	w1, w1, #1
 	add	x5, x3, 314
 	add	x0, x6, 8
-	add	x5, x5, x1, uxtw
+	add	x5, x5, w1, uxtw
 	add	x5, x19, x5, lsl 3
 	b	.L911
 .L912:
@@ -7284,7 +7284,7 @@ RepairList:
 	add	x3, x3, 314
 	.loc 1 3642 0
 	mov	x0, x6
-	add	x3, x3, x1, uxtw
+	add	x3, x3, w1, uxtw
 	add	x3, x19, x3, lsl 3
 	b	.L915
 .L914:
@@ -7687,7 +7687,7 @@ ReorderSTList:
 	mov	w1, w2
 .L983:
 	.loc 1 3825 0 is_stmt 1
-	add	x5, x19, x1, sxtw 3
+	add	x5, x19, w1, sxtw 3
 	ldr	x5, [x5,-8]
 	str	x5, [x19,w1,sxtw 3]
 	.loc 1 3823 0 discriminator 3
@@ -7794,7 +7794,7 @@ ReorderLTList:
 	mov	w1, w2
 .L997:
 	.loc 1 3865 0 is_stmt 1
-	add	x5, x19, x1, sxtw 3
+	add	x5, x19, w1, sxtw 3
 	ldr	x5, [x5,-8]
 	str	x5, [x19,w1,sxtw 3]
 	.loc 1 3863 0 discriminator 3
@@ -8247,7 +8247,7 @@ GenPiclistfromFrmlist:
 	.loc 1 4343 0 is_stmt 1
 	ldr	x0, [x19,w20,uxtw 3]
 .LVL616:
-	add	x26, x19, x20, uxtw 3
+	add	x26, x19, w20, uxtw 3
 	ldrb	w1, [x0,1]
 	tbz	x1, 0, .L1071
 	.loc 1 4345 0
@@ -8332,7 +8332,7 @@ GenPiclistfromFrmlist:
 .L1058:
 	.loc 1 4295 0 is_stmt 1
 	ldr	x0, [x19,w20,uxtw 3]
-	add	x27, x19, x20, uxtw 3
+	add	x27, x19, w20, uxtw 3
 	ldrb	w1, [x0,1]
 	tbz	x1, 0, .L1055
 	.loc 1 4297 0
@@ -8366,7 +8366,7 @@ GenPiclistfromFrmlist:
 .L1100:
 	.loc 1 4309 0 is_stmt 1
 	ldr	x0, [x19,w21,uxtw 3]
-	add	x26, x19, x21, uxtw 3
+	add	x26, x19, w21, uxtw 3
 	ldrb	w1, [x0,1]
 	tbz	x1, 1, .L1060
 	.loc 1 4311 0
@@ -8417,7 +8417,7 @@ GenPiclistfromFrmlist:
 	.loc 1 4329 0 is_stmt 1
 	ldr	x0, [x19,w21,uxtw 3]
 .LVL634:
-	add	x27, x19, x21, uxtw 3
+	add	x27, x19, w21, uxtw 3
 	ldrb	w1, [x0,1]
 	tbz	x1, 1, .L1066
 	b	.L1121
@@ -8705,7 +8705,7 @@ InitListX:
 	adrp	x3, compare_fs_by_poc_asc
 	mov	x2, 8
 	add	x3, x3, :lo12:compare_fs_by_poc_asc
-	add	x0, x24, x21, uxtw 3
+	add	x0, x24, w21, uxtw 3
 	bl	qsort
 .LVL641:
 	.loc 1 4544 0
@@ -9496,7 +9496,7 @@ InitListX:
 	ldrb	w2, [x1,337]
 	cmp	w2, 1
 	bne	.L1176
-	add	x2, x20, x25, uxtw 3
+	add	x2, x20, w25, uxtw 3
 	.loc 1 4507 0
 	add	x2, x2, 32768
 	add	x0, x0, 8
@@ -13452,7 +13452,7 @@ WriteSliceMsg:
 	.loc 1 6425 0 discriminator 1
 	cmp	w1, 1
 	bhi	.L2048
-	add	x0, x19, x1, uxtw 2
+	add	x0, x19, w1, uxtw 2
 	.loc 1 6427 0
 	str	wzr, [x0,16]
 	.loc 1 6428 0
@@ -25541,7 +25541,7 @@ FindZeroBitsInSeg:
 	.loc 1 10700 0
 	sub	x22, x22, #1
 .LVL1841:
-	sub	x19, x22, x19, sxtw
+	sub	x19, x22, w19, sxtw
 	ldrb	w1, [x21,x19]
 	.loc 1 10703 0
 	tbnz	x1, 0, .L3355
@@ -27067,7 +27067,7 @@ OutputFrmFromDPB:
 	.cfi_offset 19, -32
 	.cfi_offset 20, -24
 	mov	w20, w1
-	add	x19, x0, x20, uxtw 3
+	add	x19, x0, w20, uxtw 3
 	.loc 1 1847 0
 	add	x19, x19, 32768
 	.loc 1 1844 0
@@ -28024,7 +28024,7 @@ H264DEC_GetRemainImg:
 	cmp	w5, w0
 	bhi	.L3641
 .L3639:
-	add	x22, x20, x19, uxtw 3
+	add	x22, x20, w19, uxtw 3
 .LVL2038:
 .LBE423:
 .LBE422:
@@ -29359,19 +29359,19 @@ H264DEC_Init:
 	.loc 1 11152 0
 	ldr	w1, [x3,664]
 	.loc 1 11154 0
-	add	x7, x0, x1, uxtw
+	add	x7, x0, w1, uxtw
 	str	x7, [x19,21624]
 	.loc 1 11155 0
 	ldr	w6, [x21,1136]
 	madd	w1, w6, w2, w1
 	.loc 1 11157 0
-	add	x9, x0, x1, uxtw
+	add	x9, x0, w1, uxtw
 	str	x9, [x19,21632]
 	.loc 1 11158 0
 	ldr	w8, [x21,1140]
 	madd	w1, w8, w23, w1
 	.loc 1 11160 0
-	add	x0, x0, x1, uxtw
+	add	x0, x0, w1, uxtw
 .LVL2138:
 	str	x0, [x20,584]
 	.loc 1 11161 0
@@ -29919,7 +29919,7 @@ FlushDPB:
 	cmp	w0, wzr
 	csel	w20, w20, w26, eq
 .L3829:
-	add	x27, x21, x20, uxtw 3
+	add	x27, x21, w20, uxtw 3
 .LBE442:
 .LBE441:
 .LBB444:
@@ -33938,7 +33938,7 @@ StorePicInDPB:
 	mov	w26, w0
 .LVL2374:
 .L4445:
-	add	x27, x25, x26, uxtw 3
+	add	x27, x25, w26, uxtw 3
 .LBB550:
 .LBB551:
 	.loc 1 1847 0 is_stmt 1

@@ -618,7 +618,7 @@ VDMHAL_CfgRpMsg:
 	beq	.L42
 	sub	w0, w26, #1
 	.loc 1 491 0
-	add	x0, x28, x0, sxtw 2
+	add	x0, x28, w0, sxtw 2
 	ldrsh	w0, [x0,42]
 	sub	w0, w0, #1
 	add	w0, w0, w27

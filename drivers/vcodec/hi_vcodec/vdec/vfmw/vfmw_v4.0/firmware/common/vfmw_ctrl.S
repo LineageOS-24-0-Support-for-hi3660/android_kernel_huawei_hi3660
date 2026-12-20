@@ -1781,7 +1781,7 @@ VCTRL_OpenDrivers:
 	ldr	w0, [x19,96]
 	.loc 1 897 0
 	ldr	x1, [x19,112]
-	add	x1, x1, x20, sxtw
+	add	x1, x1, w20, sxtw
 	.loc 1 896 0
 	add	w0, w20, w0
 	str	w0, [x19,24]
@@ -5485,7 +5485,7 @@ VCTRL_GetLinePointer:
 .LVL487:
 	.loc 1 3312 0
 	mul	w3, w3, w0
-	add	x2, x3, x2, uxtw
+	add	x2, x3, w2, uxtw
 .LVL488:
 	add	x0, x1, x2
 .LVL489:
@@ -5925,7 +5925,7 @@ VCTRL_CalcActualCrc:
 	add	x2, x2, 56
 	mov	w0, 27
 	.loc 1 3460 0
-	add	x23, x4, x23, uxtw
+	add	x23, x4, w23, uxtw
 .LVL553:
 	.loc 1 3463 0
 	lsr	w26, w21, 1
@@ -5933,7 +5933,7 @@ VCTRL_CalcActualCrc:
 	bl	dprint_linux_kernel
 .LVL554:
 	.loc 1 3461 0
-	add	x24, x25, x24, uxtw
+	add	x24, x25, w24, uxtw
 .LVL555:
 	.loc 1 3463 0
 	mov	w2, w20
@@ -6162,7 +6162,7 @@ VCTRL_AdjustYuv:
 	.loc 1 3502 0
 	mov	x1, x0
 	ubfx	x2, x20, 1, 31
-	add	x0, x22, x20, uxtw
+	add	x0, x22, w20, uxtw
 .LVL591:
 	bl	memcpy
 .LVL592:
@@ -10338,7 +10338,7 @@ VCTRL_CreateChan:
 	.loc 1 1698 0
 	str	w1, [x29,136]
 	.loc 1 1703 0
-	add	x5, x2, x3, sxtw
+	add	x5, x2, w3, sxtw
 	.loc 1 1702 0
 	add	w1, w3, w1
 	.loc 1 1704 0

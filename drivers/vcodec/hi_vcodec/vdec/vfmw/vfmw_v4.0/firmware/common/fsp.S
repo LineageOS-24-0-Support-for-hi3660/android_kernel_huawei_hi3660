@@ -195,7 +195,7 @@ FSP_SetRef.part.2:
 	cmp	w1, 1
 	bne	.L9
 	.loc 1 1021 0
-	add	x3, x20, x3, sxtw
+	add	x3, x20, w3, sxtw
 	strb	w21, [x3,14]
 	.loc 1 1023 0
 	mov	w1, 2
@@ -203,7 +203,7 @@ FSP_SetRef.part.2:
 	b	.L9
 .L11:
 	.loc 1 1032 0
-	add	x3, x20, x3, sxtw
+	add	x3, x20, w3, sxtw
 	strb	wzr, [x3,14]
 	.loc 1 1033 0
 	str	wzr, [x0,400]
@@ -1610,7 +1610,7 @@ FSP_PartitionFsMemory:
 	.loc 1 483 0
 	add	x0, x21, 12288
 	.loc 1 478 0
-	add	x1, x1, x5, sxtw 2
+	add	x1, x1, w5, sxtw 2
 	ldr	w1, [x1,8]
 	str	w1, [x21,13444]
 	.loc 1 482 0
@@ -1651,7 +1651,7 @@ FSP_PartitionFsMemory:
 .L194:
 	.loc 1 518 0
 	add	x2, x29, 104
-	add	x1, x2, x1, sxtw 2
+	add	x1, x2, w1, sxtw 2
 	ldr	w1, [x1,8]
 	.loc 1 502 0 discriminator 2
 	add	w3, w3, 1
@@ -2856,7 +2856,7 @@ FSP_NewLogicFs:
 	.loc 1 877 0
 	lsl	x2, x25, 6
 	.loc 1 878 0
-	add	x4, x21, x0, sxtw 2
+	add	x4, x21, w0, sxtw 2
 	.loc 1 877 0
 	sub	x2, x2, x25, lsl 4
 	.loc 1 884 0
@@ -3085,7 +3085,7 @@ FSP_RemovePmv:
 	cmp	w3, 19
 	bhi	.L320
 	.loc 1 967 0
-	add	x2, x0, x2, sxtw
+	add	x2, x0, w2, sxtw
 	strb	wzr, [x2,14]
 .L320:
 	.loc 1 969 0

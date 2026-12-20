@@ -97,7 +97,7 @@ BPD_CfgReg:
 	asr	w3, w1, 3
 	asr	w6, w6, 3
 	sxtw	x1, w6
-	add	x1, x1, x3, sxtw
+	add	x1, x1, w3, sxtw
 	add	x0, x0, x1
 .LVL7:
 	.loc 1 50 0

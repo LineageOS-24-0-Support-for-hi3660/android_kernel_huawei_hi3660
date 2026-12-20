@@ -971,7 +971,7 @@ DIVX3HAL_WriteSliceMsg:
 	cbz	w28, .L43
 	.loc 1 402 0 is_stmt 0 discriminator 1
 	sub	w0, w28, #1
-	add	x1, x27, x28, uxtw 2
+	add	x1, x27, w28, uxtw 2
 	ldr	w1, [x1,52]
 	add	x0, x27, x0, lsl 2
 	ldr	w0, [x0,52]
@@ -1007,8 +1007,8 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w19, w22
 	bcs	.L29
 	.loc 1 416 0
-	add	x0, x27, x28, uxtw 2
-	add	x1, x27, x19, uxtw 2
+	add	x0, x27, w28, uxtw 2
+	add	x1, x27, w19, uxtw 2
 	ldr	w0, [x0,52]
 	ldr	w1, [x1,52]
 	cmp	w1, w0
@@ -1019,7 +1019,7 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w19, w22
 	bcs	.L29
 	.loc 1 416 0 is_stmt 1
-	add	x1, x27, x19, uxtw 2
+	add	x1, x27, w19, uxtw 2
 	ldr	w1, [x1,52]
 	cmp	w1, w0
 	bhi	.L29
@@ -1029,7 +1029,7 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w19, w22
 	bcs	.L29
 	.loc 1 416 0 is_stmt 1
-	add	x1, x27, x19, uxtw 2
+	add	x1, x27, w19, uxtw 2
 	ldr	w1, [x1,52]
 	cmp	w1, w0
 	bhi	.L29
@@ -1039,7 +1039,7 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w19, w22
 	bcs	.L29
 	.loc 1 416 0 is_stmt 1
-	add	x1, x27, x19, uxtw 2
+	add	x1, x27, w19, uxtw 2
 	ldr	w1, [x1,52]
 	cmp	w0, w1
 	bcc	.L29
@@ -1049,7 +1049,7 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w22, w19
 	bls	.L29
 	.loc 1 416 0 is_stmt 1
-	add	x1, x27, x19, uxtw 2
+	add	x1, x27, w19, uxtw 2
 	ldr	w1, [x1,52]
 	cmp	w0, w1
 	bcc	.L29
@@ -1059,7 +1059,7 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w22, w19
 	bls	.L29
 	.loc 1 416 0 is_stmt 1
-	add	x1, x27, x19, uxtw 2
+	add	x1, x27, w19, uxtw 2
 	ldr	w1, [x1,52]
 	.loc 1 414 0 discriminator 2
 	add	w3, w28, 7
@@ -1070,7 +1070,7 @@ DIVX3HAL_WriteSliceMsg:
 	cmp	w19, w22
 	beq	.L44
 	.loc 1 429 0
-	add	x0, x27, x19, uxtw 2
+	add	x0, x27, w19, uxtw 2
 	ldr	w1, [x0,52]
 	.loc 1 430 0
 	ldr	w0, [x29,100]

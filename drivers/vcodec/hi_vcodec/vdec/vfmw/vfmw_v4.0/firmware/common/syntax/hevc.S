@@ -98,7 +98,7 @@ HEVC_InitSigLastScan:
 	asr	w14, w5, 2
 .LVL9:
 	.loc 1 170 0
-	add	x1, x0, x14, uxtw
+	add	x1, x0, w14, uxtw
 .LVL10:
 	ldrsb	w10, [x1,10]
 .LVL11:
@@ -1777,7 +1777,7 @@ HEVC_CalcTileInfo:
 	lsl	w4, w5, w7
 	.loc 1 1097 0
 	ldr	x0, [x20,27936]
-	add	x0, x0, x6, sxtw 1
+	add	x0, x0, w6, sxtw 1
 	ldrsh	w8, [x0,176]
 	add	w5, w8, w5
 	.loc 1 1100 0 discriminator 1
@@ -1794,7 +1794,7 @@ HEVC_CalcTileInfo:
 	cmp	w4, 255
 	bhi	.L195
 	uxtb	w2, w6
-	add	x0, x21, x4, sxtw
+	add	x0, x21, w4, sxtw
 	b	.L197
 .L198:
 	cmp	w4, 255
@@ -1828,7 +1828,7 @@ HEVC_CalcTileInfo:
 .LVL186:
 	.loc 1 1120 0
 	ldr	x0, [x20,27936]
-	add	x0, x0, x5, sxtw 1
+	add	x0, x0, w5, sxtw 1
 	ldrsh	w8, [x0,216]
 	add	w4, w8, w4
 	.loc 1 1123 0 discriminator 1
@@ -3699,7 +3699,7 @@ HEVC_IsRefListWrong:
 	cbnz	x0, .L380
 .L344:
 	.loc 1 3217 0
-	add	x21, x21, x19, sxtw 3
+	add	x21, x21, w19, sxtw 3
 .LVL338:
 	ldr	x3, [x21,2360]
 	adrp	x1, .LC47
@@ -6914,7 +6914,7 @@ HEVC_WriteSliceMsg:
 	.loc 1 5395 0 discriminator 1
 	cmp	w0, 1
 	bhi	.L640
-	add	x1, x20, x0, uxtw 2
+	add	x1, x20, w0, uxtw 2
 	.loc 1 5397 0
 	str	wzr, [x1,8]
 	.loc 1 5398 0
@@ -7852,7 +7852,7 @@ HEVC_GetVirAddr:
 	.cfi_startproc
 .LVL577:
 	.loc 1 5599 0
-	add	x0, x1, x0, uxtw 2
+	add	x0, x1, w0, uxtw 2
 .LVL578:
 	ret
 	.cfi_endproc
@@ -9058,7 +9058,7 @@ HEVC_InitListX:
 	cbz	w4, .L980
 	.loc 1 6305 0
 	ldr	x2, [x20]
-	add	x0, x20, x7, uxtw 3
+	add	x0, x20, w7, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 1
 	.loc 1 6305 0
@@ -9068,7 +9068,7 @@ HEVC_InitListX:
 	bls	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,8]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 2
 	.loc 1 6305 0
@@ -9078,7 +9078,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,16]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 3
 	.loc 1 6305 0
@@ -9088,7 +9088,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,24]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 4
 	.loc 1 6305 0
@@ -9098,7 +9098,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,32]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 5
 	.loc 1 6305 0
@@ -9108,7 +9108,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,40]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 6
 	.loc 1 6305 0
@@ -9118,7 +9118,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,48]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 7
 	.loc 1 6305 0
@@ -9128,7 +9128,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,56]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 8
 	.loc 1 6305 0
@@ -9138,7 +9138,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,64]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 9
 	.loc 1 6305 0
@@ -9148,7 +9148,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x29,144]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 10
 	.loc 1 6305 0
@@ -9158,7 +9158,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x29,152]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 11
 	.loc 1 6305 0
@@ -9168,7 +9168,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,88]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 12
 	.loc 1 6305 0
@@ -9178,7 +9178,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,96]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 13
 	.loc 1 6305 0
@@ -9188,7 +9188,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,104]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 14
 	.loc 1 6305 0
@@ -9198,7 +9198,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,112]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 15
 	.loc 1 6305 0
@@ -9208,7 +9208,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,120]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6303 0 discriminator 1
 	cmp	w4, 16
 	.loc 1 6305 0
@@ -9218,7 +9218,7 @@ HEVC_InitListX:
 	beq	.L981
 	.loc 1 6305 0
 	ldr	x2, [x20,128]
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	str	x2, [x0,136]
 .L981:
 	add	w7, w7, w4
@@ -9227,7 +9227,7 @@ HEVC_InitListX:
 	cbz	w1, .L982
 	.loc 1 6309 0
 	ldr	x2, [x20,w6,uxtw 3]
-	add	x0, x20, x7, uxtw 3
+	add	x0, x20, w7, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 1
 	.loc 1 6309 0
@@ -9237,7 +9237,7 @@ HEVC_InitListX:
 	bls	.L982
 	.loc 1 6309 0
 	add	w3, w6, 1
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 2
 	.loc 1 6309 0
@@ -9248,7 +9248,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 2
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 3
 	.loc 1 6309 0
@@ -9259,7 +9259,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 3
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 4
 	.loc 1 6309 0
@@ -9270,7 +9270,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 4
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 5
 	.loc 1 6309 0
@@ -9281,7 +9281,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 5
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 6
 	.loc 1 6309 0
@@ -9292,7 +9292,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 6
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 7
 	.loc 1 6309 0
@@ -9303,7 +9303,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 7
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 8
 	.loc 1 6309 0
@@ -9314,7 +9314,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 8
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 9
 	.loc 1 6309 0
@@ -9325,7 +9325,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 9
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 10
 	.loc 1 6309 0
@@ -9336,7 +9336,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 10
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 11
 	.loc 1 6309 0
@@ -9347,7 +9347,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 11
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 12
 	.loc 1 6309 0
@@ -9358,7 +9358,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 12
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 13
 	.loc 1 6309 0
@@ -9369,7 +9369,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 13
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 14
 	.loc 1 6309 0
@@ -9380,7 +9380,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w3, w6, 14
-	add	x0, x20, x0, uxtw 3
+	add	x0, x20, w0, uxtw 3
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 15
 	.loc 1 6309 0
@@ -9394,7 +9394,7 @@ HEVC_InitListX:
 	.loc 1 6307 0 discriminator 1
 	cmp	w1, 16
 	.loc 1 6309 0
-	add	x2, x20, x2, uxtw 3
+	add	x2, x20, w2, uxtw 3
 	add	w0, w7, 16
 	ldr	x1, [x20,w3,uxtw 3]
 	str	x1, [x2,136]
@@ -9402,7 +9402,7 @@ HEVC_InitListX:
 	beq	.L982
 	.loc 1 6309 0
 	add	w2, w6, 16
-	add	x3, x20, x0, uxtw 3
+	add	x3, x20, w0, uxtw 3
 	ldr	x0, [x20,w2,uxtw 3]
 	str	x0, [x3,136]
 .L982:
@@ -9633,7 +9633,7 @@ HEVC_InitListX:
 	msub	w5, w0, w5, w1
 .L1050:
 	.loc 1 6331 0
-	add	x5, x20, x5, uxtw 3
+	add	x5, x20, w5, uxtw 3
 	ldr	x0, [x5,136]
 	str	x0, [x19,2624]
 .L993:
@@ -9646,7 +9646,7 @@ HEVC_InitListX:
 	add	w20, w22, 1
 	.loc 1 6345 0 is_stmt 1
 	ldr	x0, [x19,2360]
-	add	x22, x19, x22, uxtw 3
+	add	x22, x19, w22, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w20, 17
 	.loc 1 6345 0
@@ -9657,7 +9657,7 @@ HEVC_InitListX:
 	add	w0, w20, 1
 	.loc 1 6345 0 is_stmt 1
 	ldr	x2, [x19,2360]
-	add	x20, x19, x20, uxtw 3
+	add	x20, x19, w20, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6345 0
@@ -9669,7 +9669,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 is_stmt 0 discriminator 3
 	add	w2, w0, 1
 	.loc 1 6345 0 is_stmt 1
-	add	x3, x19, x0, uxtw 3
+	add	x3, x19, w0, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9681,7 +9681,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w3, w0, 2
 	.loc 1 6345 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w3, 17
 	.loc 1 6345 0
@@ -9693,7 +9693,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w2, w0, 3
 	.loc 1 6345 0
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9705,7 +9705,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w3, w0, 4
 	.loc 1 6345 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w3, 17
 	.loc 1 6345 0
@@ -9717,7 +9717,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w2, w0, 5
 	.loc 1 6345 0
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9729,7 +9729,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w3, w0, 6
 	.loc 1 6345 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w3, 17
 	.loc 1 6345 0
@@ -9741,7 +9741,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w2, w0, 7
 	.loc 1 6345 0
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9753,7 +9753,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w3, w0, 8
 	.loc 1 6345 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w3, 17
 	.loc 1 6345 0
@@ -9765,7 +9765,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w2, w0, 9
 	.loc 1 6345 0
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9777,7 +9777,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w3, w0, 10
 	.loc 1 6345 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w3, 17
 	.loc 1 6345 0
@@ -9789,7 +9789,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w2, w0, 11
 	.loc 1 6345 0
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9801,7 +9801,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w3, w0, 12
 	.loc 1 6345 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w3, 17
 	.loc 1 6345 0
@@ -9813,7 +9813,7 @@ HEVC_InitListX:
 	.loc 1 6343 0 discriminator 3
 	add	w2, w0, 13
 	.loc 1 6345 0
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6345 0
@@ -9822,7 +9822,7 @@ HEVC_InitListX:
 	beq	.L995
 	.loc 1 6345 0
 	ldr	x3, [x19,2360]
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6343 0 discriminator 1
 	cmp	w0, 2
 	.loc 1 6345 0
@@ -9841,7 +9841,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 1
 	.loc 1 6349 0
-	add	x2, x19, x1, uxtw 3
+	add	x2, x19, w1, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9853,7 +9853,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 2
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -9865,7 +9865,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 3
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9877,7 +9877,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 4
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -9889,7 +9889,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 5
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9901,7 +9901,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 6
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -9913,7 +9913,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 7
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9925,7 +9925,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 8
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -9937,7 +9937,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 9
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9949,7 +9949,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 10
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -9961,7 +9961,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 11
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9973,7 +9973,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 12
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -9985,7 +9985,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 13
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -9997,7 +9997,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w2, w1, 14
 	.loc 1 6349 0
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w2, 17
 	.loc 1 6349 0
@@ -10009,7 +10009,7 @@ HEVC_InitListX:
 	.loc 1 6347 0 discriminator 3
 	add	w0, w1, 15
 	.loc 1 6349 0
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 6347 0 discriminator 1
 	cmp	w0, 17
 	.loc 1 6349 0
@@ -10018,7 +10018,7 @@ HEVC_InitListX:
 	beq	.L996
 	.loc 1 6349 0
 	ldr	x2, [x19,2496]
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	str	x2, [x0,2496]
 	.loc 1 6347 0 discriminator 1
 	cbnz	w1, .L996
@@ -10775,7 +10775,7 @@ HEVC_RemoveApcStore:
 	stp	x19, x20, [sp,16]
 	.cfi_offset 19, -16
 	.cfi_offset 20, -8
-	add	x20, x0, x1, uxtw 3
+	add	x20, x0, w1, uxtw 3
 	.loc 1 6643 0
 	ldr	x3, [x20,2696]
 	ldr	w1, [x3,28]
@@ -10783,7 +10783,7 @@ HEVC_RemoveApcStore:
 	cmp	w1, 16
 	beq	.L1340
 	.loc 1 6646 0
-	add	x1, x0, x1, uxtw 2
+	add	x1, x0, w1, uxtw 2
 	str	wzr, [x1,3248]
 	mov	x19, x0
 	.loc 1 6650 0
@@ -10893,7 +10893,7 @@ HEVC_RemoveUnusedApcStore:
 	mov	w0, 13
 	mov	x1, x22
 	.loc 1 6646 0
-	add	x5, x21, x4, uxtw 2
+	add	x5, x21, w4, uxtw 2
 	.loc 1 6643 0
 	cmp	w4, 16
 	beq	.L1347
@@ -11047,7 +11047,7 @@ HEVC_ApplyReferencePictureSet:
 	ldr	w2, [x3,12]
 .LVL670:
 .L1363:
-	add	x1, x27, x19, sxtw 2
+	add	x1, x27, w19, sxtw 2
 	.loc 1 6738 0 is_stmt 1
 	add	x1, x1, 53248
 	.loc 1 6740 0
@@ -11950,7 +11950,7 @@ HEVC_UpdateReflist:
 	bcs	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 1
-	add	x3, x19, x24, uxtw 3
+	add	x3, x19, w24, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -11959,7 +11959,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 2
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -11968,7 +11968,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 3
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -11977,7 +11977,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 4
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -11986,7 +11986,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 5
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -11995,7 +11995,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 6
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -12004,7 +12004,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 7
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -12013,7 +12013,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 8
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -12022,7 +12022,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 9
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -12031,7 +12031,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 10
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -12040,7 +12040,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 11
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -12049,7 +12049,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 12
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -12058,7 +12058,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 13
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -12067,7 +12067,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w3, w24, 14
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w3
 	.loc 1 7552 0
@@ -12076,7 +12076,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w2, w24, 15
-	add	x3, x19, x3, uxtw 3
+	add	x3, x19, w3, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w2
 	.loc 1 7552 0
@@ -12085,7 +12085,7 @@ HEVC_UpdateReflist:
 	bls	.L1524
 	.loc 1 7552 0
 	add	w24, w24, 16
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7550 0
 	cmp	w1, w24
 	.loc 1 7552 0
@@ -12093,7 +12093,7 @@ HEVC_UpdateReflist:
 	.loc 1 7550 0
 	bls	.L1524
 	.loc 1 7552 0
-	add	x24, x19, x24, uxtw 3
+	add	x24, x19, w24, uxtw 3
 	str	xzr, [x24,2832]
 .L1524:
 	.loc 1 7556 0
@@ -12282,7 +12282,7 @@ HEVC_UpdateReflist:
 	bcs	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 1
-	add	x2, x19, x23, uxtw 3
+	add	x2, x19, w23, uxtw 3
 	.loc 1 7582 0
 	cmp	w0, w1
 	.loc 1 7584 0
@@ -12291,7 +12291,7 @@ HEVC_UpdateReflist:
 	bcs	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 2
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12300,7 +12300,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 3
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w0, w1
 	.loc 1 7584 0
@@ -12309,7 +12309,7 @@ HEVC_UpdateReflist:
 	bcs	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 4
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12318,7 +12318,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 5
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w0
 	.loc 1 7584 0
@@ -12327,7 +12327,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 6
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12336,7 +12336,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 7
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w0
 	.loc 1 7584 0
@@ -12345,7 +12345,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 8
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12354,7 +12354,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 9
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w0
 	.loc 1 7584 0
@@ -12363,7 +12363,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 10
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12372,7 +12372,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 11
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w0
 	.loc 1 7584 0
@@ -12381,7 +12381,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 12
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12390,7 +12390,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 13
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w0
 	.loc 1 7584 0
@@ -12399,7 +12399,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w2, w23, 14
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w2
 	.loc 1 7584 0
@@ -12408,7 +12408,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w0, w23, 15
-	add	x2, x19, x2, uxtw 3
+	add	x2, x19, w2, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w0
 	.loc 1 7584 0
@@ -12417,7 +12417,7 @@ HEVC_UpdateReflist:
 	bls	.L1513
 	.loc 1 7584 0
 	add	w23, w23, 16
-	add	x0, x19, x0, uxtw 3
+	add	x0, x19, w0, uxtw 3
 	.loc 1 7582 0
 	cmp	w1, w23
 	.loc 1 7584 0
@@ -12425,7 +12425,7 @@ HEVC_UpdateReflist:
 	.loc 1 7582 0
 	bls	.L1513
 	.loc 1 7584 0
-	add	x23, x19, x23, uxtw 3
+	add	x23, x19, w23, uxtw 3
 	str	xzr, [x23,2968]
 .L1513:
 	.loc 1 7588 0
@@ -12468,7 +12468,7 @@ HEVC_UpdateReflist:
 	mov	w1, 1
 	str	w1, [x0,60]
 	.loc 1 7543 0
-	add	x0, x19, x24, uxtw 3
+	add	x0, x19, w24, uxtw 3
 	add	w24, w24, w1
 	.loc 1 7542 0
 	ldr	x1, [x23,2696]
@@ -12506,7 +12506,7 @@ HEVC_UpdateReflist:
 	mov	w1, 1
 	str	w1, [x0,60]
 	.loc 1 7574 0
-	add	x0, x19, x23, uxtw 3
+	add	x0, x19, w23, uxtw 3
 	add	w23, w23, w1
 	.loc 1 7573 0
 	ldr	x1, [x22,2696]
@@ -12745,10 +12745,10 @@ HEVC_UpdateLTReflist:
 	bne	.L1692
 	.loc 1 7629 0
 	strb	w14, [x4,1]
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 .LVL728:
 	.loc 1 7633 0
-	add	x1, x0, x12, sxtw 3
+	add	x1, x0, w12, sxtw 3
 .LVL729:
 	add	w12, w12, 1
 	.loc 1 7631 0
@@ -12787,7 +12787,7 @@ HEVC_UpdateLTReflist:
 	bge	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 1
-	add	x3, x0, x12, sxtw 3
+	add	x3, x0, w12, sxtw 3
 	.loc 1 7640 0
 	cmp	w2, w1
 	.loc 1 7642 0
@@ -12796,7 +12796,7 @@ HEVC_UpdateLTReflist:
 	bge	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 2
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w3, w1
 	.loc 1 7642 0
@@ -12805,7 +12805,7 @@ HEVC_UpdateLTReflist:
 	bge	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 3
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w2, w1
 	.loc 1 7642 0
@@ -12814,7 +12814,7 @@ HEVC_UpdateLTReflist:
 	bge	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 4
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w3, w1
 	.loc 1 7642 0
@@ -12823,7 +12823,7 @@ HEVC_UpdateLTReflist:
 	bge	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 5
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w2
 	.loc 1 7642 0
@@ -12832,7 +12832,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 6
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w3
 	.loc 1 7642 0
@@ -12841,7 +12841,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 7
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w2
 	.loc 1 7642 0
@@ -12850,7 +12850,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 8
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w3
 	.loc 1 7642 0
@@ -12859,7 +12859,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 9
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w2
 	.loc 1 7642 0
@@ -12868,7 +12868,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 10
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w3
 	.loc 1 7642 0
@@ -12877,7 +12877,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 11
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w2
 	.loc 1 7642 0
@@ -12886,7 +12886,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 12
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w3
 	.loc 1 7642 0
@@ -12895,7 +12895,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 13
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w2
 	.loc 1 7642 0
@@ -12904,7 +12904,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w3, w12, 14
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w3
 	.loc 1 7642 0
@@ -12913,7 +12913,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w2, w12, 15
-	add	x3, x0, x3, sxtw 3
+	add	x3, x0, w3, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w2
 	.loc 1 7642 0
@@ -12922,7 +12922,7 @@ HEVC_UpdateLTReflist:
 	ble	.L1687
 	.loc 1 7642 0
 	add	w12, w12, 16
-	add	x2, x0, x2, sxtw 3
+	add	x2, x0, w2, sxtw 3
 	.loc 1 7640 0
 	cmp	w1, w12
 	.loc 1 7642 0
@@ -12930,7 +12930,7 @@ HEVC_UpdateLTReflist:
 	.loc 1 7640 0
 	ble	.L1687
 	.loc 1 7642 0
-	add	x0, x0, x12, sxtw 3
+	add	x0, x0, w12, sxtw 3
 .LVL735:
 	str	xzr, [x0,3104]
 .LVL736:
@@ -14931,7 +14931,7 @@ HEVC_RemoveFrameStoreOutDPB:
 .LVL951:
 .L1900:
 	.loc 1 8442 0
-	add	x1, x19, x0, uxtw 3
+	add	x1, x19, w0, uxtw 3
 	str	xzr, [x1,2696]
 	.loc 1 8443 0
 	str	w0, [x19,2676]
@@ -15002,13 +15002,13 @@ HEVC_RemoveDummyFrame:
 	bcs	.L1908
 .L1918:
 	.loc 1 6694 0 is_stmt 1
-	add	x0, x20, x19, sxtw 3
+	add	x0, x20, w19, sxtw 3
 	ldr	x2, [x0,2696]
 	ldrb	w0, [x2]
 	cbz	w0, .L1910
 	.loc 1 6696 0
 	strb	wzr, [x2]
-	add	x24, x20, x21, uxtw 3
+	add	x24, x20, w21, uxtw 3
 .LBB902:
 .LBB900:
 	.loc 1 6650 0
@@ -15025,7 +15025,7 @@ HEVC_RemoveDummyFrame:
 	.loc 1 6643 0
 	ldr	w2, [x3,28]
 	.loc 1 6646 0
-	add	x4, x20, x2, uxtw 2
+	add	x4, x20, w2, uxtw 2
 	.loc 1 6643 0
 	cmp	w2, 16
 	beq	.L1911
@@ -15134,7 +15134,7 @@ HEVC_RemoveUnUsedFrameStore:
 	.loc 1 8392 0
 	mov	w23, 1
 .L1930:
-	add	x19, x21, x26, uxtw 3
+	add	x19, x21, w26, uxtw 3
 	.loc 1 8374 0
 	ldr	x1, [x19,2696]
 	ldr	w0, [x21,240]
@@ -15284,7 +15284,7 @@ HEVC_SimpleSlideDPB:
 	cmp	w0, 16
 	beq	.L1948
 	.loc 1 6646 0
-	add	x0, x19, x0, uxtw 2
+	add	x0, x19, w0, uxtw 2
 	str	wzr, [x0,3248]
 	.loc 1 6650 0
 	adrp	x1, .LC81
@@ -16828,7 +16828,7 @@ HEVC_CalScalingList:
 	.cfi_startproc
 .LVL1112:
 	.loc 1 9026 0
-	add	x4, x0, x2, uxtw 2
+	add	x4, x0, w2, uxtw 2
 	mov	w10, 6
 	ldr	w9, [x4,288]
 	uxtw	x3, w3
@@ -16852,7 +16852,7 @@ HEVC_CalScalingList:
 	bcs	.L2111
 	.loc 1 9030 0 discriminator 1
 	cbz	w9, .L2112
-	add	x2, x10, x5, uxtw
+	add	x2, x10, w5, uxtw
 	.loc 1 9033 0
 	mov	x7, x1
 	add	x2, x0, x2, lsl 2
@@ -16867,7 +16867,7 @@ HEVC_CalScalingList:
 .L2118:
 	.loc 1 9030 0 discriminator 2
 	add	w4, w4, 1
-	add	x3, x10, x5, uxtw
+	add	x3, x10, w5, uxtw
 	.loc 1 9030 0 is_stmt 0 discriminator 1
 	cmp	w4, w9
 	.loc 1 9033 0 is_stmt 1
@@ -16957,7 +16957,7 @@ HEVC_SetScalingList:
 	lsl	x0, x21, 3
 	sub	x21, x0, x21, lsl 1
 .L2128:
-	add	x1, x21, x19, uxtw
+	add	x1, x21, w19, uxtw
 	add	x1, x22, x1, lsl 6
 	.loc 1 8970 0
 	mov	w3, w19
@@ -17048,7 +17048,7 @@ HEVC_SetScalingList:
 	lsl	x0, x22, 3
 	sub	x22, x0, x22, lsl 1
 .L2133:
-	add	x1, x22, x19, uxtw
+	add	x1, x22, w19, uxtw
 	add	x1, x21, x1, lsl 6
 	.loc 1 8983 0
 	mov	w3, w19
@@ -17407,7 +17407,7 @@ HEVC_DecRefPicListsModification:
 .LBE1015:
 .LBE1014:
 	.loc 1 9294 0
-	add	x1, x24, x20, uxtw 2
+	add	x1, x24, w20, uxtw 2
 	str	w0, [x1,132]
 	.loc 1 9292 0 discriminator 3
 	add	w20, w20, 1
@@ -19421,7 +19421,7 @@ HEVC_Sei_Tone_Mapping_Info:
 	.loc 1 2815 0
 	ldr	w2, [x19,8]
 	mov	w0, 1
-	add	x19, x19, x23, uxtw 2
+	add	x19, x19, w23, uxtw 2
 .LVL1305:
 	.loc 1 2848 0
 	mov	w1, 0
@@ -20085,7 +20085,7 @@ HEVC_Sei_Active_Param_sets:
 .LBE1145:
 .LBE1148:
 	.loc 1 3029 0
-	add	x1, x22, x19, sxtw 2
+	add	x1, x22, w19, sxtw 2
 	str	w0, [x1,12]
 	.loc 1 3027 0 discriminator 3
 	add	w19, w19, 1
@@ -20142,7 +20142,7 @@ HEVC_Sei_Active_Param_sets:
 .LBE1146:
 .LBE1149:
 	.loc 1 3029 0
-	add	x1, x22, x19, sxtw 2
+	add	x1, x22, w19, sxtw 2
 	str	w0, [x1,12]
 	.loc 1 3027 0 discriminator 3
 	add	w19, w19, 1
@@ -20307,7 +20307,7 @@ HEVC_Sei_Buf_Period:
 .L2445:
 	.loc 1 3082 0
 	ldr	w1, [x19,28]
-	add	x23, x25, x24, uxtw 1
+	add	x23, x25, w24, uxtw 1
 .LBB1154:
 .LBB1155:
 	.loc 1 10335 0
@@ -22364,7 +22364,7 @@ HEVC_ProcessVPS:
 	cmp	w0, wzr
 	ble	.L2620
 	mov	w22, 0
-	add	x26, x20, x21, sxtw 2
+	add	x26, x20, w21, sxtw 2
 .L2619:
 	.loc 1 1224 0
 	mov	w4, w22
@@ -22621,7 +22621,7 @@ HEVC_ProcessVPS:
 	blt	.L2615
 	.loc 1 1200 0 is_stmt 1
 	ldr	w1, [x20,52]
-	add	x0, x20, x0, sxtw 2
+	add	x0, x20, w0, sxtw 2
 	str	w1, [x0,52]
 	.loc 1 1198 0 discriminator 3
 	add	w2, w22, 2
@@ -22637,7 +22637,7 @@ HEVC_ProcessVPS:
 	blt	.L2615
 	.loc 1 1200 0
 	ldr	w0, [x20,52]
-	add	x2, x20, x2, sxtw 2
+	add	x2, x20, w2, sxtw 2
 	str	w0, [x2,52]
 	.loc 1 1198 0 discriminator 3
 	add	w1, w22, 3
@@ -22653,7 +22653,7 @@ HEVC_ProcessVPS:
 	blt	.L2615
 	.loc 1 1200 0
 	ldr	w0, [x20,52]
-	add	x1, x20, x1, sxtw 2
+	add	x1, x20, w1, sxtw 2
 	str	w0, [x1,52]
 	.loc 1 1198 0 discriminator 3
 	add	w0, w22, 4
@@ -22669,7 +22669,7 @@ HEVC_ProcessVPS:
 	blt	.L2615
 	.loc 1 1200 0
 	ldr	w1, [x20,52]
-	add	x0, x20, x0, sxtw 2
+	add	x0, x20, w0, sxtw 2
 	str	w1, [x0,52]
 	.loc 1 1198 0 discriminator 3
 	add	w22, w22, 5
@@ -24957,7 +24957,7 @@ HEVC_Sei_Scalable_Nesting:
 .LBB1462:
 	.loc 1 10335 0
 	ldr	x0, [x21,2304]
-	add	x19, x23, x20, uxtw 2
+	add	x19, x23, w20, uxtw 2
 .LBE1462:
 .LBE1461:
 	.loc 1 2704 0
@@ -25153,7 +25153,7 @@ HEVC_Sei_Scalable_Nesting:
 .LBE1475:
 .LBE1474:
 	.loc 1 2722 0
-	add	x1, x20, x19, uxtw 2
+	add	x1, x20, w19, uxtw 2
 	str	w0, [x1,532]
 	.loc 1 2720 0 discriminator 3
 	add	w19, w19, 1
@@ -25553,7 +25553,7 @@ HEVC_DecScalingListData:
 	beq	.L2863
 	.loc 1 8896 0 is_stmt 0 discriminator 1
 	ldr	x1, [x29,120]
-	add	x1, x1, x0, uxtb
+	add	x1, x1, w0, uxtb
 	add	x1, x23, x1, lsl 2
 	ldr	w1, [x1,1668]
 .L2844:
@@ -25566,7 +25566,7 @@ HEVC_DecScalingListData:
 	beq	.L2876
 	.loc 1 8900 0 is_stmt 0 discriminator 2
 	ldr	x1, [x29,120]
-	add	x0, x1, x0, uxtb
+	add	x0, x1, w0, uxtb
 	add	x1, x23, x0, lsl 6
 	add	x1, x1, 49
 .LVL1876:
@@ -26224,7 +26224,7 @@ HEVC_ProcessSPS:
 	bhi	.L2919
 	.loc 1 1622 0 is_stmt 1
 	ldr	w2, [x19,380]
-	add	x1, x19, x1, uxtw 2
+	add	x1, x19, w1, uxtw 2
 	str	w2, [x1,380]
 	.loc 1 1620 0 discriminator 3
 	add	w2, w23, 2
@@ -26240,7 +26240,7 @@ HEVC_ProcessSPS:
 	bcc	.L2919
 	.loc 1 1622 0
 	ldr	w1, [x19,380]
-	add	x2, x19, x2, uxtw 2
+	add	x2, x19, w2, uxtw 2
 	str	w1, [x2,380]
 	.loc 1 1620 0 discriminator 3
 	add	w1, w23, 3
@@ -26256,7 +26256,7 @@ HEVC_ProcessSPS:
 	bhi	.L2919
 	.loc 1 1622 0
 	ldr	w2, [x19,380]
-	add	x1, x19, x1, uxtw 2
+	add	x1, x19, w1, uxtw 2
 	str	w2, [x1,380]
 	.loc 1 1620 0 discriminator 3
 	add	w2, w23, 4
@@ -26272,7 +26272,7 @@ HEVC_ProcessSPS:
 	bcc	.L2919
 	.loc 1 1622 0
 	ldr	w1, [x19,380]
-	add	x2, x19, x2, uxtw 2
+	add	x2, x19, w2, uxtw 2
 	str	w1, [x2,380]
 	.loc 1 1620 0 discriminator 3
 	add	w1, w23, 5
@@ -26288,7 +26288,7 @@ HEVC_ProcessSPS:
 	bcc	.L2919
 	.loc 1 1622 0
 	ldr	w2, [x19,380]
-	add	x1, x19, x1, uxtw 2
+	add	x1, x19, w1, uxtw 2
 	str	w2, [x1,380]
 	.loc 1 1620 0 discriminator 3
 	add	w23, w23, 6
@@ -26304,7 +26304,7 @@ HEVC_ProcessSPS:
 	bcc	.L2919
 	.loc 1 1622 0
 	ldr	w0, [x19,380]
-	add	x23, x19, x23, uxtw 2
+	add	x23, x19, w23, uxtw 2
 	str	w0, [x23,380]
 	.loc 1 1623 0
 	ldr	w0, [x19,404]
@@ -28690,7 +28690,7 @@ HEVC_ProcessPPS:
 	.loc 1 2157 0
 	sub	w2, w4, #1
 	ldrsh	w3, [x21,240]
-	add	x5, x19, x4, sxtw 1
+	add	x5, x19, w4, sxtw 1
 	.loc 1 2158 0 discriminator 1
 	cmp	w2, wzr
 	.loc 1 2157 0
@@ -28721,7 +28721,7 @@ HEVC_ProcessPPS:
 	ble	.L3207
 	.loc 1 2170 0
 	ldr	w0, [x19,72]
-	add	x5, x19, x0, sxtw 1
+	add	x5, x19, w0, sxtw 1
 	ldrsh	w3, [x21,244]
 	sub	w2, w0, #1
 	strh	w3, [x5,214]
@@ -29242,7 +29242,7 @@ HEVC_DecPredWeightTable:
 	.loc 1 9380 0
 	add	w6, w0, 128
 	uxtw	x2, w23
-	add	x2, x2, x28, uxtw 1
+	add	x2, x2, w28, uxtw 1
 	add	x2, x19, x2, lsl 2
 	cmp	w6, 255
 	.loc 1 9379 0
@@ -29495,7 +29495,7 @@ HEVC_DecPredWeightTable:
 	.loc 1 9455 0
 	add	w6, w0, 128
 	uxtw	x3, w23
-	add	x3, x3, x28, uxtw 1
+	add	x3, x3, w28, uxtw 1
 	add	x3, x19, x3, lsl 2
 	cmp	w6, 255
 	.loc 1 9454 0
@@ -33043,7 +33043,7 @@ HEVCDEC_Init:
 	.loc 1 10228 0
 	ldr	w5, [x8,664]
 	.loc 1 10230 0
-	add	x9, x1, x5, uxtw
+	add	x9, x1, w5, uxtw
 	.loc 1 10237 0
 	ldrsw	x0, [x19,156]
 	.loc 1 10245 0
@@ -33053,25 +33053,25 @@ HEVCDEC_Init:
 	.loc 1 10231 0
 	madd	w5, w10, w2, w5
 	.loc 1 10233 0
-	add	x7, x1, x5, uxtw
+	add	x7, x1, w5, uxtw
 	str	x7, [x19,2320]
 	.loc 1 10234 0
 	madd	w3, w3, w6, w5
 	.loc 1 10236 0
-	add	x4, x1, x3, uxtw
+	add	x4, x1, w3, uxtw
 	str	x4, [x19,2328]
 	.loc 1 10237 0
 	mov	w4, 2024
 	madd	w3, w4, w0, w3
 	.loc 1 10239 0
-	add	x0, x1, x3, uxtw
+	add	x0, x1, w3, uxtw
 	str	x0, [x23,3464]
 	.loc 1 10240 0
 	mov	w4, 1368
 	ldrsw	x6, [x19,144]
 	madd	w3, w4, w6, w3
 	.loc 1 10242 0
-	add	x4, x1, x3, uxtw
+	add	x4, x1, w3, uxtw
 	str	x4, [x23,3472]
 	.loc 1 10243 0
 	ldr	w4, [x19,160]
@@ -33086,7 +33086,7 @@ HEVCDEC_Init:
 	sub	w5, w11, w5, lsl 4
 	add	w3, w3, w5
 	.loc 1 10245 0
-	add	x1, x1, x3, uxtw
+	add	x1, x1, w3, uxtw
 .LVL2482:
 	str	x1, [x21,184]
 	.loc 1 10246 0
@@ -33689,7 +33689,7 @@ HEVC_InitPic:
 	cbnz	w0, .L3842
 	.loc 1 5938 0
 	ldr	w4, [x26,68]
-	add	x3, x26, x4, sxtw 1
+	add	x3, x26, w4, sxtw 1
 	ldr	w1, [x25,240]
 	sub	w0, w4, #1
 	strh	w1, [x3,174]
@@ -33716,7 +33716,7 @@ HEVC_InitPic:
 .L3804:
 	.loc 1 5944 0
 	ldr	w4, [x26,72]
-	add	x3, x26, x4, sxtw 1
+	add	x3, x26, w4, sxtw 1
 	ldr	w1, [x25,244]
 	sub	w0, w4, #1
 	strh	w1, [x3,214]
@@ -34579,7 +34579,7 @@ HEVC_IModeProcess:
 	cmp	w1, w3
 	beq	.L3862
 	.loc 1 7058 0
-	add	x1, x19, x1, uxtw 2
+	add	x1, x19, w1, uxtw 2
 	str	wzr, [x1,2112]
 	.loc 1 7059 0
 	str	w3, [x2,2380]
@@ -34808,7 +34808,7 @@ HEVC_OutputOneFrmFromDPB:
 	.cfi_offset 22, -8
 	.loc 1 7804 0
 	mov	w21, w1
-	add	x20, x0, x21, uxtw 3
+	add	x20, x0, w21, uxtw 3
 	.loc 1 7807 0
 	ldr	x1, [x20,2696]
 .LVL2616:
@@ -34857,7 +34857,7 @@ HEVC_OutputOneFrmFromDPB:
 	cmp	w0, 16
 	beq	.L3886
 	.loc 1 6646 0
-	add	x0, x19, x0, uxtw 2
+	add	x0, x19, w0, uxtw 2
 	str	wzr, [x0,3248]
 	.loc 1 6650 0
 	adrp	x1, .LC81
@@ -35142,7 +35142,7 @@ HEVC_OutputUnRefPicWithMinPoc:
 .LVL2646:
 	.loc 1 3339 0
 	ldr	w22, [x29,68]
-	add	x20, x19, x22, uxtw 3
+	add	x20, x19, w22, uxtw 3
 .LBB1812:
 .LBB1813:
 	.loc 1 7807 0
@@ -36098,7 +36098,7 @@ HEVC_InsertFrmInDPB:
 	bhi	.L4036
 	.loc 1 7668 0
 	ldr	x0, [x2,48]
-	add	x20, x21, x22, uxtw 3
+	add	x20, x21, w22, uxtw 3
 	str	x0, [x20,2696]
 	.loc 1 7670 0
 	mov	w1, 1
@@ -36690,14 +36690,14 @@ HEVC_StorePicInDPB:
 .LVL2768:
 .L4134:
 	.loc 1 6694 0 is_stmt 1
-	add	x0, x20, x19, sxtw 3
+	add	x0, x20, w19, sxtw 3
 	ldr	x0, [x0,2696]
 	ldrb	w1, [x0]
 .LVL2769:
 	cbz	w1, .L4101
 	.loc 1 6696 0
 	strb	wzr, [x0]
-	add	x25, x20, x21, uxtw 3
+	add	x25, x20, w21, uxtw 3
 .LBB1856:
 .LBB1855:
 	.loc 1 6643 0
@@ -36706,7 +36706,7 @@ HEVC_StorePicInDPB:
 	cmp	w0, 16
 	beq	.L4102
 	.loc 1 6646 0
-	add	x0, x20, x0, uxtw 2
+	add	x0, x20, w0, uxtw 2
 	str	wzr, [x0,3248]
 	.loc 1 6650 0
 	mov	x1, x22
@@ -36897,7 +36897,7 @@ HEVC_StorePicInDPB:
 	cmp	w0, w1
 	beq	.L4107
 	.loc 1 7058 0
-	add	x0, x20, x0, uxtw 2
+	add	x0, x20, w0, uxtw 2
 	str	wzr, [x0,2112]
 	.loc 1 7059 0
 	str	w1, [x21,2380]
@@ -37319,7 +37319,7 @@ HEVC_CreateLostPicture:
 	.loc 1 6984 0 is_stmt 1
 	ldr	w1, [x1,32]
 	.loc 1 6985 0
-	add	x19, x22, x19, sxtw 3
+	add	x19, x22, w19, sxtw 3
 	.loc 1 6984 0
 	ldr	w0, [x22,240]
 	bl	FSP_GetLogicFs

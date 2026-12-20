@@ -120,7 +120,7 @@ Get_VirAddr:
 	.cfi_startproc
 .LVL7:
 	.loc 1 252 0
-	add	x0, x1, x0, uxtw 2
+	add	x0, x1, w0, uxtw 2
 .LVL8:
 	ret
 	.cfi_endproc
@@ -3195,9 +3195,9 @@ H264HAL_StartDec:
 	.loc 1 1246 0
 	add	w5, w25, w20
 	.loc 1 1245 0
-	add	x19, x26, x19, sxtw
+	add	x19, x26, w19, sxtw
 	.loc 1 1246 0
-	add	x0, x26, x5, sxtw
+	add	x0, x26, w5, sxtw
 .LVL163:
 	.loc 1 1245 0
 	add	x19, x28, x19, lsl 2
@@ -3235,7 +3235,7 @@ H264HAL_StartDec:
 	add	w23, w0, w2
 .LVL165:
 	lsl	x1, x1, 4
-	add	x20, x1, x23, sxtw
+	add	x20, x1, w23, sxtw
 .LVL166:
 	add	x22, x22, x20, lsl 2
 	ldr	w0, [x22,36]
@@ -3287,7 +3287,7 @@ H264HAL_StartDec:
 	.loc 1 1285 0
 	add	w20, w25, w0
 .LVL172:
-	add	x20, x26, x20, sxtw
+	add	x20, x26, w20, sxtw
 	add	x20, x28, x20, lsl 2
 	.loc 1 1284 0
 	ldr	w7, [x19,48]

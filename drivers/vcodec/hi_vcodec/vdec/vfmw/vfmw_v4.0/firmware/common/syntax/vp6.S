@@ -959,7 +959,7 @@ VP6_BuildScanOrder:
 	cmp	w4, w5
 	bne	.L82
 	.loc 1 637 0
-	add	x4, x0, x6, uxtw
+	add	x4, x0, w6, uxtw
 	strb	w2, [x4,960]
 	.loc 1 633 0 discriminator 2
 	add	w2, w2, 1
@@ -1449,7 +1449,7 @@ VP6_ConfigureContexts:
 	add	x4, x1, :lo12:.LANCHOR0
 	.loc 1 854 0
 	ldrb	w24, [x15,514]
-	add	x1, x0, x25, uxtw
+	add	x1, x0, w25, uxtw
 	ldrb	w23, [x14,514]
 	ldrb	w25, [x1,514]
 	add	w3, w13, 1
@@ -1473,7 +1473,7 @@ VP6_ConfigureContexts:
 	.loc 1 860 0
 	add	x6, x0, x6
 	add	x4, x4, 8
-	add	x27, x0, x3, uxtw
+	add	x27, x0, w3, uxtw
 	.loc 1 854 0
 	mul	w1, w25, w1
 	.loc 1 860 0
@@ -4826,7 +4826,7 @@ VP6_BuildTreeTab:
 	.loc 1 1418 0
 	add	w3, w1, 1
 	.loc 1 1417 0
-	add	x4, x0, x1, uxtw
+	add	x4, x0, w1, uxtw
 	.loc 1 1418 0
 	add	x3, x0, x3
 	.loc 1 1417 0
@@ -5479,7 +5479,7 @@ VP6_ConvertBoolToHuff:
 .L377:
 	.loc 1 1501 0
 	mov	x1, x28
-	add	x0, x21, x27, uxtw
+	add	x0, x21, w27, uxtw
 	add	x0, x0, 564
 	add	w27, w27, 11
 	bl	VP6_BoolTreeToHuffCodes
@@ -7631,7 +7631,7 @@ VP6_Set_DecParam:
 	add	w1, w0, 7
 	csel	w0, w1, w0, lt
 	asr	w0, w0, 3
-	add	x23, x23, x0, sxtw
+	add	x23, x23, w0, sxtw
 	.loc 1 1972 0
 	mov	x0, x23
 	bl	MEM_Vir2Phy
@@ -8665,7 +8665,7 @@ VP6_BuildTables:
 	cmp	w2, w3
 	bne	.L568
 	.loc 1 637 0
-	add	x2, x19, x4, uxtw
+	add	x2, x19, w4, uxtw
 	strb	w0, [x2,960]
 	.loc 1 633 0 discriminator 2
 	add	w0, w0, 1

@@ -370,7 +370,7 @@ GetRawState:
 	.loc 1 317 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 3
+	add	x0, x1, w0, sxtw 3
 .LVL36:
 	ldr	x1, [x0,1880]
 	cbz	x1, .L41
@@ -1296,7 +1296,7 @@ DeleteLastSendRaw:
 	.loc 1 708 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, uxtw 3
+	add	x0, x1, w0, uxtw 3
 .LVL118:
 	ldr	x0, [x0,1880]
 .LVL119:
@@ -3326,7 +3326,7 @@ SM_Config:
 	.loc 1 1605 0
 	adrp	x0, .LANCHOR0
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x1, x0, x25, sxtw 3
+	add	x1, x0, w25, sxtw 3
 	ldr	x20, [x1,1880]
 .LVL311:
 	.loc 1 1606 0
@@ -3400,7 +3400,7 @@ SM_Config:
 	.loc 1 1664 0
 	add	w2, w4, w2
 .LVL315:
-	add	x21, x21, x24, sxtw
+	add	x21, x21, w24, sxtw
 	str	w2, [x26,116]
 	.loc 1 1665 0
 	add	x21, x3, x21
@@ -3589,7 +3589,7 @@ SM_Start:
 	.loc 1 1713 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 3
+	add	x0, x1, w0, sxtw 3
 .LVL342:
 	ldr	x0, [x0,1880]
 	cbz	x0, .L321
@@ -3621,7 +3621,7 @@ SM_Stop:
 	.loc 1 1733 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 3
+	add	x0, x1, w0, sxtw 3
 .LVL344:
 	ldr	x2, [x0,1880]
 	cbz	x2, .L331
@@ -3676,7 +3676,7 @@ SM_GetInfo:
 	.loc 1 1776 0
 	adrp	x2, .LANCHOR0
 	add	x2, x2, :lo12:.LANCHOR0
-	add	x0, x2, x0, sxtw 3
+	add	x0, x2, w0, sxtw 3
 .LVL346:
 	ldr	x0, [x0,1880]
 .LVL347:
@@ -3808,7 +3808,7 @@ SM_PushRaw:
 	.loc 1 1830 0
 	adrp	x2, .LANCHOR0
 	add	x2, x2, :lo12:.LANCHOR0
-	add	x0, x2, x0, sxtw 3
+	add	x0, x2, w0, sxtw 3
 .LVL356:
 	ldr	x3, [x0,1880]
 .LVL357:
@@ -3926,7 +3926,7 @@ SM_CopyRawToSeg:
 	.cfi_offset 28, -24
 	.loc 1 1848 0
 	add	x2, x2, :lo12:.LANCHOR0
-	add	x0, x2, x0, sxtw 3
+	add	x0, x2, w0, sxtw 3
 .LVL363:
 	ldr	x24, [x0,1880]
 .LVL364:
@@ -4319,7 +4319,7 @@ SM_CopyRawToSeg:
 	mov	w1, 3
 	ldr	w3, [x2,28]
 	sub	w1, w1, w3
-	add	x26, x26, x1, sxtw
+	add	x26, x26, w1, sxtw
 	b	.L371
 .LVL391:
 .L377:
@@ -4382,7 +4382,7 @@ SM_CopyRawToSeg:
 	.loc 1 1960 0
 	sub	w1, w1, w3
 	.loc 1 1959 0
-	add	x26, x26, x1, sxtw
+	add	x26, x26, w1, sxtw
 	b	.L371
 	.cfi_endproc
 .LFE2695:
@@ -4464,7 +4464,7 @@ SM_ReadStreamSeg:
 	adrp	x0, .LANCHOR0
 .LVL400:
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x0, x0, x21, sxtw 3
+	add	x0, x0, w21, sxtw 3
 	ldr	x19, [x0,1880]
 .LVL401:
 	.loc 1 2053 0
@@ -4640,7 +4640,7 @@ SM_ReleaseStreamSeg:
 	add	x2, x2, :lo12:.LANCHOR0
 	.loc 1 2109 0
 	.loc 1 2110 0
-	add	x0, x2, x0, sxtw 3
+	add	x0, x2, w0, sxtw 3
 .LVL424:
 	ldr	x0, [x0,1880]
 .LVL425:
@@ -4705,7 +4705,7 @@ SM_GiveThreadEvent:
 .LVL433:
 	.loc 1 2130 0
 	add	x0, x19, :lo12:.LANCHOR0
-	add	x0, x0, x22, sxtw 3
+	add	x0, x0, w22, sxtw 3
 	ldr	x0, [x0,1880]
 .LVL434:
 	.loc 1 2132 0
@@ -4807,7 +4807,7 @@ CalcInstBlockTime:
 	.cfi_offset 20, -8
 	.loc 1 2173 0
 	add	x2, x2, :lo12:.LANCHOR0
-	add	x0, x2, x0, sxtw 3
+	add	x0, x2, w0, sxtw 3
 .LVL446:
 	ldr	x20, [x0,1880]
 .LVL447:
@@ -4914,7 +4914,7 @@ SetInstMode:
 	.loc 1 2214 0
 	adrp	x2, .LANCHOR0
 	add	x2, x2, :lo12:.LANCHOR0
-	add	x0, x2, x0, sxtw 3
+	add	x0, x2, w0, sxtw 3
 .LVL458:
 	ldr	x0, [x0,1880]
 .LVL459:
@@ -5130,7 +5130,7 @@ WriteScdMsg:
 	.loc 1 2520 0
 	ldr	w1, [x19,32]
 	.loc 1 2521 0
-	add	x0, x3, x15, sxtw 2
+	add	x0, x3, w15, sxtw 2
 	.loc 1 2520 0
 	str	w1, [x3,w15,sxtw 2]
 	.loc 1 2522 0
@@ -5164,7 +5164,7 @@ WriteScdMsg:
 	.loc 1 2567 0
 	mov	w0, 1
 	.loc 1 2564 0
-	add	x3, x3, x15, sxtw 2
+	add	x3, x3, w15, sxtw 2
 .LVL475:
 	str	wzr, [x3,-4]
 	.loc 1 2567 0
@@ -5228,7 +5228,7 @@ WriteScdMsg:
 	.loc 1 2549 0
 	ldr	w1, [x29,152]
 	.loc 1 2550 0
-	add	x2, x3, x15, sxtw 2
+	add	x2, x3, w15, sxtw 2
 .LVL482:
 	.loc 1 2549 0
 	str	w1, [x3,w15,sxtw 2]
@@ -5955,7 +5955,7 @@ FillEosRawStream:
 	.loc 1 3593 0
 	ldr	x4, [x20,#:lo12:__stack_chk_guard]
 	.loc 1 3594 0
-	add	x3, x3, x0, sxtw 3
+	add	x3, x3, w0, sxtw 3
 	.loc 1 3596 0
 	add	x1, x1, 80
 	add	x0, x29, 48
@@ -6242,7 +6242,7 @@ RestoreCodecConfigData:
 	.loc 1 3732 0
 	ldr	x1, [x1,40]
 	sxtw	x2, w2
-	add	x0, x1, x0, uxtw
+	add	x0, x1, w0, uxtw
 	bl	memmove
 .LVL592:
 	.loc 1 3733 0
@@ -6326,7 +6326,7 @@ FillExtraData:
 	.loc 1 3754 0
 	adrp	x1, .LANCHOR0
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x0, x1, x0, sxtw 3
+	add	x0, x1, w0, sxtw 3
 .LVL599:
 	ldr	x20, [x0,1880]
 .LVL600:
@@ -6538,7 +6538,7 @@ FillExtraData:
 	mov	w21, 0
 	.loc 1 3803 0
 	ldr	x1, [x19,40]
-	add	x0, x1, x0, uxtw
+	add	x0, x1, w0, uxtw
 .L621:
 	.loc 1 3847 0
 	bl	memmove
@@ -6592,7 +6592,7 @@ FillExtraData:
 	.loc 1 3847 0
 	ldr	x1, [x19,40]
 	sxtw	x2, w6
-	add	x0, x1, x0, uxtw
+	add	x0, x1, w0, uxtw
 	b	.L621
 .LVL623:
 .L626:
@@ -6763,7 +6763,7 @@ ReleaseRawStreamData:
 	adrp	x1, .LANCHOR0
 .LVL642:
 	add	x1, x1, :lo12:.LANCHOR0
-	add	x1, x1, x20, sxtw 3
+	add	x1, x1, w20, sxtw 3
 	ldr	x1, [x1,1880]
 	cbz	x1, .L639
 .L631:
@@ -6862,7 +6862,7 @@ DeleteRawPacketInBuffer:
 	.loc 1 517 0
 	adrp	x0, .LANCHOR0
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x0, x0, x24, sxtw 3
+	add	x0, x0, w24, sxtw 3
 	ldr	x0, [x0,1880]
 .LVL656:
 	.loc 1 518 0
@@ -7068,7 +7068,7 @@ SM_Reset:
 	.loc 1 1223 0
 	adrp	x0, .LANCHOR0
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x0, x0, x20, sxtw 3
+	add	x0, x0, w20, sxtw 3
 	ldr	x19, [x0,1880]
 .LVL688:
 	.loc 1 1224 0
@@ -10228,7 +10228,7 @@ PrintScdRawState:
 	adrp	x1, .LC85
 	.loc 1 4482 0
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x19, x0, x19, sxtw 3
+	add	x19, x0, w19, sxtw 3
 .LVL1039:
 	ldr	x19, [x19,1880]
 	.loc 1 4484 0
@@ -11400,7 +11400,7 @@ SM_Wakeup:
 	bgt	.L1028
 .L1016:
 	.loc 1 4340 0 is_stmt 1
-	add	x1, x19, x0, sxtw 3
+	add	x1, x19, w0, sxtw 3
 	ldr	x1, [x1,1880]
 	cbz	x1, .L1015
 	.loc 1 4341 0
@@ -11604,7 +11604,7 @@ SM_SCDIntServeProc:
 .L1035:
 	.loc 1 4241 0
 	add	x22, x20, :lo12:.LANCHOR0
-	add	x0, x22, x23, sxtw 3
+	add	x0, x22, w23, sxtw 3
 .LVL1191:
 	ldr	x24, [x0,1880]
 .LVL1192:
@@ -11754,7 +11754,7 @@ SM_SCDIntServeProc:
 .LBB404:
 .LBB405:
 	.loc 1 4615 0
-	add	x22, x22, x25, sxtw 3
+	add	x22, x22, w25, sxtw 3
 	ldr	x2, [x22,1880]
 	.loc 1 4617 0
 	adrp	x1, .LC100
@@ -11821,7 +11821,7 @@ SM_SCDIntServeProc:
 .LBB408:
 .LBB409:
 	.loc 1 4615 0
-	add	x22, x22, x24, sxtw 3
+	add	x22, x22, w24, sxtw 3
 	ldr	x2, [x22,1880]
 	.loc 1 4617 0
 	adrp	x1, .LC100
@@ -11947,7 +11947,7 @@ PrintSmInfo:
 	.loc 1 4516 0
 	ldr	x2, [x21,#:lo12:__stack_chk_guard]
 	.loc 1 4520 0
-	add	x1, x27, x19, sxtw 3
+	add	x1, x27, w19, sxtw 3
 	ldr	x24, [x1,1880]
 .LVL1230:
 	.loc 1 4522 0
@@ -12464,7 +12464,7 @@ PrintScdSegState:
 	adrp	x1, .LC100
 	.loc 1 4615 0
 	add	x0, x0, :lo12:.LANCHOR0
-	add	x19, x0, x19, sxtw 3
+	add	x19, x0, w19, sxtw 3
 .LVL1287:
 	ldr	x19, [x19,1880]
 	.loc 1 4617 0

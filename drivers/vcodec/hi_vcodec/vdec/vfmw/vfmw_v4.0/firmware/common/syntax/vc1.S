@@ -4094,7 +4094,7 @@ VC1_Vfmw_GetStreamInfo:
 	add	w1, w0, 7
 	csel	w0, w1, w0, lt
 	asr	w0, w0, 3
-	add	x0, x23, x0, sxtw
+	add	x0, x23, w0, sxtw
 	str	x0, [x21,24536]
 	.loc 1 1894 0
 	ldr	x0, [x21,5624]
@@ -4652,7 +4652,7 @@ VC1_Vfmw_GetStreamInfo:
 	.loc 1 1915 0 is_stmt 1
 	add	x0, x21, 2488
 	.loc 1 1907 0
-	add	x1, x4, x2, sxtw
+	add	x1, x4, w2, sxtw
 	.loc 1 1915 0
 	add	x0, x0, 20480
 	.loc 1 1907 0
@@ -5317,7 +5317,7 @@ VC1_DecMvmodeProgrB:
 	.loc 1 2676 0
 	cmp	x2, x1
 	.loc 1 2674 0
-	add	x0, x3, x0, sxtw 2
+	add	x0, x3, w0, sxtw 2
 	.loc 1 2673 0
 	mov	w3, 1
 	str	w3, [x29,36]
@@ -7688,7 +7688,7 @@ VC1_RecordSlcStream:
 	cmp	w5, wzr
 	csel	w0, w0, w5, lt
 	asr	w0, w0, 3
-	add	x2, x2, x0, sxtw
+	add	x2, x2, w0, sxtw
 .LVL667:
 	str	x2, [x3,22048]
 	.loc 1 4925 0
@@ -14297,7 +14297,7 @@ VC1_Vfmw_ParseAdvHdr:
 	.loc 1 5037 0
 	mov	x0, x20
 	.loc 1 5036 0
-	add	x21, x21, x2, sxtw
+	add	x21, x21, w2, sxtw
 .LVL1295:
 	.loc 1 5037 0
 	sub	w2, w1, w2
@@ -14508,7 +14508,7 @@ VC1_Vfmw_ParseAdvHdr:
 	cmp	w4, wzr
 	csel	w0, w0, w4, lt
 	asr	w0, w0, 3
-	add	x21, x21, x0, sxtw
+	add	x21, x21, w0, sxtw
 .LVL1318:
 	str	x21, [x1,22048]
 	.loc 1 4925 0
@@ -14823,7 +14823,7 @@ VC1_Vfmw_ParseAdvHdr:
 	cmp	w2, wzr
 	csel	w2, w0, w2, lt
 	asr	w2, w2, 3
-	add	x2, x21, x2, sxtw
+	add	x2, x21, w2, sxtw
 	str	x2, [x1,22048]
 	.loc 1 4925 0
 	ldr	w0, [x3,32]

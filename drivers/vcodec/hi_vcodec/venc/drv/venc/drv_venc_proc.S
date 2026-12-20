@@ -872,7 +872,7 @@ VENC_DRV_ProcWrite:
 	mov	x5, x1
 	.loc 1 453 0 discriminator 1
 	mov	w3, 0
-	add	x1, x1, x2, sxtw
+	add	x1, x1, w2, sxtw
 	b	.L54
 .L174:
 	.loc 1 456 0

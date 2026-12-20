@@ -1178,9 +1178,9 @@ MP4HAL_CfgDnMsg:
 	.loc 1 591 0
 	add	w0, w20, 32
 	.loc 1 590 0
-	add	x1, x19, x1, sxtw
+	add	x1, x19, w1, sxtw
 	.loc 1 591 0
-	add	x0, x19, x0, sxtw
+	add	x0, x19, w0, sxtw
 	.loc 1 590 0
 	ldrb	w1, [x1,32]
 	.loc 1 591 0
@@ -1188,7 +1188,7 @@ MP4HAL_CfgDnMsg:
 	.loc 1 593 0
 	sxtw	x2, w2
 	.loc 1 589 0
-	add	x0, x19, x20, sxtw
+	add	x0, x19, w20, sxtw
 	.loc 1 593 0
 	add	x2, x2, 112
 	.loc 1 589 0
@@ -1198,7 +1198,7 @@ MP4HAL_CfgDnMsg:
 	.loc 1 591 0
 	lsl	w3, w3, 16
 	.loc 1 592 0
-	add	x20, x19, x20, sxtw
+	add	x20, x19, w20, sxtw
 	ldrb	w20, [x20,32]
 	orr	w3, w3, w1, lsl 8
 	.loc 1 591 0
@@ -1324,9 +1324,9 @@ MP4HAL_CfgDnMsg:
 	.loc 1 605 0
 	add	w0, w20, 32
 	.loc 1 604 0
-	add	x1, x19, x1, sxtw
+	add	x1, x19, w1, sxtw
 	.loc 1 605 0
-	add	x0, x19, x0, sxtw
+	add	x0, x19, w0, sxtw
 	.loc 1 604 0
 	ldrb	w1, [x1,96]
 	.loc 1 605 0
@@ -1334,7 +1334,7 @@ MP4HAL_CfgDnMsg:
 	.loc 1 607 0
 	sxtw	x2, w2
 	.loc 1 603 0
-	add	x0, x19, x20, sxtw
+	add	x0, x19, w20, sxtw
 	.loc 1 607 0
 	add	x2, x2, 112
 	.loc 1 603 0
@@ -1344,7 +1344,7 @@ MP4HAL_CfgDnMsg:
 	.loc 1 605 0
 	lsl	w3, w3, 16
 	.loc 1 606 0
-	add	x20, x19, x20, sxtw
+	add	x20, x19, w20, sxtw
 	ldrb	w20, [x20,96]
 	orr	w3, w3, w1, lsl 8
 	.loc 1 605 0
@@ -1611,7 +1611,7 @@ MP4HAL_WriteSlicMsg:
 	strb	w1, [x29,135]
 .LVL121:
 	.loc 1 741 0
-	add	x19, x19, x3, sxtw 2
+	add	x19, x19, w3, sxtw 2
 	lsl	x19, x19, 5
 	ldr	w7, [x29,132]
 	.loc 1 742 0

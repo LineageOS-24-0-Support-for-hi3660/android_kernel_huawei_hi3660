@@ -15,7 +15,7 @@ MP2_SearchStartCode.part.0:
 	add	x2, x0, 2
 .LVL1:
 	.loc 1 1556 0
-	add	x4, x0, x1, sxtw
+	add	x4, x0, w1, sxtw
 .LVL2:
 .L12:
 	.loc 1 1557 0 discriminator 1
@@ -3762,7 +3762,7 @@ MP2_GetUsrData:
 .L393:
 	.loc 1 1909 0
 	ldr	w0, [x20,264]
-	add	x19, x23, x19, uxtw 3
+	add	x19, x23, w19, uxtw 3
 	add	x19, x19, 61440
 	bl	GetUsd
 .LVL309:
@@ -3773,7 +3773,7 @@ MP2_GetUsrData:
 	.loc 1 1910 0
 	add	x2, x1, 16384
 	ldr	w3, [x2,2688]
-	add	x1, x1, x3, sxtw 3
+	add	x1, x1, w3, sxtw 3
 	ldr	x1, [x1,19040]
 	cbz	x1, .L395
 	.loc 1 1912 0
@@ -4693,7 +4693,7 @@ sequence_header:
 	ldrb	w19, [x25],1
 	mov	x0, x20
 	mov	w1, 8
-	add	x19, x21, x19, sxtw 2
+	add	x19, x21, w19, sxtw 2
 	add	x19, x19, 49152
 	bl	BsGet
 .LVL395:
@@ -4720,7 +4720,7 @@ sequence_header:
 	ldrb	w19, [x22],1
 	mov	x0, x20
 	mov	w1, 8
-	add	x19, x21, x19, sxtw 2
+	add	x19, x21, w19, sxtw 2
 	add	x19, x19, 49152
 	bl	BsGet
 .LVL397:
@@ -5495,7 +5495,7 @@ quant_matrix_extension:
 	ldrb	w19, [x21],1
 	mov	x0, x20
 	mov	w1, 8
-	add	x19, x22, x19, sxtw 2
+	add	x19, x22, w19, sxtw 2
 	add	x19, x19, 49152
 	bl	BsGet
 .LVL477:
@@ -5523,7 +5523,7 @@ quant_matrix_extension:
 	ldrb	w19, [x21],1
 	mov	x0, x20
 	mov	w1, 8
-	add	x19, x22, x19, sxtw 2
+	add	x19, x22, w19, sxtw 2
 	add	x19, x19, 49152
 	bl	BsGet
 .LVL479:
