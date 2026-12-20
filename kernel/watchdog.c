@@ -675,6 +675,7 @@ void __init lockup_detector_init(void)
 		watchdog_enable_all_cpus();
 }
 
+
 #ifdef CONFIG_HISI_SP805_WATCHDOG
 void watchdog_lockup_panic_config(void)
 {
@@ -684,20 +685,24 @@ void watchdog_lockup_panic_config(void)
 	sp805_running = true;
 }
 
+
 bool watchdog_softlockup_happen(void)
 {
 	return softlockup_panic_happen;
 }
+
 
 bool watchdog_othercpu_hardlockup_happen(void)
 {
 	return false;
 }
 
+
 bool watchdog_sp805_hardlockup_happen(void)
 {
 	return sp805_hardlockup_panic_happen;
 }
+
 
 void watchdog_set_thresh(int timeout)
 {
@@ -717,6 +722,7 @@ static int is_hardlockup_sp805(unsigned int cpu)
 	per_cpu(hrtimer_interrupts_saved, cpu) = hrint;
 	return 0;
 }
+
 
 void watchdog_check_hardlockup_sp805(void)
 {

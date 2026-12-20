@@ -26,6 +26,9 @@
 
 #ifndef __ASSEMBLY__
 
+struct task_struct;
+static inline void *task_stack_page(const struct task_struct *task);
+
 /*
  * Default implementation of macro that returns current
  * instruction pointer ("program counter").

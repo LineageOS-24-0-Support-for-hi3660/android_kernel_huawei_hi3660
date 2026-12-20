@@ -7,10 +7,9 @@
 #include <linux/slab.h>
 #include <linux/errno.h>
 #include <linux/sched.h>
-#include <linux/pmalloc.h>
 #include "hashtab.h"
 
-extern struct gen_pool *selinux_pool;
+static struct kmem_cache *hashtab_node_cachep;
 
 struct hashtab *hashtab_create(u32 (*hash_value)(struct hashtab *h, const void *key),
 			       int (*keycmp)(struct hashtab *h, const void *key1, const void *key2),
@@ -19,18 +18,17 @@ struct hashtab *hashtab_create(u32 (*hash_value)(struct hashtab *h, const void *
 	struct hashtab *p;
 	u32 i;
 
-	p = pzalloc(selinux_pool, sizeof(*p), GFP_KERNEL);
-	if (p == NULL)
+	p = kzalloc(sizeof(*p), GFP_KERNEL);
+	if (!p)
 		return p;
 
 	p->size = size;
 	p->nel = 0;
 	p->hash_value = hash_value;
 	p->keycmp = keycmp;
-	p->htable = pmalloc(selinux_pool, sizeof(*(p->htable)) * size,
-			    GFP_KERNEL);
-	if (p->htable == NULL) {
-		pfree(selinux_pool, p);
+	p->htable = kmalloc_array(size, sizeof(*p->htable), GFP_KERNEL);
+	if (!p->htable) {
+		kfree(p);
 		return NULL;
 	}
 
@@ -61,8 +59,8 @@ int hashtab_insert(struct hashtab *h, void *key, void *datum)
 	if (cur && (h->keycmp(h, key, cur->key) == 0))
 		return -EEXIST;
 
-	newnode = pzalloc(selinux_pool, sizeof(*newnode), GFP_KERNEL);
-	if (newnode == NULL)
+	newnode = kmem_cache_zalloc(hashtab_node_cachep, GFP_KERNEL);
+	if (!newnode)
 		return -ENOMEM;
 	newnode->key = key;
 	newnode->datum = datum;
@@ -91,7 +89,7 @@ void *hashtab_search(struct hashtab *h, const void *key)
 	while (cur && h->keycmp(h, key, cur->key) > 0)
 		cur = cur->next;
 
-	if (cur == NULL || (h->keycmp(h, key, cur->key) != 0))
+	if (!cur || (h->keycmp(h, key, cur->key) != 0))
 		return NULL;
 
 	return cur->datum;
@@ -110,15 +108,15 @@ void hashtab_destroy(struct hashtab *h)
 		while (cur) {
 			temp = cur;
 			cur = cur->next;
-			pfree(selinux_pool, temp);
+			kmem_cache_free(hashtab_node_cachep, temp);
 		}
 		h->htable[i] = NULL;
 	}
 
-	pfree(selinux_pool, h->htable);
+	kfree(h->htable);
 	h->htable = NULL;
 
-	pfree(selinux_pool, h);
+	kfree(h);
 }
 
 int hashtab_map(struct hashtab *h,
@@ -169,4 +167,11 @@ void hashtab_stat(struct hashtab *h, struct hashtab_info *info)
 
 	info->slots_used = slots_used;
 	info->max_chain_len = max_chain_len;
+}
+
+void __init hashtab_cache_init(void)
+{
+		hashtab_node_cachep = kmem_cache_create("hashtab_node",
+			sizeof(struct hashtab_node),
+			0, SLAB_PANIC, NULL);
 }

@@ -41,9 +41,6 @@
 #include <asm/compiler.h>
 #include <linux/hisi/hisi_hkip.h>
 
-#define VERIFY_READ 0
-#define VERIFY_WRITE 1
-
 /*
  * The exception table consists of pairs of relative offsets: the first
  * is the relative offset to an instruction that is allowed to fault,

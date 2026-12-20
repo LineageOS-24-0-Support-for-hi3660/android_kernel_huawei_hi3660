@@ -175,6 +175,7 @@ void *ceph_kvmalloc(size_t size, gfp_t flags)
 	}
 
 	return __vmalloc(size, flags | __GFP_HIGHMEM, PAGE_KERNEL);
+	return __vmalloc(size, flags);
 }
 
 

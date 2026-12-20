@@ -32,6 +32,7 @@
 #define dsb(opt)	asm volatile("dsb " #opt : : : "memory")
 
 #define csdb()		asm volatile("hint #20" : : : "memory")
+#define barrier_nospec()	csdb()
 
 #define mb()		dsb(sy)
 #define rmb()		dsb(ld)

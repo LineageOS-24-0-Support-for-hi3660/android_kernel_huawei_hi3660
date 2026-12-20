@@ -1020,7 +1020,7 @@ schedtune_accept_deltas(int nrg_delta, int cap_delta,
 
 int
 sysctl_sched_cfs_boost_handler(struct ctl_table *table, int write,
-			       void __user *buffer, size_t *lenp,
+			       void *buffer, size_t *lenp,
 			       loff_t *ppos)
 {
 	int ret = proc_dointvec_minmax(table, write, buffer, lenp, ppos);

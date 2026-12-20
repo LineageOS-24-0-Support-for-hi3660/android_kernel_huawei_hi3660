@@ -149,9 +149,10 @@ long strlen_user(const char __user *str)
 		long retval;
 
 		if (user_access_begin(VERIFY_READ, str, max)) {
-		    retval = do_strnlen_user(str, ~0ul, max);
-		    user_access_end();
-		    return retval;
+			retval = do_strnlen_user(str, ~0ul, max);
+			user_access_end();
+			return retval;
+
 		}
 	}
 	return 0;

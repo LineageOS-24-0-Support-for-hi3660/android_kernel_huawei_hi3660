@@ -389,6 +389,7 @@ static int klp_enable_func(struct klp_func *func)
 		func->state = KLP_ENABLED;
 	}
 
+
 	return ret;
 }
 

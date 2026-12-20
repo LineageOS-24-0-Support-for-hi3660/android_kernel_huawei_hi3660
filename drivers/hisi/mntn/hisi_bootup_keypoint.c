@@ -11,6 +11,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/init.h>
+#include <linux/lsm_hooks.h>
 #include <linux/kthread.h>
 #include <linux/semaphore.h>
 #include <linux/io.h>
@@ -442,4 +443,12 @@ static int __init security_stage_init(void)
 	set_boot_keypoint(STAGE_KERNEL_SECURITY_INITCALL);
 	return 0;
 }
-security_initcall(security_stage_init);
+#ifdef CONFIG_SECURITY
+DEFINE_LSM(hisi_bootup_keypoint) = {
+	.name = "hisi_bootup_keypoint",
+	.order = LSM_ORDER_FIRST,
+	.init = security_stage_init,
+};
+#else
+early_initcall(security_stage_init);
+#endif
