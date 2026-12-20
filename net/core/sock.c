@@ -270,6 +270,8 @@ char *const af_family_clock_key_strings[AF_MAX + 1] = {
   "clock-AF_IEEE802154", "clock-AF_CAIF" , "clock-AF_ALG"      ,
   "clock-AF_NFC"   , "clock-AF_VSOCK"    , "clock-AF_KCM"      ,
   "clock-AF_QIPCRTR", "clock-AF_MAX"
+};
+
 static const char *const af_family_clock_key_strings[AF_MAX+1] = {
 	_sock_locks("clock-")
 };
