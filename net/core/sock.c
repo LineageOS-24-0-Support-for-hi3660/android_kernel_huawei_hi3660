@@ -272,10 +272,6 @@ char *const af_family_clock_key_strings[AF_MAX + 1] = {
   "clock-AF_QIPCRTR", "clock-AF_MAX"
 };
 
-static const char *const af_family_clock_key_strings[AF_MAX+1] = {
-	_sock_locks("clock-")
-};
-
 static const char *const af_family_kern_key_strings[AF_MAX+1] = {
 	_sock_locks("k-sk_lock-")
 };
@@ -294,7 +290,6 @@ static const char *const af_family_kern_clock_key_strings[AF_MAX+1] = {
 static
 #endif
 struct lock_class_key af_callback_keys[AF_MAX];
-static struct lock_class_key af_callback_keys[AF_MAX];
 static struct lock_class_key af_kern_callback_keys[AF_MAX];
 
 /* Take into consideration the size of the struct sk_buff overhead in the
@@ -1322,9 +1317,6 @@ static int sk_getsockopt(struct sock *sk, int level, int optname,
 		if (len > sizeof(peercred))
 			len = sizeof(peercred);
 		cred_to_ucred(sk->sk_peer_pid, sk->sk_peer_cred, &peercred);
-		if (copy_to_user(optval, &peercred, len))
-		spin_unlock(&sk->sk_peer_lock);
-
 		if (copy_to_sockptr(optval, &peercred, len))
 			return -EFAULT;
 		goto lenout;
@@ -1541,9 +1533,6 @@ void sock_lock_init(struct sock *sk)
 		}
 #endif
 
-	sock_lock_init_class_and_name(sk,
-static inline void sock_lock_init(struct sock *sk)
-{
 	if (sk->sk_kern_sock)
 		sock_lock_init_class_and_name(
 			sk,
