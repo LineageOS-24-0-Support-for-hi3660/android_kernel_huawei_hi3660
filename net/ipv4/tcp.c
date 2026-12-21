@@ -1580,7 +1580,6 @@ new_segment:
 				nm_nse(sk, skb, old_len, skb->len - old_len,
 					NM_TCP, NM_UPLINK, NM_FUNC_HTTP);
 #endif /* CONFIG_HW_NETWORK_MEASUREMENT */
-		} else {
 		} else if (!uarg || !uarg->zerocopy) {
 			bool merge = true;
 			int i = skb_shinfo(skb)->nr_frags;

@@ -271,7 +271,9 @@ static struct sock *__udp6_lib_lookup_skb(struct sk_buff *skb,
 	const struct ipv6hdr *iph = ipv6_hdr(skb);
 	struct sock *sk;
 
-	sk = skb_steal_sock(skb);
+	bool refcounted;
+
+	sk = skb_steal_sock(skb, &refcounted);
 	if (unlikely(sk))
 		return sk;
 	return __udp6_lib_lookup(dev_net(skb->dev), &iph->saddr, sport,
@@ -804,7 +806,7 @@ int __udp6_lib_rcv(struct sk_buff *skb, struct udp_table *udptable,
 		int ret;
 
 		if (unlikely(sk->sk_rx_dst != dst))
-			udp6_sk_rx_dst_set(sk, dst);
+			inet_sk_rx_dst_set(sk, skb);
 
 		ret = udpv6_queue_rcv_skb(sk, skb);
 		if (refcounted)
