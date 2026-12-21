@@ -5835,9 +5835,8 @@ void tcp_check_space(struct sock *sk)
 		    test_bit(SOCK_NOSPACE, &sk->sk_socket->flags)))
 #else
 		if (sk->sk_socket &&
-		    test_bit(SOCK_NOSPACE, &sk->sk_socket->flags))
-#endif
 		    test_bit(SOCK_NOSPACE, &sk->sk_socket->flags)) {
+#endif
 			tcp_new_space(sk);
 			if (!test_bit(SOCK_NOSPACE, &sk->sk_socket->flags))
 				tcp_chrono_stop(sk, TCP_CHRONO_SNDBUF_LIMITED);
@@ -7460,7 +7459,7 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
 #ifdef CONFIG_MPTCP
 	if (((!is_meta_sk(sk) && net->ipv4.sysctl_tcp_syncookies == 2) ||
 	     inet_csk_reqsk_queue_is_full(sk)) && !isn) {
-		want_cookie = tcp_syn_flood_action(sk, skb, rsk_ops->slab_name);
+		want_cookie = tcp_syn_flood_action(sk, rsk_ops->slab_name);
 		if (!want_cookie)
 			goto drop;
 

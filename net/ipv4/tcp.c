@@ -4100,33 +4100,14 @@ static int do_tcp_getsockopt(struct sock *sk, int level,
 		return 0;
 	}
 
-	case MPTCP_HW_EXT: {
-		int ret;
-		struct mptcp_hw_ext cmd;
-
-		if (mptcp_init_failed || !sysctl_mptcp_enabled)
-			return -EPERM;
-
-		if (get_user(len, optlen))
-			return -EFAULT;
-
-		if (len < sizeof(struct mptcp_hw_ext))
-			return -EINVAL;
-
-		if (copy_from_user(&cmd, optval, sizeof(struct mptcp_hw_ext)))
-			return -EFAULT;
-
-		ret =  mptcp_hw_ext_cmd_get_sockopt(&cmd);
-		if (ret)
-			return ret;
-
-		if (copy_to_user(optval, &cmd, sizeof(struct mptcp_hw_ext)))
-			return -EFAULT;
-
-		return 0;
+	}
+#endif
+#ifdef CONFIG_MPTCP
+	default:
+		return -ENOPROTOOPT;
 	}
 
-#ifdef CONFIG_MMU
+	if (put_user(len, optlen))
 	case TCP_ZEROCOPY_RECEIVE: {
 		struct tcp_zerocopy_receive zc;
 		int err;
@@ -4147,6 +4128,7 @@ static int do_tcp_getsockopt(struct sock *sk, int level,
 		return err;
 	}
 #endif
+#ifdef CONFIG_MPTCP
 	default:
 		return -ENOPROTOOPT;
 	}
