@@ -97,6 +97,8 @@ tcp_timewait_state_process(struct inet_timewait_sock *tw, struct sk_buff *skb,
 {
 	struct tcp_options_received tmp_opt;
 	struct tcp_timewait_sock *tcptw = tcp_twsk((struct sock *)tw);
+	struct inet_timewait_death_row *tcp_death_row =
+		&sock_net((struct sock *)tw)->ipv4.tcp_death_row;
 	bool paws_reject = false;
 #ifdef CONFIG_MPTCP
 	struct mptcp_options_received mopt;
@@ -461,7 +463,6 @@ void tcp_openreq_init_rwin(struct request_sock *req,
 		&rcv_wscale,
 		dst_metric(dst, RTAX_INITRWND));
 #endif
-		rcv_wnd);
 	ireq->rcv_wscale = rcv_wscale;
 }
 EXPORT_SYMBOL(tcp_openreq_init_rwin);
