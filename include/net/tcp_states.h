@@ -24,12 +24,11 @@ enum {
 	TCP_CLOSE_WAIT,
 	TCP_LAST_ACK,
 	TCP_LISTEN,
-	TCP_CLOSING,	/* Now a valid state */
+	TCP_CLOSING,
 	TCP_NEW_SYN_RECV,
 #ifdef CONFIG_MPTCP
 	TCP_RST_WAIT,
 #endif
-
 	TCP_MAX_STATES	/* Leave at the end! */
 };
 

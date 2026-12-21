@@ -4099,38 +4099,11 @@ static int do_tcp_getsockopt(struct sock *sk, int level,
 			return -EFAULT;
 		return 0;
 	}
-
-	}
 #endif
 #ifdef CONFIG_MPTCP
 	default:
 		return -ENOPROTOOPT;
-	}
-
-	if (put_user(len, optlen))
-	case TCP_ZEROCOPY_RECEIVE: {
-		struct tcp_zerocopy_receive zc;
-		int err;
-
-		if (get_user(len, optlen))
-			return -EFAULT;
-		if (len != sizeof(zc))
-			return -EINVAL;
-		if (copy_from_user(&zc, optval, len))
-			return -EFAULT;
-		lock_sock(sk);
-		err = tcp_zerocopy_receive(sk, &zc);
-		err = BPF_CGROUP_RUN_PROG_GETSOCKOPT_KERN(sk, level, optname,
-							  &zc, &len, err);
-		release_sock(sk);
-		if (!err && copy_to_user(optval, &zc, len))
-			err = -EFAULT;
-		return err;
-	}
 #endif
-#ifdef CONFIG_MPTCP
-	default:
-		return -ENOPROTOOPT;
 	}
 
 	if (put_user(len, optlen))

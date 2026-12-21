@@ -202,7 +202,7 @@ static
 #endif
 bool retransmits_timed_out(struct sock *sk,
 				  unsigned int boundary,
-				  unsigned int timeout)
+				  unsigned int timeout, bool syn_set)
 {
 	const unsigned int rto_base = TCP_RTO_MIN;
 	unsigned int linear_backoff_thresh, start_ts;
@@ -235,7 +235,7 @@ int tcp_write_timeout(struct sock *sk)
 	struct inet_connection_sock *icsk = inet_csk(sk);
 	struct tcp_sock *tp = tcp_sk(sk);
 	struct net *net = sock_net(sk);
-	bool expired, do_reset;
+	bool expired, do_reset, syn_set = false;
 	int retry_until;
 
 	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV)) {
@@ -262,7 +262,7 @@ int tcp_write_timeout(struct sock *sk)
 #endif /* CONFIG_MPTCP */
 		expired = icsk->icsk_retransmits >= retry_until;
 	} else {
-		if (retransmits_timed_out(sk, net->ipv4.sysctl_tcp_retries1, 0)) {
+		if (retransmits_timed_out(sk, net->ipv4.sysctl_tcp_retries1, 0, false)) {
 			/* Black hole detection */
 			tcp_mtu_probing(icsk, sk);
 #ifdef CONFIG_HUAWEI_MSS_AUTO_CHANGE
@@ -280,13 +280,13 @@ int tcp_write_timeout(struct sock *sk)
 
 			retry_until = tcp_orphan_retries(sk, alive);
 			do_reset = alive ||
-				!retransmits_timed_out(sk, retry_until, 0);
+				!retransmits_timed_out(sk, retry_until, 0, false);
 
 			if (tcp_out_of_resources(sk, do_reset))
 				return 1;
 		}
 		expired = retransmits_timed_out(sk, retry_until,
-						icsk->icsk_user_timeout);
+						icsk->icsk_user_timeout, false);
 	}
 	tcp_fastopen_active_detect_blackhole(sk, expired);
 
@@ -299,8 +299,6 @@ int tcp_write_timeout(struct sock *sk)
 	emcom_xengine_mpflow_fallback(sk, EMCOM_MPFLOW_FALLBACK_RETRANS, 0);
 #endif
 
-	if (retransmits_timed_out(sk, retry_until,
-				  syn_set ? 0 : icsk->icsk_user_timeout, syn_set)) {
 	if (expired) {
 		/* Has it gone just too far? */
 #ifdef CONFIG_HUAWEI_XENGINE
@@ -655,7 +653,7 @@ out_reset_timer:
 #endif
 	}
 	inet_csk_reset_xmit_timer(sk, ICSK_TIME_RETRANS, icsk->icsk_rto, TCP_RTO_MAX);
-	if (retransmits_timed_out(sk, net->ipv4.sysctl_tcp_retries1 + 1, 0))
+	if (retransmits_timed_out(sk, net->ipv4.sysctl_tcp_retries1 + 1, 0, false))
 		__sk_dst_reset(sk);
 
 out:;

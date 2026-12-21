@@ -45,6 +45,10 @@
 #include <linux/fdtable.h>
 
 #include <linux/cryptohash.h>
+#define SHA_WORKSPACE_WORDS SHA1_WORKSPACE_WORDS
+#define SHA_DIGEST_WORDS SHA1_DIGEST_WORDS
+#define sha_init sha1_init
+#define sha_transform sha1_transform
 #include <linux/kconfig.h>
 #include <linux/module.h>
 #include <linux/netpoll.h>
