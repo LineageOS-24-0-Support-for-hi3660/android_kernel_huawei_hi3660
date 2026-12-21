@@ -93,15 +93,10 @@
  * These locks are exported if CONFIG_PROVE_RCU so that accessors in
  * cgroup.h can use them for lockdep annotations.
  */
-#ifdef CONFIG_PROVE_RCU
 DEFINE_MUTEX(cgroup_mutex);
 DEFINE_SPINLOCK(css_set_lock);
 EXPORT_SYMBOL_GPL(cgroup_mutex);
 EXPORT_SYMBOL_GPL(css_set_lock);
-#else
-static DEFINE_MUTEX(cgroup_mutex);
-static DEFINE_SPINLOCK(css_set_lock);
-#endif
 
 /*
  * Protects cgroup_idr and css_idr so that IDs can be released without
@@ -6298,12 +6293,15 @@ void cgroup_exit(struct task_struct *tsk)
 void cgroup_free(struct task_struct *task)
 {
 	struct css_set *cset = task_css_set(task);
-	struct cgroup_subsys *ss;
-	int ssid;
 
-	/* Subsystem task free callbacks were removed with the legacy API. */
 	put_css_set(cset);
 }
+
+void cgroup_release(struct task_struct *task)
+{
+	cgroup_free(task);
+}
+EXPORT_SYMBOL_GPL(cgroup_release);
 
 static void check_for_release(struct cgroup *cgrp)
 {
