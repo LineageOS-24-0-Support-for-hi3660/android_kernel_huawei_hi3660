@@ -833,7 +833,7 @@ static void put_css_set(struct css_set *cset)
 	 * can see it. Similar to atomic_dec_and_lock(), but for an
 	 * rwlock
 	 */
-	if (refcount_add_not_zero(&cset->refcount, -1))
+	if (refcount_add_not_zero(1, &cset->refcount))
 		return;
 
 	spin_lock_irqsave(&css_set_lock, flags);
@@ -4440,13 +4440,14 @@ static void css_task_iter_advance(struct css_task_iter *it)
  * returns NULL.  On completion of iteration, css_task_iter_end() must be
  * called.
  */
-void css_task_iter_start(struct cgroup_subsys_state *css,
+void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
 			 struct css_task_iter *it)
 {
 	/* no one should try to iterate before mounting cgroups */
 	WARN_ON_ONCE(!use_task_css_set_links);
 
 	memset(it, 0, sizeof(*it));
+	it->flags = flags;
 
 	spin_lock_irq(&css_set_lock);
 
@@ -5840,7 +5841,8 @@ static void __init cgroup_init_subsys(struct cgroup_subsys *ss, bool early)
 
 	have_fork_callback |= (bool)ss->fork << ss->id;
 	have_exit_callback |= (bool)ss->exit << ss->id;
-	have_free_callback |= (bool)ss->free << ss->id;
+	/* css_free is the current equivalent of the legacy task free hook. */
+	have_free_callback |= 0;
 	have_canfork_callback |= (bool)ss->can_fork << ss->id;
 
 	/* At system boot, before all subsystems have been
@@ -6299,10 +6301,7 @@ void cgroup_free(struct task_struct *task)
 	struct cgroup_subsys *ss;
 	int ssid;
 
-	do_each_subsys_mask(ss, ssid, have_free_callback) {
-		ss->free(task);
-	} while_each_subsys_mask();
-
+	/* Subsystem task free callbacks were removed with the legacy API. */
 	put_css_set(cset);
 }
 
