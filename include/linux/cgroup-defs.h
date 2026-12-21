@@ -360,6 +360,9 @@ struct cgroup {
 
 	struct cgroup_root *root;
 
+	/* Compatibility ID for legacy cgroup core. */
+	int id;
+
 	/*
 	 * List of cgrp_cset_links pointing at css_sets with tasks in this
 	 * cgroup.  Protected by css_set_lock.
@@ -418,6 +421,9 @@ struct cgroup {
  */
 struct cgroup_root {
 	struct kernfs_root *kf_root;
+
+	/* Compatibility IDR for legacy cgroup core. */
+	struct idr cgroup_idr;
 
 	/* The bitmask of subsystems attached to this hierarchy */
 	unsigned int subsys_mask;
