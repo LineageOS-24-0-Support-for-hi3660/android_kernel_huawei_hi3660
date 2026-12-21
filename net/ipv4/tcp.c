@@ -327,7 +327,7 @@ EXPORT_SYMBOL(sysctl_tcp_wmem);
 atomic_long_t tcp_memory_allocated;	/* Current allocated memory. */
 EXPORT_SYMBOL(tcp_memory_allocated);
 
-int sysctl_tcp_delack_seg __read_mostly = TCP_DELACK_SEG;
+int sysctl_tcp_delack_seg __read_mostly = TCP_DELACK_MAX;
 EXPORT_SYMBOL(sysctl_tcp_delack_seg);
 
 int sysctl_tcp_use_userconfig __read_mostly;
@@ -1055,8 +1055,6 @@ static bool tcp_should_nodelay(struct sock *sk, size_t size, int mss)
 }
 #endif
 
-static ssize_t do_tcp_sendpages(struct sock *sk, struct page *page, int offset,
-				size_t size, int flags)
 ssize_t do_tcp_sendpages(struct sock *sk, struct page *page, int offset,
 			 size_t size, int flags)
 {

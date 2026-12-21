@@ -3666,19 +3666,7 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
 			HARD_TX_LOCK(dev, txq, cpu);
 
 			if (!netif_xmit_stopped(txq)) {
-				__this_cpu_inc(xmit_recursion);
 				skb = dev_hard_start_xmit(skb, dev, txq, &rc);
-				__this_cpu_dec(xmit_recursion);
-				dev_xmit_recursion_inc();
-				if (likely(!skb_list))
-					skb = dev_hard_start_xmit(skb, dev,
-								  txq, &rc);
-				else
-					skb = dev_hard_start_xmit_list(skb,
-								       dev,
-								       txq,
-								       &rc);
-				dev_xmit_recursion_dec();
 				if (dev_xmit_complete(rc)) {
 					HARD_TX_UNLOCK(dev, txq);
 					goto out;
@@ -3722,7 +3710,7 @@ EXPORT_SYMBOL(dev_queue_xmit_accel);
 
 int dev_queue_xmit_list(struct sk_buff *skb)
 {
-	return __dev_queue_xmit(skb, NULL, true);
+	return __dev_queue_xmit(skb, NULL);
 }
 EXPORT_SYMBOL(dev_queue_xmit_list);
 
