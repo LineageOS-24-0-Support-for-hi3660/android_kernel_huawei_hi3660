@@ -930,8 +930,6 @@ int udp_push_pending_frames(struct sock *sk)
 	skb = ip_finish_skb(sk, fl4);
 	if (!skb)
 		goto out;
-	err = udp_send_skb(skb, fl4);
-
 	err = udp_send_skb(skb, fl4, &inet->cork.base);
 
 out:
@@ -1196,8 +1194,6 @@ back_from_confirm:
 
 		skb = ip_make_skb(sk, fl4, getfrag, msg, ulen,
 				  sizeof(struct udphdr), &ipc, &rt,
-				  msg->msg_flags);
-
 				  &cork, msg->msg_flags);
 		err = PTR_ERR(skb);
 		if (!IS_ERR_OR_NULL(skb))
