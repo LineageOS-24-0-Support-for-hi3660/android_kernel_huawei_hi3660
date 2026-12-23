@@ -9,12 +9,14 @@
 #include <linux/btf.h>
 #include <linux/binfmts.h>
 #include <linux/lsm_hooks.h>
+#include <linux/perf_event.h>
 #include <linux/bpf_lsm.h>
 #include <linux/kallsyms.h>
 #include <linux/bpf_verifier.h>
 #include <net/bpf_sk_storage.h>
 #include <linux/bpf_local_storage.h>
 #include <linux/btf_ids.h>
+#include <linux/perf_event.h>
 
 /* For every LSM hook that allows attachment of BPF programs, declare a nop
  * function where a BPF program can be attached.
@@ -60,7 +62,8 @@ BPF_CALL_2(bpf_bprm_opts_set, struct linux_binprm *, bprm, u64, flags)
 	if (flags & ~BPF_F_BRPM_OPTS_MASK)
 		return -EINVAL;
 
-	bprm->secureexec = (flags & BPF_F_BPRM_SECUREEXEC);
+	if (flags & BPF_F_BPRM_SECUREEXEC)
+		bprm->secureexec = true;
 	return 0;
 }
 

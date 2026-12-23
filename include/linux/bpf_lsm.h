@@ -10,6 +10,7 @@
 #include <linux/sched.h>
 #include <linux/bpf.h>
 #include <linux/lsm_hooks.h>
+#include <uapi/linux/perf_event.h>
 
 #ifdef CONFIG_BPF_LSM
 
