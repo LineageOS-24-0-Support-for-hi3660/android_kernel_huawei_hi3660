@@ -4109,6 +4109,13 @@ static int cgroup_task_count(const struct cgroup *cgrp)
 	return count;
 }
 
+#ifdef CONFIG_CGROUP_FREEZER
+int __cgroup_task_count(const struct cgroup *cgrp)
+{
+	return cgroup_task_count(cgrp);
+}
+#endif
+
 /**
  * css_next_child - find the next child of a given css
  * @pos: the current position (%NULL to initiate traversal)

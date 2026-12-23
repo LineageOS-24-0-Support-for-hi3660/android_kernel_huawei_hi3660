@@ -8,6 +8,9 @@
 #include <linux/refcount.h>
 
 #define TRACE_CGROUP_PATH_LEN 1024
+#if defined(CONFIG_CGROUP_FREEZER) && defined(CONFIG_CGROUPS)
+#define TRACE_CGROUP_PATH(type, cgrp, ...) do { } while (0)
+#else
 extern spinlock_t trace_cgroup_path_lock;
 extern char trace_cgroup_path[TRACE_CGROUP_PATH_LEN];
 
@@ -32,6 +35,7 @@ extern char trace_cgroup_path[TRACE_CGROUP_PATH_LEN];
 			spin_unlock(&trace_cgroup_path_lock);		\
 		}							\
 	} while (0)
+#endif
 
 struct cgroup_pidlist;
 
@@ -242,7 +246,9 @@ int cgroup_rmdir(struct kernfs_node *kn);
 int cgroup_show_path(struct seq_file *sf, struct kernfs_node *kf_node,
 		     struct kernfs_root *kf_root);
 
+#ifdef CONFIG_CGROUP_FREEZER
 int __cgroup_task_count(const struct cgroup *cgrp);
+#endif
 int cgroup_task_count(const struct cgroup *cgrp);
 
 /*
