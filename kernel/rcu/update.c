@@ -53,6 +53,7 @@
 #define CREATE_TRACE_POINTS
 
 #include "rcu.h"
+#include "tasks.h"
 
 #ifdef MODULE_PARAM_PREFIX
 #undef MODULE_PARAM_PREFIX
@@ -531,7 +532,7 @@ early_initcall(check_cpu_stall_init);
 #endif /* #ifdef CONFIG_RCU_STALL_COMMON */
 
 
-#ifdef CONFIG_TASKS_RCU
+#if defined(CONFIG_TASKS_RCU) && !defined(CONFIG_TASKS_TRACE_RCU)
 
 /*
  * Simple variant of RCU whose quiescent states are voluntary context switch,

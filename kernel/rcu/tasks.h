@@ -5,8 +5,7 @@
  * Copyright (C) 2020 Paul E. McKenney
  */
 
-#ifdef CONFIG_TASKS_RCU
-
+#ifdef CONFIG_TASKS_TRACE_RCU
 struct rcu_tasks;
 typedef void (*rcu_tasks_gp_func_t)(struct rcu_tasks *rtp);
 typedef void (*pregp_func_t)(void);
@@ -367,30 +366,6 @@ static int __init rcu_spawn_tasks_kthread(void)
 }
 core_initcall(rcu_spawn_tasks_kthread);
 
-#endif /* #ifdef CONFIG_TASKS_RCU */
-
-#ifndef CONFIG_TINY_RCU
-
-/*
- * Print any non-default Tasks RCU settings.
- */
-static void __init rcu_tasks_bootup_oddness(void)
-{
-#if defined(CONFIG_TASKS_RCU) || defined(CONFIG_TASKS_TRACE_RCU)
-	if (rcu_task_stall_timeout != RCU_TASK_STALL_TIMEOUT)
-		pr_info("\tTasks-RCU CPU stall warnings timeout set to %d (rcu_task_stall_timeout).\n", rcu_task_stall_timeout);
-#endif /* #ifdef CONFIG_TASKS_RCU */
-#ifdef CONFIG_TASKS_RCU
-	pr_info("\tTrampoline variant of Tasks RCU enabled.\n");
-#endif /* #ifdef CONFIG_TASKS_RCU */
-#ifdef CONFIG_TASKS_TRACE_RCU
-	pr_info("\tTracing variant of Tasks RCU enabled.\n");
-#endif /* #ifdef CONFIG_TASKS_TRACE_RCU */
-}
-
-#endif /* #ifndef CONFIG_TINY_RCU */
-
-
 
 
 // Enqueue a callback for the specified flavor of Tasks RCU.
@@ -538,3 +513,4 @@ void rcu_read_unlock_trace_special(struct task_struct *t)
 		wake_up(&trc_wait);
 }
 EXPORT_SYMBOL_GPL(rcu_read_unlock_trace_special);
+#endif /* CONFIG_TASKS_TRACE_RCU */
