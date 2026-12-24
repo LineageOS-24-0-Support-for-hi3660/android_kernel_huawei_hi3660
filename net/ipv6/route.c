@@ -3841,10 +3841,9 @@ void __init ip6_route_init_special_entries(void)
 
 #if IS_BUILTIN(CONFIG_IPV6)
 #if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_PROC_FS)
-DEFINE_BPF_ITER_FUNC(ipv6_route, struct bpf_iter_meta *meta, struct fib6_info *rt)
+DEFINE_BPF_ITER_FUNC(ipv6_route, struct bpf_iter_meta *meta, struct rt6_info *rt)
 
-BTF_ID_LIST(btf_fib6_info_id)
-BTF_ID(struct, fib6_info)
+BTF_ID_LIST_SINGLE(btf_rt6_info_id, struct, rt6_info)
 
 static const struct bpf_iter_seq_info ipv6_route_seq_info = {
 	.seq_ops		= &ipv6_route_seq_ops,
@@ -3865,7 +3864,7 @@ static struct bpf_iter_reg ipv6_route_reg_info = {
 
 static int __init bpf_iter_register(void)
 {
-	ipv6_route_reg_info.ctx_arg_info[0].btf_id = *btf_fib6_info_id;
+	ipv6_route_reg_info.ctx_arg_info[0].btf_id = *btf_rt6_info_id;
 	return bpf_iter_reg_target(&ipv6_route_reg_info);
 }
 

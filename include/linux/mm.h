@@ -125,6 +125,10 @@ int overcommit_ratio_handler(struct ctl_table *, int, void *, size_t *,
 int overcommit_kbytes_handler(struct ctl_table *, int, void *, size_t *,
 		loff_t *);
 
+/* The BPF verifier needs this error-injection target visible in BTF. */
+int __add_to_page_cache_locked(struct page *page, struct address_space *mapping,
+		pgoff_t offset, gfp_t gfp_mask, void **shadowp);
+
 #define nth_page(page,n) pfn_to_page(page_to_pfn((page)) + (n))
 
 /* to align the pointer to the (next) page boundary */

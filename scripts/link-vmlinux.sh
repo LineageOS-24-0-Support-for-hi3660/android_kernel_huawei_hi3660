@@ -178,22 +178,44 @@ vmlinux_link()
 # ${2} - file to dump raw BTF data into
 gen_btf()
 {
-	local pahole_ver;
+	local pahole_ver
+	local extra_paholeopt=
 
 	if ! [ -x "$(command -v ${PAHOLE})" ]; then
-		info "BTF" "${1}: pahole (${PAHOLE}) is not available"
+		echo >&2 "BTF: ${1}: pahole (${PAHOLE}) is not available"
 		return 1
 	fi
 
-	pahole_ver=$(${PAHOLE} --version | sed -E 's/v([0-9]+)\.([0-9]+)/\1\2/')
-	if [ "${pahole_ver}" -lt "113" ]; then
-		info "BTF" "${1}: pahole version $(${PAHOLE} --version) is too old, need at least v1.13"
+	pahole_ver=$(${PAHOLE} --version | sed -E 's/v([0-9]+)\.([0-9]+).*/\1\2/')
+	if [ "${pahole_ver}" -lt "116" ]; then
+		echo >&2 "BTF: ${1}: need pahole v1.16 or newer"
 		return 1
 	fi
 
-	info "BTF" ${2}
+	# Request records understood by the v5.15 BTF reader and resolver.
+	if [ "${pahole_ver}" -ge 126 ]; then
+		extra_paholeopt="--btf_features=var,float,optimized_func,consistent_func"
+	else
+		if [ "${pahole_ver}" -ge 118 ] && [ "${pahole_ver}" -le 121 ]; then
+			# These versions cannot encode zero-sized per-CPU variables.
+			extra_paholeopt="--skip_encoding_btf_vars"
+		fi
+		if [ "${pahole_ver}" -ge 121 ]; then
+			extra_paholeopt="${extra_paholeopt} --btf_gen_floats"
+		fi
+		if [ "${pahole_ver}" -ge 124 ]; then
+			extra_paholeopt="${extra_paholeopt} --skip_encoding_btf_enum64"
+		fi
+	fi
+	# Huawei assembly objects carry DWARF from an older kernel build tree.
+	# Its task_struct and inode definitions conflict with this source tree.
+	if [ "${pahole_ver}" -ge 125 ]; then
+		extra_paholeopt="${extra_paholeopt} --cu_exclude=/mnt/disk/jenkins/ci/workspace/chipset_pipeline_release/"
+	fi
+
 	vmlinux_link ${1}
-	LLVM_OBJCOPY=${OBJCOPY} ${PAHOLE} -J ${1}
+	info "BTF" ${2}
+	LLVM_OBJCOPY="${OBJCOPY}" ${PAHOLE} -J ${extra_paholeopt} ${1}
 
 	# Create ${2} which contains just .BTF section but no symbols. Add
 	# SHF_ALLOC because .BTF will be part of the vmlinux image. --strip-all
@@ -346,9 +368,8 @@ fi
 
 btf_vmlinux_bin_o=""
 if [ -n "${CONFIG_DEBUG_INFO_BTF}" ]; then
-	if gen_btf .tmp_vmlinux.btf .btf.vmlinux.bin.o ; then
-		btf_vmlinux_bin_o=.btf.vmlinux.bin.o
-	fi
+	btf_vmlinux_bin_o=.btf.vmlinux.bin.o
+	gen_btf .tmp_vmlinux.btf ${btf_vmlinux_bin_o}
 fi
 kallsymso=""
 kallsyms_vmlinux=""
@@ -377,8 +398,8 @@ if [ -n "${CONFIG_KALLSYMS}" ]; then
 	kallsyms_vmlinux=.tmp_vmlinux2
 
 	# step 1
-	vmlinux_link .tmp_vmlinux1
-	kallsyms .tmp_vmlinux1 .tmp_kallsyms1.o ${btf_vmlinux_bin_o}
+	vmlinux_link .tmp_vmlinux1 ${btf_vmlinux_bin_o}
+	kallsyms .tmp_vmlinux1 .tmp_kallsyms1.o
 
 	# step 2
 	vmlinux_link .tmp_vmlinux2 .tmp_kallsyms1.o ${btf_vmlinux_bin_o}
@@ -389,8 +410,7 @@ if [ -n "${CONFIG_KALLSYMS}" ]; then
 		kallsymso=.tmp_kallsyms3.o
 		kallsyms_vmlinux=.tmp_vmlinux3
 
-		vmlinux_link .tmp_vmlinux2 .tmp_kallsyms1.o ${btf_vmlinux_bin_o}
-
+		vmlinux_link .tmp_vmlinux3 .tmp_kallsyms2.o ${btf_vmlinux_bin_o}
 		kallsyms .tmp_vmlinux3 .tmp_kallsyms3.o
 	fi
 fi
@@ -400,8 +420,8 @@ vmlinux_link vmlinux "${kallsymso}" "${btf_vmlinux_bin_o}"
 
 # fill in BTF IDs
 if [ -n "${CONFIG_DEBUG_INFO_BTF}" ]; then
-info BTFIDS vmlinux
-${RESOLVE_BTFIDS} vmlinux
+	info BTFIDS vmlinux
+	${RESOLVE_BTFIDS} vmlinux
 fi
 
 if [ -n "${CONFIG_BUILDTIME_EXTABLE_SORT}" ]; then
