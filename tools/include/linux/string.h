@@ -3,6 +3,7 @@
 
 
 #include <linux/types.h>	/* for size_t */
+#include <string.h>
 
 void *memdup(const void *src, size_t len);
 
@@ -25,5 +26,10 @@ extern size_t strlcpy(char *dest, const char *src, size_t size);
 #endif
 
 char *str_error_r(int errnum, char *buf, size_t buflen);
+
+static inline bool strstarts(const char *str, const char *prefix)
+{
+	return strncmp(str, prefix, strlen(prefix)) == 0;
+}
 
 #endif /* _LINUX_STRING_H_ */
