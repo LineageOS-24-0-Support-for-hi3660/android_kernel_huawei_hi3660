@@ -28,6 +28,8 @@
 #include <linux/init.h>
 #include <linux/rculist.h>
 
+struct perf_event_attr;
+
 /**
  * Security hooks for program execution operations.
  *
