@@ -57,3 +57,7 @@
     __has_builtin(__builtin_sub_overflow)
 #define COMPILER_HAS_GENERIC_BUILTIN_OVERFLOW 1
 #endif
+
+#ifndef __annotate_jump_table
+#define __annotate_jump_table
+#endif
