@@ -811,7 +811,7 @@ static bool has_cache_idc(const struct arm64_cpu_capabilities *entry,
 	return ctr & BIT(CTR_IDC_SHIFT);
 }
 
-static int cpu_emulate_effective_ctr(void *__unused)
+static void cpu_emulate_effective_ctr(const struct arm64_cpu_capabilities *cap)
 {
 	/*
 	 * If the CPU exposes raw CTR_EL0.IDC = 0, while effectively
@@ -822,7 +822,6 @@ static int cpu_emulate_effective_ctr(void *__unused)
 	if (!(read_cpuid_cachetype() & BIT(CTR_IDC_SHIFT)))
 		sysreg_clear_set(sctlr_el1, SCTLR_EL1_UCT, 0);
 
-	return 0;
 }
 
 static bool has_cache_dic(const struct arm64_cpu_capabilities *entry,
