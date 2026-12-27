@@ -1180,20 +1180,45 @@ static int override_release(char __user *release, size_t len)
 	return ret;
 }
 
+/*
+ * Android selects programs for the backported BPF ABI using uname().
+ * Match the executable: thread names can change and TASK_COMM_LEN truncates
+ * uprobestatsbpfload. Only update the caller's copy of the UTS data.
+ */
+static void android_bpf_override_release(struct new_utsname *uts)
+{
+	struct name_snapshot name;
+	struct file *exe;
+
+	if (!IS_ENABLED(CONFIG_BPF_SYSCALL) ||
+	    !uid_eq(current_euid(), GLOBAL_ROOT_UID))
+		return;
+
+	exe = get_task_exe_file(current);
+	if (!exe)
+		return;
+	take_dentry_name_snapshot(&name, exe->f_path.dentry);
+	fput(exe);
+
+	if (!strcmp(name.name, "netbpfload") ||
+	    !strcmp(name.name, "uprobestatsbpfload") ||
+	    !strcmp(name.name, "bpfloader") ||
+	    !strcmp(name.name, "netd")) {
+		strscpy_pad(uts->release, "5.15.211", sizeof(uts->release));
+		pr_info_once("BPF: uname release for %s: %s\n",
+			     name.name, uts->release);
+	}
+	release_dentry_name_snapshot(&name);
+}
+
 SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)
 {
 	struct new_utsname tmp;
 
 	down_read(&uts_sem);
 	memcpy(&tmp, utsname(), sizeof(tmp));
-	if (!strncmp(current->comm, "bpfloader", 9) ||
-	    !strncmp(current->comm, "netbpfload", 10) ||
-	    !strncmp(current->comm, "netd", 4)) {
-		strcpy(tmp.release, "5.15.211");
-		pr_debug("fake uname: %s/%d release=%s\n",
-			 current->comm, current->pid, tmp.release);
-	}
 	up_read(&uts_sem);
+	android_bpf_override_release(&tmp);
 	if (copy_to_user(name, &tmp, sizeof(tmp)))
 		return -EFAULT;
 
