@@ -301,18 +301,20 @@ static void free_cred(const struct cred *cred)
 		put_cred(cred);
 }
 
-extern int security_context_str_to_sid(const char *scontext, u32 *out_sid, gfp_t gfp);
-static int check_process_selinux_security(struct task_struct *ca_task, char *context) {
+static int check_process_selinux_security(struct task_struct *ca_task,
+					  const char *context)
+{
 	u32 sid;
 	u32 tid;
-	int rc = 0;
+	int rc;
+
 	security_task_getsecid(ca_task, &sid);
-	rc = security_context_str_to_sid(context, &tid, GFP_KERNEL);
+	rc = security_secctx_to_secid(context, strlen(context), &tid);
 	if (rc) {
 		TCERR("convert context to sid failed\n");
 		return rc;
 	}
-	if(sid != tid) {
+	if (!tid || sid != tid) {
 		TCERR("invalid access process judged by selinux side\n");
 		return -EPERM;
 	}
@@ -401,6 +403,7 @@ static int check_process_access(struct task_struct *ca_task, int type)
 						if(check_process_selinux_security(ca_task, "u:r:tee:s0")) {
 							TCERR("[teecd] check seclabel failed\n");
 							ret = CHECK_SECLABEL_FAIL;
+							goto process_end;
 						}
 					} else {
 						TCERR("[teecd]check process path failed \n");
