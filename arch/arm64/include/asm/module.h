@@ -43,8 +43,10 @@ u64 livepatch_emit_plt_entry(struct module *mod, unsigned long val);
 #endif
 #ifdef CONFIG_RANDOMIZE_BASE
 #ifdef CONFIG_MODVERSIONS
+extern const char __arm64_abs_zero[];
+extern const unsigned long arm64_kcrctab_offset;
 #define ARCH_RELOCATES_KCRCTAB
-#define reloc_start 		(kimage_vaddr - KIMAGE_VADDR)
+#define reloc_start		READ_ONCE(arm64_kcrctab_offset)
 #endif
 extern u64 module_alloc_base;
 #else

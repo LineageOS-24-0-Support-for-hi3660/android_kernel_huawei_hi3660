@@ -23,6 +23,10 @@ ENTRY(_text)
 
 jiffies = jiffies_64;
 
+#if defined(CONFIG_RANDOMIZE_BASE) && defined(CONFIG_MODVERSIONS)
+/* See arm64_kcrctab_offset in module.c. */
+__arm64_abs_zero = ABSOLUTE(0);
+#endif
 
 #define HYPERVISOR_EXTABLE					\
 	. = ALIGN(SZ_8);					\

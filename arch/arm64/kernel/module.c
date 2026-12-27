@@ -31,6 +31,16 @@
 #include <asm/sections.h>
 #include <asm/livepatch-hhee.h>
 
+#if defined(CONFIG_RANDOMIZE_BASE) && defined(CONFIG_MODVERSIONS)
+/*
+ * GNU ld can emit RELATIVE relocations for references to absolute __crc_*
+ * symbols, whereas LLD resolves them at link time. Reference an absolute
+ * zero in the same way as __CRC_SYMBOL() to measure the actual adjustment
+ * to the built-in CRCs: the KASLR offset or zero, respectively.
+ */
+const unsigned long arm64_kcrctab_offset = (unsigned long)__arm64_abs_zero;
+#endif
+
 void *module_alloc(unsigned long size)
 {
 	void *p;
