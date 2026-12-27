@@ -733,14 +733,14 @@ int kbase_mem_evictable_make(struct kbase_mem_phy_alloc *gpu_alloc)
 	WARN_ON(!list_empty(&gpu_alloc->evict_node));
 
 	/*
-	 * Add the allocation to the eviction list, after this point the shrink
-	 * can reclaim it.
+	 * The shrinker can clear nents as soon as we drop jit_evict_lock.
+	 * Uncharge the backing before making it available for reclaim.
 	 */
+	kbase_mem_evictable_mark_reclaim(gpu_alloc);
+	gpu_alloc->reg->flags |= KBASE_REG_DONT_NEED;
 	list_add(&gpu_alloc->evict_node, &kctx->evict_list);
 	mutex_unlock(&kctx->jit_evict_lock);
-	kbase_mem_evictable_mark_reclaim(gpu_alloc);
 
-	gpu_alloc->reg->flags |= KBASE_REG_DONT_NEED;
 	return 0;
 }
 /*lint +e571*/
@@ -2698,4 +2698,3 @@ void kbase_va_free(struct kbase_context *kctx, struct kbase_hwc_dma_mapping *han
 #endif
 }
 KBASE_EXPORT_SYMBOL(kbase_va_free);
-
