@@ -412,7 +412,8 @@ static int check_process_access(struct task_struct *ca_task, int type)
 					}
 				} else if(type == HIDL_SIDE)  {
 					if(memcmp(digest, hidl_auth_hash, SHA256_DIGEST_LENTH) == 0){
-						if(check_process_selinux_security(ca_task, "u:r:hal_libteec_default:s0")){
+						if (check_process_selinux_security(ca_task,
+								"u:r:vendor_hal_hisi_libteec_default:s0")) {
 							TCERR("[libteec hidl service] check seclabel failed\n");
 							ret = CHECK_SECLABEL_FAIL;
 							goto process_end;
