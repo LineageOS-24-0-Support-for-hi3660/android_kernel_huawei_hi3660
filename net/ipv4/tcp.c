@@ -1369,11 +1369,6 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
 	bool bAccelerate = false;
 #endif
 #endif
-#ifdef CONFIG_HW_NETWORK_AWARE
-	tcp_network_aware(false);
-	stat_bg_network_flow(false, size);
-#endif
-	lock_sock(sk);
 
 	flags = msg->msg_flags;
 
@@ -1723,6 +1718,10 @@ int tcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
 {
 	int ret;
 
+#ifdef CONFIG_HW_NETWORK_AWARE
+	tcp_network_aware(false);
+	stat_bg_network_flow(false, size);
+#endif
 	lock_sock(sk);
 	ret = tcp_sendmsg_locked(sk, msg, size);
 	release_sock(sk);
