@@ -1061,8 +1061,8 @@ int kbase_jd_submit(struct kbase_context *kctx, void __user *user_addr, u32 nr_a
 		struct kbase_jd_atom *katom;
 
 		if (unlikely(jd_atom_is_v2)) {
-			if (copy_from_user(&user_atom.jc, user_addr,
-					   sizeof(struct base_jd_atom_v2)) != 0) {
+			/* Pre-11.19 atoms end just before renderpass_id. */
+			if (copy_from_user(&user_atom.jc, user_addr, stride) != 0) {
 				dev_dbg(kbdev->dev,
 					"Invalid atom address %pK passed to job_submit\n",
 					user_addr);
