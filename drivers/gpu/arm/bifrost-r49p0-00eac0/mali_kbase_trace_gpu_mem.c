@@ -102,61 +102,40 @@ static bool kbase_delete_dma_buf_mapping(struct kbase_context *kctx, struct dma_
  * dma_buf add it the rb_tree's. To add the unique mapping we need
  * check if the mapping is not a duplicate and then add them.
  *
- * Return: true on success
+ * Return: 1 for a new entry, 0 for another reference, or -ENOMEM.
  */
-static bool kbase_capture_dma_buf_mapping(struct kbase_context *kctx, struct dma_buf *dma_buf,
-					  struct rb_root *root)
+static int kbase_capture_dma_buf_mapping(struct kbase_context *kctx,
+					 struct dma_buf *dma_buf,
+					 struct rb_root *root)
 {
-	struct kbase_dma_buf *buf_node = NULL;
-	struct rb_node *node = root->rb_node;
-	bool unique_buf_imported = true;
+	struct kbase_dma_buf *entry;
+	struct rb_node **link = &root->rb_node, *parent = NULL;
 
 	lockdep_assert_held(&kctx->kbdev->dma_buf_lock);
 
-	while (node) {
-		buf_node = rb_entry(node, struct kbase_dma_buf, dma_buf_node);
-
-		if (dma_buf == buf_node->dma_buf) {
-			unique_buf_imported = false;
-			break;
+	while (*link) {
+		parent = *link;
+		entry = rb_entry(parent, struct kbase_dma_buf, dma_buf_node);
+		if (dma_buf == entry->dma_buf) {
+			entry->import_count++;
+			return 0;
 		}
 
-		if (dma_buf < buf_node->dma_buf)
-			node = node->rb_left;
+		if (dma_buf < entry->dma_buf)
+			link = &parent->rb_left;
 		else
-			node = node->rb_right;
+			link = &parent->rb_right;
 	}
 
-	if (unique_buf_imported) {
-		struct kbase_dma_buf *new_buf_node = kzalloc(sizeof(*new_buf_node), GFP_KERNEL);
+	entry = kzalloc(sizeof(*entry), GFP_KERNEL);
+	if (!entry)
+		return -ENOMEM;
 
-		if (new_buf_node == NULL) {
-			dev_err(kctx->kbdev->dev, "Error allocating memory for kbase_dma_buf\n");
-			/* Dont account for it if we fail to allocate memory */
-			unique_buf_imported = false;
-		} else {
-			struct rb_node **new = &(root->rb_node), *parent = NULL;
-
-			new_buf_node->dma_buf = dma_buf;
-			new_buf_node->import_count = 1;
-			while (*new) {
-				struct kbase_dma_buf *new_node;
-
-				parent = *new;
-				new_node = rb_entry(parent, struct kbase_dma_buf, dma_buf_node);
-				if (dma_buf < new_node->dma_buf)
-					new = &(*new)->rb_left;
-				else
-					new = &(*new)->rb_right;
-			}
-			rb_link_node(&new_buf_node->dma_buf_node, parent, new);
-			rb_insert_color(&new_buf_node->dma_buf_node, root);
-		}
-	} else if (!WARN_ON(!buf_node)) {
-		buf_node->import_count++;
-	}
-
-	return unique_buf_imported;
+	entry->dma_buf = dma_buf;
+	entry->import_count = 1;
+	rb_link_node(&entry->dma_buf_node, parent, link);
+	rb_insert_color(&entry->dma_buf_node, root);
+	return 1;
 }
 
 void kbase_remove_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy_alloc *alloc)
@@ -188,32 +167,44 @@ void kbase_remove_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy
 	mutex_unlock(&kbdev->dma_buf_lock);
 }
 
-void kbase_add_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy_alloc *alloc)
+int kbase_add_dma_buf_usage(struct kbase_context *kctx,
+			    struct kbase_mem_phy_alloc *alloc)
 {
 	struct kbase_device *kbdev = kctx->kbdev;
-	bool unique_dev_dmabuf, unique_prcs_dmabuf;
+	struct dma_buf *buf = alloc->imported.umm.dma_buf;
+	int dev_new, proc_new, err = 0;
 
 	mutex_lock(&kbdev->dma_buf_lock);
 
-	/* add dma_buf to device and process. */
-	unique_dev_dmabuf = kbase_capture_dma_buf_mapping(kctx, alloc->imported.umm.dma_buf,
-							  &kbdev->dma_buf_root);
+	/* Publish charges only after acquiring both references. */
+	dev_new = kbase_capture_dma_buf_mapping(kctx, buf,
+						&kbdev->dma_buf_root);
+	if (dev_new < 0) {
+		err = dev_new;
+		goto out;
+	}
+	proc_new = kbase_capture_dma_buf_mapping(kctx, buf,
+						 &kctx->kprcs->dma_buf_root);
+	if (proc_new < 0) {
+		kbase_delete_dma_buf_mapping(kctx, buf, &kbdev->dma_buf_root);
+		err = proc_new;
+		goto out;
+	}
 
-	unique_prcs_dmabuf = kbase_capture_dma_buf_mapping(kctx, alloc->imported.umm.dma_buf,
-							   &kctx->kprcs->dma_buf_root);
-
-	WARN_ON(unique_dev_dmabuf && !unique_prcs_dmabuf);
+	WARN_ON(dev_new && !proc_new);
 
 	spin_lock(&kbdev->gpu_mem_usage_lock);
-	if (unique_dev_dmabuf)
+	if (dev_new)
 		kbdev->total_gpu_pages += alloc->nents;
 
-	if (unique_prcs_dmabuf)
+	if (proc_new)
 		kctx->kprcs->total_gpu_pages += alloc->nents;
 
-	if (unique_prcs_dmabuf || unique_dev_dmabuf)
+	if (proc_new || dev_new)
 		kbase_trace_gpu_mem_usage(kbdev, kctx);
 	spin_unlock(&kbdev->gpu_mem_usage_lock);
 
+out:
 	mutex_unlock(&kbdev->dma_buf_lock);
+	return err;
 }

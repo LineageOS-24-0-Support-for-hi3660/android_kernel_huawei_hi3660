@@ -1277,7 +1277,7 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 {
 	struct sg_table *sgt;
 	struct scatterlist *s;
-	int i;
+	int i, err;
 	struct tagged_addr *pa;
 	size_t count = 0;
 	struct kbase_mem_phy_alloc *alloc = reg->gpu_alloc;
@@ -1332,9 +1332,11 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 		return -EINVAL;
 	}
 
-	kbase_add_dma_buf_usage(kctx, alloc);
+	err = kbase_add_dma_buf_usage(kctx, alloc);
+	if (err)
+		kbase_mem_umm_unmap_sgt(alloc);
 
-	return 0;
+	return err;
 }
 
 int kbase_mem_umm_map(struct kbase_context *kctx, struct kbase_va_region *reg)

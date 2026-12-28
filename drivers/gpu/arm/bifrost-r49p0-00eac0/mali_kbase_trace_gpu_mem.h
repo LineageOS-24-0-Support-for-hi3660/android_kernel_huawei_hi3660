@@ -91,9 +91,10 @@ void kbase_remove_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy
  * @kctx: Pointer to the kbase context
  * @alloc: Pointer to the alloc to map in
  *
- * Add reference to dma buf been mapped to kbase_device level
- * rb_tree and Kbase_process level dma buf rb_tree.
+ * Return: 0 if both the device and process references were acquired,
+ * or -ENOMEM with neither reference held by this mapping.
  */
-void kbase_add_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy_alloc *alloc);
+int kbase_add_dma_buf_usage(struct kbase_context *kctx,
+			    struct kbase_mem_phy_alloc *alloc);
 
 #endif /* _KBASE_TRACE_GPU_MEM_H_ */
