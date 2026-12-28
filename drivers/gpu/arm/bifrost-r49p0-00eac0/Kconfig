@@ -43,16 +43,10 @@ config MALI_PLATFORM_NAME
 	  include in the build. 'platform/$(MALI_PLATFORM_NAME)/Kbuild' must
 	  exist.
 
-choice
-	prompt "Mali HW backend"
-	depends on MALI_MIDGARD
-	default MALI_REAL_HW
-
+# These symbols are also defined as ordinary booleans by the r14p0 Kconfig.
+# Kconfig 4.9 cannot use such symbols as choice members in another driver.
 config MALI_REAL_HW
-	bool "Enable build of Mali kernel driver for real HW"
-	depends on MALI_MIDGARD
-	help
-	  This is the default HW backend.
+	def_bool !MALI_NO_MALI
 
 config MALI_NO_MALI
 	bool "Enable build of Mali kernel driver for No Mali"
@@ -72,15 +66,13 @@ config MALI_NO_MALI_DEFAULT_GPU
 	help
 	  This option sets the default GPU to identify as for No Mali builds.
 
-endchoice
-
 menu "Platform specific options"
-source "$(MALI_KCONFIG_EXT_PREFIX)drivers/gpu/arm/midgard/platform/Kconfig"
+source "drivers/gpu/arm/bifrost-r49p0-00eac0/platform/Kconfig"
 endmenu
 
 config MALI_CSF_SUPPORT
 	bool "Enable Mali CSF based GPU support"
-	depends on MALI_MIDGARD
+	depends on MALI_MIDGARD && !MALI_MIMIR
 	default n
 	help
 	  Enables support for CSF based GPUs.
@@ -268,7 +260,7 @@ config MALI_PRFCNT_SET_PRIMARY
 	help
 	  Select this option to use primary set of performance counters.
 
-config MALI_PRFCNT_SET_SECONDARY
+config MALI_R49_PRFCNT_SET_SECONDARY
 	bool "Secondary"
 	depends on MALI_MIDGARD && MALI_EXPERT
 	help
@@ -293,6 +285,9 @@ config MALI_PRFCNT_SET_TERTIARY
 	  If unsure, use MALI_PRFCNT_SET_PRIMARY.
 
 endchoice
+
+config MALI_PRFCNT_SET_SECONDARY
+	def_bool MALI_R49_PRFCNT_SET_SECONDARY
 
 config MALI_PRFCNT_SET_SELECT_VIA_DEBUG_FS
 	bool "Enable runtime selection of performance counters set via debugfs"
@@ -386,6 +381,6 @@ config MALI_TRACE_POWER_GPU_WORK_PERIOD
 	  If unsure, say N.
 
 
-source "$(MALI_KCONFIG_EXT_PREFIX)drivers/gpu/arm/midgard/tests/Kconfig"
+source "drivers/gpu/arm/bifrost-r49p0-00eac0/tests/Kconfig"
 
 endif

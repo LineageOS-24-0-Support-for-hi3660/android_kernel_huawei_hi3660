@@ -41,8 +41,6 @@
 #endif
 
 #if KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE
-typedef unsigned int __poll_t;
-
 #ifndef HRTIMER_MODE_REL_SOFT
 #define HRTIMER_MODE_REL_SOFT HRTIMER_MODE_REL
 #endif
@@ -349,8 +347,7 @@ static inline long kbase_pin_user_pages_remote(struct task_struct *tsk, struct m
 #endif /* (KERNEL_VERSION(4, 11, 0) > LINUX_VERSION_CODE) */
 
 #if (KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE)
-/* Null definition */
-#define ALLOW_ERROR_INJECTION(fname, err_type)
+#include <linux/error-injection.h>
 #endif /* (KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE) */
 
 #if KERNEL_VERSION(6, 0, 0) > LINUX_VERSION_CODE

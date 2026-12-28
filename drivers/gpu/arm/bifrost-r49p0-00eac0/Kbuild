@@ -92,7 +92,7 @@ else
 endif
 
 
-ifneq ($(CONFIG_MALI_KUTF), n)
+ifneq ($(filter y m,$(CONFIG_MALI_KUTF)),)
     MALI_KERNEL_TEST_API ?= 1
 else
     MALI_KERNEL_TEST_API ?= 0
@@ -134,8 +134,8 @@ ccflags-y += \
     -I$(srctree)/drivers/staging/android \
     -I$(src) \
     -I$(src)/platform/$(MALI_PLATFORM_DIR) \
-    -I$(src)/../../../base \
-    -I$(src)/../../../../include
+    -I$(src)/include/linux \
+    -I$(src)/include
 
 subdir-ccflags-y += $(ccflags-y)
 

@@ -47,12 +47,23 @@ if MALI_T830
 endif
 
 if MALI_MIMIR
+config MALI_BIFROST_R49P0
+	bool "Use Bifrost r49p0 Job Manager for Mali-G71"
+	help
+	  Select the r49p0 kbase driver instead of Huawei's r14p0 release.
+	  The two drivers provide the same device and cannot be built together.
+
+if MALI_BIFROST_R49P0
+source "drivers/gpu/arm/bifrost-r49p0-00eac0/Kconfig"
+endif
+if !MALI_BIFROST_R49P0
 #source "drivers/gpu/arm/bifrost-r2p0-02dev0/Kconfig"
 #source "drivers/gpu/arm/bifrost-r5p0-01rel0/Kconfig"
 #source "drivers/gpu/arm/bifrost-r6p0-cet/Kconfig"
 #source "drivers/gpu/arm/bifrost-r7p0-00cet0/Kconfig"
 #source "drivers/gpu/arm/bifrost-r8p0-00cet0/Kconfig"
 source "drivers/gpu/arm/bifrost-r14p0-00cet0/Kconfig"
+endif
 endif
 
 if MALI_HEIMDALL

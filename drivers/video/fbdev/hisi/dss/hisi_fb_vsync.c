@@ -21,7 +21,9 @@
 #define VSYNC_CTRL_EXPIRE_COUNT	(4)
 #define MASKLAYER_BACKLIGHT_WAIT_VSYNC_COUNT  (2)
 
+#ifdef CONFIG_REPORT_VSYNC
 extern void mali_kbase_pm_report_vsync(int);
+#endif
 extern int mipi_dsi_ulps_cfg(struct hisi_fb_data_type *hisifd, int enable);
 extern bool hisi_dss_check_reg_reload_status(struct hisi_fb_data_type *hisifd);
 
@@ -424,7 +426,9 @@ void hisifb_vsync_register(struct platform_device *pdev)
 	mutex_init(&(vsync_ctrl->vsync_lock));
 
 	atomic_set(&(vsync_ctrl->buffer_updated), 1);
+#ifdef CONFIG_REPORT_VSYNC
 	vsync_ctrl->vsync_report_fnc = mali_kbase_pm_report_vsync;
+#endif
 
 	if (hisifd->sysfs_attrs_append_fnc) {
 		hisifd->sysfs_attrs_append_fnc(hisifd, &dev_attr_vsync_event.attr);

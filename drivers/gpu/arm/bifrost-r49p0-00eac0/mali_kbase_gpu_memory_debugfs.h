@@ -27,7 +27,7 @@
 #ifndef _KBASE_GPU_MEMORY_DEBUGFS_H
 #define _KBASE_GPU_MEMORY_DEBUGFS_H
 
-#include <linux/compiler_types.h>
+#include <linux/compiler.h>
 #include <linux/types.h>
 
 struct kbase_io_history;

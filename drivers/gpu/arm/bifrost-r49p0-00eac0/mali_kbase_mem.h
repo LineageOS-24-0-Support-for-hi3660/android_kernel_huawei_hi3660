@@ -41,7 +41,11 @@
 #include "mali_kbase_mem_migrate.h"
 
 #include <linux/version_compat_defs.h>
+#if KERNEL_VERSION(4, 11, 0) <= LINUX_VERSION_CODE
 #include <linux/sched/mm.h>
+#else
+#include <linux/sched.h>
+#endif
 #include <linux/kref.h>
 
 static inline void kbase_process_page_usage_inc(struct kbase_context *kctx, int pages);
