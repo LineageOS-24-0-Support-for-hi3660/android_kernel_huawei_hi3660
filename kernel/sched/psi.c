@@ -500,9 +500,14 @@ static void init_triggers(struct psi_group *group, u64 now)
 {
 	struct psi_trigger *t;
 
-	list_for_each_entry(t, &group->triggers, node)
-		window_reset(&t->win, now,
-				group->total[PSI_POLL][t->state], 0);
+	/* Polling stops after the shortest window, not necessarily this one. */
+	list_for_each_entry(t, &group->triggers, node) {
+		if (t->last_stall_time &&
+		    now - t->last_stall_time < t->win.size)
+			continue;
+		window_reset(&t->win, now, group->total[PSI_POLL][t->state], 0);
+		t->last_stall_time = 0;
+	}
 	memcpy(group->polling_total, group->total[PSI_POLL],
 		   sizeof(group->polling_total));
 	group->polling_next_update = now + group->poll_min_period;
@@ -519,10 +524,11 @@ static u64 update_triggers(struct psi_group *group, u64 now)
 	 * watchers know when their specified thresholds are exceeded.
 	 */
 	list_for_each_entry(t, &group->triggers, node) {
+		u64 prev = group->polling_total[t->state];
 		u64 growth;
 
 		/* Check for stall activity */
-		if (group->polling_total[t->state] == total[t->state])
+		if (prev == total[t->state])
 			continue;
 
 		/*
@@ -533,13 +539,20 @@ static u64 update_triggers(struct psi_group *group, u64 now)
 		 */
 		new_stall = true;
 
+		/* Other states can keep polling past this window's expiry. */
+		if (t->last_stall_time &&
+		    now - t->last_stall_time >= t->win.size)
+			window_reset(&t->win, now, prev, 0);
+		t->last_stall_time = now;
+
 		/* Calculate growth since last update */
 		growth = window_update(&t->win, now, total[t->state]);
 		if (growth < t->threshold)
 			continue;
 
 		/* Only rate-limit after the first event. */
-		if (t->last_event_time && now - t->last_event_time < t->win.size)
+		if (t->last_event_time &&
+		    now - t->last_event_time < t->win.size)
 			continue;
 
 		/* Generate an event */
@@ -1107,13 +1120,14 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 	t->win.size = (u64)window_us * NSEC_PER_USEC;
 
 	t->event = 0;
+	t->last_stall_time = 0;
 	t->last_event_time = 0;
 	init_waitqueue_head(&t->event_wait);
 
 	mutex_lock(&group->trigger_lock);
 
-	kworker = rcu_dereference_protected(group->poll_kworker,
-					    lockdep_is_held(&group->trigger_lock));
+	kworker = rcu_dereference_protected(
+		group->poll_kworker, lockdep_is_held(&group->trigger_lock));
 	if (!kworker) {
 		struct sched_param param = {
 			.sched_priority = 1,

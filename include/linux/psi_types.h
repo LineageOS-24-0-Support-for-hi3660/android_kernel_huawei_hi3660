@@ -123,6 +123,9 @@ struct psi_trigger {
 	/* Tracking window */
 	struct psi_window win;
 
+	/* Last sample with new stalls, even below the event threshold */
+	u64 last_stall_time;
+
 	/*
 	 * Time last event was generated. Used for rate-limiting
 	 * events to one per window
