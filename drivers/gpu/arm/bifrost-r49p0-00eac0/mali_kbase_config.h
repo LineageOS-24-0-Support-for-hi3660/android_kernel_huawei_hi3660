@@ -180,8 +180,8 @@ struct kbase_pm_callback_conf {
 
 	/** Callback for when the GPU is about to become active and power must be supplied.
 	 *
-	 * This function must not return until the GPU is powered and clocked sufficiently
-	 * for register access to succeed. The return value specifies whether the GPU was
+	 * On success the GPU must be powered and clocked sufficiently for register
+	 * access to succeed. The return value specifies whether the GPU was
 	 * powered down since the call to power_off_callback.
 	 * If the GPU is in reset state it should return 2, if the GPU state has been lost
 	 * then this function must return 1, otherwise it should return 0.
@@ -189,9 +189,8 @@ struct kbase_pm_callback_conf {
 	 * accessed and modified in here. It is the platform \em callbacks responsibility
 	 * to initialize and terminate this pointer if used (see @ref kbase_platform_funcs_conf).
 	 *
-	 * The return value of the first call to this function is ignored.
-	 *
-	 * @return 2 if GPU in reset state, 1 if the GPU state may have been lost, 0 otherwise.
+	 * @return Negative errno on failure, 2 if GPU in reset state, 1 if the GPU
+	 * state may have been lost, 0 otherwise.
 	 */
 	int (*power_on_callback)(struct kbase_device *kbdev);
 

@@ -1703,9 +1703,14 @@ static int kbase_pm_l2_update_state(struct kbase_device *kbdev)
 				backend->l2_state = KBASE_L2_PEND_ON;
 			else if (can_power_down_l2(kbdev)) {
 				if (!backend->l2_always_on) {
-						/* Powering off the L2 will also power off the tiler. */
-						kbase_pm_invoke(kbdev, KBASE_PM_CORE_L2, l2_present,
-								ACTION_PWROFF);
+					/* HI0008: explicitly idle the tiler before L2 so
+					 * PMCTRL can reduce the G3D clock on Kirin 960.
+					 */
+					if (IS_ENABLED(CONFIG_MALI_PLATFORM_HISILICON))
+						kbase_pm_invoke(kbdev, KBASE_PM_CORE_TILER,
+								tiler_present, ACTION_PWROFF);
+					kbase_pm_invoke(kbdev, KBASE_PM_CORE_L2, l2_present,
+							ACTION_PWROFF);
 				} else
 					/* If L2 cache is powered then we must flush it
 					 * before we power off the GPU. Normally this
@@ -2854,6 +2859,8 @@ void kbase_pm_clock_on(struct kbase_device *kbdev, bool is_resume)
 		return;
 	} else if (backend->callback_power_on) {
 		ret = backend->callback_power_on(kbdev);
+		if (ret < 0)
+			return;
 	}
 
 	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
@@ -3432,8 +3439,12 @@ int kbase_pm_init_hw(struct kbase_device *kbdev, unsigned int flags)
 
 	/* Ensure the clock is on before attempting to access the hardware */
 	if (!kbdev->pm.backend.gpu_powered) {
-		if (kbdev->pm.backend.callback_power_on)
-			kbdev->pm.backend.callback_power_on(kbdev);
+		if (kbdev->pm.backend.callback_power_on) {
+			int ret = kbdev->pm.backend.callback_power_on(kbdev);
+
+			if (ret < 0)
+				return ret;
+		}
 
 		kbdev->pm.backend.gpu_powered = true;
 	}

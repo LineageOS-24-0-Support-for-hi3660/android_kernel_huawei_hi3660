@@ -49,6 +49,7 @@ endif
 if MALI_MIMIR
 config MALI_BIFROST_R49P0
 	bool "Use Bifrost r49p0 Job Manager for Mali-G71"
+	depends on OF && PM && REGULATOR
 	help
 	  Select the r49p0 kbase driver instead of Huawei's r14p0 release.
 	  The two drivers provide the same device and cannot be built together.

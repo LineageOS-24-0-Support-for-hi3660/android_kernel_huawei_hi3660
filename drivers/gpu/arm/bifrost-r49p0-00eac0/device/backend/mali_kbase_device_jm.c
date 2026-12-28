@@ -222,7 +222,10 @@ static const struct kbase_device_init dev_init[] = {
 #if IS_ENABLED(CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD)
 	{ kbase_gpu_metrics_init, kbase_gpu_metrics_term, "GPU metrics initialization failed" },
 #endif /* IS_ENABLED(CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD) */
+#ifndef CONFIG_MALI_PLATFORM_HISILICON
+	/* HI3660 provides its own regulator, clock and OPP setup in platform_init_func. */
 	{ power_control_init, power_control_term, "Power control initialization failed" },
+#endif
 	{ kbase_device_io_history_init, kbase_device_io_history_term,
 	  "Register access history initialization failed" },
 	{ kbase_device_early_init, kbase_device_early_term, "Early device initialization failed" },
