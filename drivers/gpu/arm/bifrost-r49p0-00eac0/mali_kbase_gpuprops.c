@@ -230,6 +230,9 @@ static int kbase_gpuprops_get_props(struct kbase_device *kbdev)
 	gpu_props->num_job_slots = hweight32(regdump->js_present);
 
 	gpu_props->log2_program_counter_size = KBASE_GPU_PC_SIZE_LOG2;
+	/* Huawei's G71 userspace reserves a 32 MiB aligned shader arena. */
+	if (IS_ENABLED(CONFIG_MALI_MIMIR) && gpu_props->gpu_id.product_model == GPU_ID_PRODUCT_TMIX)
+		gpu_props->log2_program_counter_size = 25U;
 
 	if (regdump->thread_max_threads == 0)
 		gpu_props->max_threads = THREAD_MT_DEFAULT;
