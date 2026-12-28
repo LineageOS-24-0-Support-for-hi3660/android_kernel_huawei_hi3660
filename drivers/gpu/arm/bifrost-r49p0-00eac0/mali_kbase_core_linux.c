@@ -3367,7 +3367,13 @@ int kbase_pm_gpu_freq_init(struct kbase_device *kbdev)
 	unsigned long found_freq = 0;
 
 	/* find lowest frequency OPP */
+#if KERNEL_VERSION(4, 11, 0) > LINUX_VERSION_CODE
+	rcu_read_lock();
+#endif
 	opp_ptr = dev_pm_opp_find_freq_ceil(kbdev->dev, &found_freq);
+#if KERNEL_VERSION(4, 11, 0) > LINUX_VERSION_CODE
+	rcu_read_unlock();
+#endif
 	if (IS_ERR(opp_ptr)) {
 		dev_err(kbdev->dev, "No OPPs found in device tree! Scaling timeouts using %llu kHz",
 			(unsigned long long)lowest_freq_khz);
