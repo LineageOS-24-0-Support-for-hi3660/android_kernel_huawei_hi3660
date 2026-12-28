@@ -355,6 +355,7 @@ void devfreq_apply_limits(struct devfreq *devfreq)
 out:
 	mutex_unlock(&devfreq->lock);
 }
+EXPORT_SYMBOL_GPL(devfreq_apply_limits);
 #endif
 
 /**

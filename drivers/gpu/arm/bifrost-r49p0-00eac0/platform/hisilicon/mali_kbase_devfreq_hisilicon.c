@@ -138,6 +138,12 @@ void hisi_gpu_devfreq_resume(struct kbase_device *kbdev)
 	kbase_pm_get_dvfs_metrics(kbdev, &gpu->last, &discard);
 	mutex_unlock(&df->lock);
 	devfreq_resume_device(df);
+#ifdef CONFIG_ARCH_HISI
+	/* Limits may have changed with the regulator off. Apply them now,
+	 * even if the governor's polling interval is zero.
+	 */
+	devfreq_apply_limits(df);
+#endif
 }
 
 void hisi_gpu_devfreq_init(struct kbase_device *kbdev)
