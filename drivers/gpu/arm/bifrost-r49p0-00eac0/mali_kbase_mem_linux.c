@@ -1475,6 +1475,7 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 						  u64 *flags, u32 padding, u64 header_pages)
 {
 	struct kbase_va_region *reg;
+	struct kbase_mem_phy_alloc *alloc;
 	struct dma_buf *dma_buf;
 	struct dma_buf_attachment *dma_attachment;
 	enum kbase_memory_zone zone;
@@ -1489,17 +1490,13 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 	/* Padding is not part of the buffer and cannot extend its header. */
 	*va_pages = PFN_UP(dma_buf->size);
 	if (!*va_pages || header_pages > *va_pages ||
-	    !kbase_import_size_is_valid(kctx->kbdev, *va_pages + padding)) {
-		dma_buf_put(dma_buf);
-		return NULL;
-	}
+	    !kbase_import_size_is_valid(kctx->kbdev, *va_pages + padding))
+		goto put_buf;
 	*va_pages += padding;
 
 	dma_attachment = dma_buf_attach(dma_buf, kctx->kbdev->dev);
-	if (IS_ERR_OR_NULL(dma_attachment)) {
-		dma_buf_put(dma_buf);
-		return NULL;
-	}
+	if (IS_ERR_OR_NULL(dma_attachment))
+		goto put_buf;
 
 	/* ignore SAME_VA */
 	*flags &= ~BASE_MEM_SAME_VA;
@@ -1536,26 +1533,28 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 		zone = CUSTOM_VA_ZONE;
 
 	reg = kbase_ctx_alloc_free_region(kctx, zone, 0, *va_pages);
-
-	if (!reg) {
-		dma_buf_detach(dma_buf, dma_attachment);
-		dma_buf_put(dma_buf);
-		return NULL;
-	}
+	if (!reg)
+		goto detach;
 
 	group_id = get_umm_memory_group_id(kctx, dma_buf);
+	alloc = kbase_alloc_create(kctx, *va_pages, KBASE_MEM_TYPE_IMPORTED_UMM,
+				   group_id);
+	if (IS_ERR_OR_NULL(alloc)) {
+		kfree(reg);
+		goto detach;
+	}
 
-	reg->gpu_alloc = kbase_alloc_create(kctx, *va_pages, KBASE_MEM_TYPE_IMPORTED_UMM, group_id);
-	if (IS_ERR_OR_NULL(reg->gpu_alloc))
-		goto no_alloc;
-
-	reg->cpu_alloc = kbase_mem_phy_alloc_get(reg->gpu_alloc);
+	/* The allocation now owns the attachment and buffer reference. */
+	alloc->imported.umm.dma_buf = dma_buf;
+	alloc->imported.umm.dma_attachment = dma_attachment;
+	alloc->imported.umm.header_pages = header_pages;
+	alloc->imported.umm.need_sync = need_sync;
+	alloc->imported.umm.kctx = kctx;
+	reg->gpu_alloc = alloc;
+	reg->cpu_alloc = kbase_mem_phy_alloc_get(alloc);
 
 	if (kbase_update_region_flags(kctx, reg, *flags) != 0)
 		goto error_out;
-
-	/* No pages to map yet */
-	reg->gpu_alloc->nents = 0;
 
 	reg->flags &= ~KBASE_REG_FREE;
 	reg->flags |= KBASE_REG_GPU_NX; /* UMM is always No eXecute */
@@ -1567,20 +1566,12 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 	if (padding)
 		reg->flags |= KBASE_REG_IMPORT_PAD;
 
-	reg->gpu_alloc->type = KBASE_MEM_TYPE_IMPORTED_UMM;
-	reg->gpu_alloc->imported.umm.sgt = NULL;
-	reg->gpu_alloc->imported.umm.dma_buf = dma_buf;
-	reg->gpu_alloc->imported.umm.dma_attachment = dma_attachment;
-	reg->gpu_alloc->imported.umm.current_mapping_usage_count = 0;
-	reg->gpu_alloc->imported.umm.header_pages = header_pages;
-	reg->gpu_alloc->imported.umm.need_sync = need_sync;
-	reg->gpu_alloc->imported.umm.kctx = kctx;
 	reg->extension = 0;
 
 	if (!IS_ENABLED(CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND)) {
 		int err;
 
-		reg->gpu_alloc->imported.umm.current_mapping_usage_count = 1;
+		alloc->imported.umm.current_mapping_usage_count = 1;
 
 		err = kbase_mem_umm_map_attachment(kctx, reg);
 		if (err) {
@@ -1597,9 +1588,13 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 error_out:
 	kbase_mem_phy_alloc_put(reg->gpu_alloc);
 	kbase_mem_phy_alloc_put(reg->cpu_alloc);
-no_alloc:
 	kfree(reg);
+	return NULL;
 
+detach:
+	dma_buf_detach(dma_buf, dma_attachment);
+put_buf:
+	dma_buf_put(dma_buf);
 	return NULL;
 }
 
