@@ -41,6 +41,11 @@ static inline bool kbase_uses_jit_11_5(unsigned long api_version)
 	return api_version >= KBASE_API_VERSION(11, 5) && api_version < KBASE_API_VERSION(11, 20);
 }
 
+static inline bool kbase_uses_hisi_mem_flags(unsigned long api_version)
+{
+	return IS_ENABLED(CONFIG_MALI_MIMIR) && api_version == KBASE_API_VERSION(11, 10);
+}
+
 /**
  * enum mali_kbase_cap - Enumeration for kbase capability
  *

@@ -301,6 +301,7 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 	struct kbase_va_region *reg;
 	enum kbase_memory_zone zone;
 	struct device *dev;
+	int group_id;
 
 	KBASE_DEBUG_ASSERT(kctx);
 	KBASE_DEBUG_ASSERT(flags);
@@ -391,7 +392,15 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 	if (kbase_update_region_flags(kctx, reg, *flags) != 0)
 		goto invalid_flags;
 
-	if (kbase_reg_prepare_native(reg, kctx, kbase_mem_group_id_get(*flags)) != 0) {
+	group_id = kbase_mem_group_id_get(*flags);
+#if !MALI_USE_CSF
+	if (kbase_uses_hisi_mem_flags(kctx->api_version)) {
+		group_id = BASE_MEM_GROUP_DEFAULT;
+		if (*flags & BASE_MEM_HISI_SCRAMBLE_BIT)
+			reg->flags |= KBASE_REG_HISI_SCRAMBLE;
+	}
+#endif
+	if (kbase_reg_prepare_native(reg, kctx, group_id) != 0) {
 		dev_err(dev, "Failed to prepare region");
 		goto prepare_failed;
 	}
@@ -662,7 +671,8 @@ int kbase_mem_query(struct kbase_context *kctx, u64 gpu_addr, u64 query, u64 *co
 			}
 		}
 
-		*out |= kbase_mem_group_id_set(reg->cpu_alloc->group_id);
+		if (!kbase_uses_hisi_mem_flags(kctx->api_version))
+			*out |= kbase_mem_group_id_set(reg->cpu_alloc->group_id);
 
 		WARN(*out & ~BASE_MEM_FLAGS_QUERYABLE, "BASE_MEM_FLAGS_QUERYABLE needs updating\n");
 		*out &= BASE_MEM_FLAGS_QUERYABLE;

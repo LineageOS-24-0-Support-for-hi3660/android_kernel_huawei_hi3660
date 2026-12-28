@@ -225,7 +225,8 @@ static inline void kbase_process_page_usage_inc(struct kbase_context *kctx, int 
 #define KBASE_REG_TILER_ALIGN_TOP (1ul << 23)
 #endif /* MALI_USE_CSF */
 
-/* Bit 24 is currently unused and is available for use for a new flag */
+/* Select the HiSilicon scrambled DRAM alias in GPU leaf entries only. */
+#define KBASE_REG_HISI_SCRAMBLE (1ul << 24)
 
 /* Memory has permanent kernel side mapping */
 #define KBASE_REG_PERMANENT_KERNEL_MAPPING (1ul << 25)

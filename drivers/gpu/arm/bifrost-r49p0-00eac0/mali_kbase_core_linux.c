@@ -931,6 +931,12 @@ static int kbase_api_mem_alloc(struct kbase_context *kctx, union kbase_ioctl_mem
 	if (!kbase_mem_allow_alloc(kctx))
 		return -EINVAL;
 
+	/* Kirin 960 has no last-buffer controller. Do not interpret Huawei's
+	 * cache hints as group IDs, import sync or a fixed-address request.
+	 */
+	if (kbase_uses_hisi_mem_flags(kctx->api_version))
+		flags &= ~BASE_MEM_HISI_LB_POLICY_MASK;
+
 	if (flags & BASEP_MEM_FLAGS_KERNEL_ONLY)
 		return -ENOMEM;
 

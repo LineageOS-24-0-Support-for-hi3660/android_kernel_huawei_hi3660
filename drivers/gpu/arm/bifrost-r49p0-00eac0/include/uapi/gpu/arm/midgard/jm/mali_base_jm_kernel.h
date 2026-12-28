@@ -43,6 +43,10 @@
  */
 #define BASE_MEM_TILER_ALIGN_TOP ((base_mem_alloc_flags)1 << 20)
 
+/* Huawei UK 11.10 only, predating memory groups and MAP_FIXED. */
+#define BASE_MEM_HISI_SCRAMBLE_BIT (1ULL << 22)
+#define BASE_MEM_HISI_LB_POLICY_MASK ((0xFULL << 24) | (0xFFULL << 56))
+
 /* Use the GPU VA chosen by the kernel client */
 #define BASE_MEM_FLAG_MAP_FIXED ((base_mem_alloc_flags)1 << 27)
 

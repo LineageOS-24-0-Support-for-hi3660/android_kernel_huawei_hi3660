@@ -38,6 +38,7 @@
 #define ENTRY_ACCESS_RW (1ULL << 6) /* bits 6:7 */
 #define ENTRY_ACCESS_RO (3ULL << 6)
 #define ENTRY_ACCESS_BIT (1ULL << 10)
+#define ENTRY_HISI_SCRAMBLE_BIT (1ULL << 39)
 #define ENTRY_NX_BIT (1ULL << 54)
 
 #define UNUSED_BIT_POSITION_IN_PAGE_DESCRIPTOR (55)
@@ -125,6 +126,8 @@ static u64 get_mmu_flags(unsigned long flags)
 
 	/* nx if requested */
 	mmu_flags |= (flags & KBASE_REG_GPU_NX) ? ENTRY_NX_BIT : 0;
+	if (flags & KBASE_REG_HISI_SCRAMBLE)
+		mmu_flags |= ENTRY_HISI_SCRAMBLE_BIT;
 
 	if (flags & KBASE_REG_SHARE_BOTH) {
 		/* inner and outer shareable */
