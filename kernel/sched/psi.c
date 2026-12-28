@@ -580,21 +580,9 @@ static void psi_schedule_poll_work(struct psi_group *group, unsigned long delay)
 	rcu_read_unlock();
 }
 
-static void psi_poll_work(struct kthread_work *work)
+static void collect_polling_times(struct psi_group *group, u64 now)
 {
-	struct kthread_delayed_work *dwork;
-	struct psi_group *group;
 	u32 changed_states;
-	u64 now;
-
-	dwork = container_of(work, struct kthread_delayed_work, work);
-	group = container_of(dwork, struct psi_group, poll_work);
-
-	atomic_set(&group->poll_scheduled, 0);
-
-	mutex_lock(&group->trigger_lock);
-
-	now = sched_clock();
 
 	collect_percpu_times(group, PSI_POLL, &changed_states);
 
@@ -611,6 +599,23 @@ static void psi_poll_work(struct kthread_work *work)
 		group->polling_until = now +
 			group->poll_min_period * UPDATES_PER_WINDOW;
 	}
+}
+
+static void psi_poll_work(struct kthread_work *work)
+{
+	struct kthread_delayed_work *dwork;
+	struct psi_group *group;
+	u64 now;
+
+	dwork = container_of(work, struct kthread_delayed_work, work);
+	group = container_of(dwork, struct psi_group, poll_work);
+
+	atomic_set(&group->poll_scheduled, 0);
+
+	mutex_lock(&group->trigger_lock);
+
+	now = sched_clock();
+	collect_polling_times(group, now);
 
 	if (now > group->polling_until) {
 		group->polling_next_update = ULLONG_MAX;
@@ -1064,6 +1069,7 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 	enum psi_states state;
 	u32 threshold_us;
 	u32 window_us;
+	u64 now;
 
 	if (static_branch_likely(&psi_disabled))
 		return ERR_PTR(-EOPNOTSUPP);
@@ -1094,7 +1100,6 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 	t->state = state;
 	t->threshold = threshold_us * NSEC_PER_USEC;
 	t->win.size = window_us * NSEC_PER_USEC;
-	window_reset(&t->win, 0, 0, 0);
 
 	t->event = 0;
 	t->last_event_time = 0;
@@ -1119,6 +1124,12 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 				psi_poll_work);
 		rcu_assign_pointer(group->poll_kworker, kworker);
 	}
+
+	/* A trigger joining an active poll must not inherit earlier stalls. */
+	now = sched_clock();
+	if (now <= group->polling_until)
+		collect_polling_times(group, now);
+	window_reset(&t->win, now, group->total[PSI_POLL][state], 0);
 
 	list_add(&t->node, &group->triggers);
 	group->poll_min_period = min(group->poll_min_period,
