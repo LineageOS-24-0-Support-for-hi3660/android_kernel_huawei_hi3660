@@ -3307,6 +3307,10 @@ static ssize_t dvfs_period_store(struct device *dev, struct device_attribute *at
 	struct kbase_device *kbdev;
 	int ret;
 	int dvfs_period;
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+	struct hisi_gpu *gpu;
+	unsigned int interval;
+#endif
 
 	CSTD_UNUSED(attr);
 
@@ -3321,7 +3325,15 @@ static ssize_t dvfs_period_store(struct device *dev, struct device_attribute *at
 		return -EINVAL;
 	}
 
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+	gpu = kbdev->platform_context;
+	if (!gpu->devfreq)
+		return -ENODEV;
+	interval = dvfs_period;
+	devfreq_interval_update(gpu->devfreq, &interval);
+#else
 	kbdev->pm.dvfs_period = (u32)dvfs_period;
+#endif
 	dev_dbg(kbdev->dev, "DVFS period: %dms\n", dvfs_period);
 
 	return (ssize_t)count;
@@ -3341,7 +3353,10 @@ static ssize_t dvfs_period_store(struct device *dev, struct device_attribute *at
 static ssize_t dvfs_period_show(struct device *dev, struct device_attribute *attr, char *const buf)
 {
 	struct kbase_device *kbdev;
-	ssize_t ret;
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+	struct hisi_gpu *gpu;
+#endif
+	u32 period;
 
 	CSTD_UNUSED(attr);
 
@@ -3349,9 +3364,13 @@ static ssize_t dvfs_period_show(struct device *dev, struct device_attribute *att
 	if (!kbdev)
 		return -ENODEV;
 
-	ret = scnprintf(buf, PAGE_SIZE, "%d\n", kbdev->pm.dvfs_period);
-
-	return ret;
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+	gpu = kbdev->platform_context;
+	period = gpu->devfreq ? READ_ONCE(gpu->profile.polling_ms) : 0;
+#else
+	period = kbdev->pm.dvfs_period;
+#endif
+	return scnprintf(buf, PAGE_SIZE, "%u\n", period);
 }
 
 static DEVICE_ATTR_RW(dvfs_period);

@@ -217,6 +217,8 @@ extern void devm_devfreq_remove_device(struct device *dev,
 /* Supposed to be called by PM callbacks */
 extern int devfreq_suspend_device(struct devfreq *devfreq);
 extern int devfreq_resume_device(struct devfreq *devfreq);
+extern void devfreq_interval_update(struct devfreq *devfreq,
+				    unsigned int *delay);
 
 /* Helper functions for devfreq user device driver with OPP. */
 extern struct dev_pm_opp *devfreq_recommended_opp(struct device *dev,
@@ -358,6 +360,11 @@ static inline int devfreq_suspend_device(struct devfreq *devfreq)
 static inline int devfreq_resume_device(struct devfreq *devfreq)
 {
 	return 0;
+}
+
+static inline void devfreq_interval_update(struct devfreq *devfreq,
+					   unsigned int *delay)
+{
 }
 
 static inline struct dev_pm_opp *devfreq_recommended_opp(struct device *dev,
