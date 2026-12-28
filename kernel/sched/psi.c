@@ -134,6 +134,7 @@
 #include <linux/seqlock.h>
 #include <linux/uaccess.h>
 #include <linux/cgroup.h>
+#include <linux/math64.h>
 #include <linux/module.h>
 #include <linux/sched.h>
 #include <linux/ctype.h>
@@ -480,13 +481,16 @@ static u64 window_update(struct psi_window *win, u64 now, u64 value)
 	 * win->prev_growth is then used to interpolate additional
 	 * growth from the previous window assuming it was linear.
 	 */
-	if (elapsed > win->size)
+	if (elapsed > win->size) {
 		window_reset(win, now, value, growth);
-	else {
-		u32 remaining;
+	} else if (win->prev_growth) {
+		u32 remaining_us, size_us;
 
-		remaining = win->size - elapsed;
-		growth += div64_u64(win->prev_growth * remaining, win->size);
+		/* A 10s window exceeds u32 in ns and its square exceeds u64. */
+		remaining_us = div_u64(win->size - elapsed, NSEC_PER_USEC);
+		size_us = div_u64(win->size, NSEC_PER_USEC);
+		growth += mul_u64_u32_div(win->prev_growth, remaining_us,
+					  size_us);
 	}
 
 	return growth;
@@ -1098,8 +1102,8 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 
 	t->group = group;
 	t->state = state;
-	t->threshold = threshold_us * NSEC_PER_USEC;
-	t->win.size = window_us * NSEC_PER_USEC;
+	t->threshold = (u64)threshold_us * NSEC_PER_USEC;
+	t->win.size = (u64)window_us * NSEC_PER_USEC;
 
 	t->event = 0;
 	t->last_event_time = 0;
