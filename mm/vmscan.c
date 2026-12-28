@@ -2664,8 +2664,7 @@ static void shrink_node_memcg(struct pglist_data *pgdat, struct mem_cgroup *memc
 	struct blk_plug plug;
 	bool scan_adjusted;
 #ifdef CONFIG_TASK_PROTECT_LRU
-	unsigned long normal_file, protect_file, ratio, flags;
-	struct zone *zone;
+	unsigned long protect_file;
 #endif
 
 	get_scan_count(lruvec, memcg, sc, nr, lru_pages);
@@ -2770,25 +2769,25 @@ static void shrink_node_memcg(struct pglist_data *pgdat, struct mem_cgroup *memc
 		shrink_active_list(SWAP_CLUSTER_MAX, lruvec,
 				   sc, LRU_ACTIVE_ANON);
 #ifdef CONFIG_TASK_PROTECT_LRU
-  for_each_populated_zone(zone) {
-    	protect_file = zone_page_state(zone, NR_PROTECT_ACTIVE_FILE)
-		     + zone_page_state(zone, NR_PROTECT_INACTIVE_FILE);
-    	normal_file = zone_page_state(zone, NR_ACTIVE_FILE)
-		     + zone_page_state(zone, NR_INACTIVE_FILE)
-		     - protect_file;
+	/* The file LRU is node-wide, but protection is counted per zone. */
+	protect_file = sum_zone_node_page_state(pgdat->node_id,
+						NR_PROTECT_ACTIVE_FILE) +
+		       sum_zone_node_page_state(pgdat->node_id,
+						NR_PROTECT_INACTIVE_FILE);
+	if (protect_file) {
+		unsigned long normal_file, ratio, flags;
 
-    	if (protect_file)
-    		ratio = normal_file * 100 / protect_file;
-    	else
-    		ratio = 0;
-
-    	/* If normal file is less than ratio, shrink protect file */
-    	if (ratio && ratio < protect_reclaim_ratio) {
-    		spin_lock_irqsave(zone_lru_lock(zone), flags);
-    		shrink_protect_file(lruvec, true);
-    		spin_unlock_irqrestore(zone_lru_lock(zone), flags);
-    	}
-  }
+		normal_file = node_page_state(pgdat, NR_ACTIVE_FILE) +
+			      node_page_state(pgdat, NR_INACTIVE_FILE);
+		/* The two sets of vmstat counters can drift apart. */
+		normal_file -= min(normal_file, protect_file);
+		ratio = normal_file * 100 / protect_file;
+		if (ratio < READ_ONCE(protect_reclaim_ratio)) {
+			spin_lock_irqsave(&pgdat->lru_lock, flags);
+			shrink_protect_file(lruvec, true);
+			spin_unlock_irqrestore(&pgdat->lru_lock, flags);
+		}
+	}
 #endif
 }
 
