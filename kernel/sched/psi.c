@@ -1069,11 +1069,12 @@ static int psi_cpu_open(struct inode *inode, struct file *file)
 struct psi_trigger *psi_trigger_create(struct psi_group *group,
 			char *buf, size_t nbytes, enum psi_res res)
 {
+	struct kthread_worker *kworker;
 	struct psi_trigger *t;
 	enum psi_states state;
 	u32 threshold_us;
 	u32 window_us;
-	u64 now;
+	u64 now, period;
 
 	if (static_branch_likely(&psi_disabled))
 		return ERR_PTR(-EOPNOTSUPP);
@@ -1111,11 +1112,12 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 
 	mutex_lock(&group->trigger_lock);
 
-	if (!rcu_access_pointer(group->poll_kworker)) {
+	kworker = rcu_dereference_protected(group->poll_kworker,
+					    lockdep_is_held(&group->trigger_lock));
+	if (!kworker) {
 		struct sched_param param = {
 			.sched_priority = 1,
 		};
-		struct kthread_worker *kworker;
 
 		kworker = kthread_create_worker(0, "psimon");
 		if (IS_ERR(kworker)) {
@@ -1129,15 +1131,24 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group,
 		rcu_assign_pointer(group->poll_kworker, kworker);
 	}
 
-	/* A trigger joining an active poll must not inherit earlier stalls. */
+	period = div_u64(t->win.size, UPDATES_PER_WINDOW);
 	now = sched_clock();
-	if (now <= group->polling_until)
+	if (now <= group->polling_until) {
+		/* Exclude earlier stalls from the new trigger's window. */
 		collect_polling_times(group, now);
+
+		/* Bring the pending sample forward for a shorter window. */
+		if (now + period < group->polling_next_update) {
+			group->polling_next_update = now + period;
+			atomic_set(&group->poll_scheduled, 1);
+			kthread_mod_delayed_work(kworker, &group->poll_work,
+						 nsecs_to_jiffies(period) + 1);
+		}
+	}
 	window_reset(&t->win, now, group->total[PSI_POLL][state], 0);
 
 	list_add(&t->node, &group->triggers);
-	group->poll_min_period = min(group->poll_min_period,
-		div_u64(t->win.size, UPDATES_PER_WINDOW));
+	group->poll_min_period = min(group->poll_min_period, period);
 	group->nr_triggers[t->state]++;
 	group->poll_states |= (1 << t->state);
 
