@@ -3006,15 +3006,15 @@ static inline bool zone_watermark_fast(struct zone *z, unsigned int order,
 	long free_pages = zone_page_state(z, NR_FREE_PAGES);
 
 	/*
-	 * Fast check for order-0 only. If this fails then the reserves
-	 * need to be calculated. There is a corner case where the check
-	 * passes but only the high-order atomic reserve are free. If
-	 * the caller is !atomic then it'll uselessly search the free
-	 * list. That corner case is then slower but it is harmless.
+	 * Only fast-track order-0 allocations above the ordinary watermark.
+	 * Counting highatomic pages here can let faults consume the pages
+	 * needed by reclaim itself. Leave reserve access and reduced
+	 * watermarks to the full check below.
 	 */
 	if (!order) {
 		long usable = free_pages;
 
+		usable -= z->nr_reserved_highatomic;
 #ifdef CONFIG_CMA
 		if (!(alloc_flags & ALLOC_CMA))
 			usable -= zone_page_state(z, NR_FREE_CMA_PAGES);
