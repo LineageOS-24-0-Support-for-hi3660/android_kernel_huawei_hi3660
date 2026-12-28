@@ -642,6 +642,9 @@ EXPORT_SYMBOL_GPL(devfreq_cooling_register);
 void devfreq_cooling_unregister(struct thermal_cooling_device *cdev)
 {
 	struct devfreq_cooling_device *dfc;
+#ifdef CONFIG_HISI_IPA_THERMAL
+	int gpu_id;
+#endif
 
 	if (!cdev)
 		return;
@@ -649,6 +652,15 @@ void devfreq_cooling_unregister(struct thermal_cooling_device *cdev)
 	dfc = cdev->devdata;
 
 	thermal_cooling_device_unregister(dfc->cdev);
+#ifdef CONFIG_HISI_IPA_THERMAL
+	/* Drop this instance's direct cooling request after sysfs and the
+	 * thermal zones are detached. Retain any board and SoC votes.
+	 */
+	gpu_id = ipa_get_actor_id("gpu");
+	if (gpu_id >= 0 && dfc->cooling_state)
+		g_ipa_freq_limit[gpu_id] = min(g_ipa_soc_freq_limit[gpu_id],
+					       g_ipa_board_freq_limit[gpu_id]);
+#endif
 	release_idr(&devfreq_idr, dfc->id);
 	kfree(dfc->power_table);
 	kfree(dfc->freq_table);
