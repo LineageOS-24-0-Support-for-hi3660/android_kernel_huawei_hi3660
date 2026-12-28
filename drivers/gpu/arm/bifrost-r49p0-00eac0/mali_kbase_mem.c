@@ -508,6 +508,13 @@ int kbase_gpu_munmap(struct kbase_context *kctx, struct kbase_va_region *reg)
 	case KBASE_MEM_TYPE_IMPORTED_UMM: {
 		size_t nr_phys_pages = reg->nr_pages;
 		size_t nr_virt_pages = reg->nr_pages;
+
+		/* On-demand imports only have GPU mappings while in use. The
+		 * final resource release already removed them, including padding.
+		 */
+		if (!alloc->imported.umm.current_mapping_usage_count)
+			break;
+
 		/* If the region has import padding and falls under the threshold for
 			 * issuing a partial GPU cache flush, we want to reduce the number of
 			 * physical pages that get flushed.
