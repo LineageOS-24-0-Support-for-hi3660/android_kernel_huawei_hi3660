@@ -29,6 +29,19 @@
 #include <linux/types.h>
 
 /**
+ * KBASE_API_VERSION - KBase API Version
+ * @major: Kernel major version
+ * @minor: Kernel minor version
+ */
+#define KBASE_API_VERSION(major, minor) \
+	((((major)&0xFFFU) << 20U) | (((minor)&0xFFFU) << 8U) | ((0U & 0xFFU) << 0U))
+
+static inline bool kbase_uses_jit_11_5(unsigned long api_version)
+{
+	return api_version >= KBASE_API_VERSION(11, 5) && api_version < KBASE_API_VERSION(11, 20);
+}
+
+/**
  * enum mali_kbase_cap - Enumeration for kbase capability
  *
  * @MALI_KBASE_CAP_SYSTEM_MONITOR: System Monitor

@@ -124,14 +124,6 @@
 #define KERNEL_SIDE_DDK_VERSION_STRING "K:" MALI_RELEASE_NAME "(GPL)"
 
 /**
- * KBASE_API_VERSION - KBase API Version
- * @major: Kernel major version
- * @minor: Kernel minor version
- */
-#define KBASE_API_VERSION(major, minor) \
-	((((major)&0xFFFU) << 20U) | (((minor)&0xFFFU) << 8U) | ((0U & 0xFFU) << 0U))
-
-/**
  * struct mali_kbase_capability_def - kbase capabilities table
  *
  * @required_major: required major
@@ -1069,6 +1061,23 @@ static int kbase_api_mem_jit_init(struct kbase_context *kctx,
 					     jit_init->phys_pages);
 }
 
+#if !MALI_USE_CSF
+static int kbase_api_mem_jit_init_11_5(struct kbase_context *kctx,
+				       struct kbase_ioctl_mem_jit_init_11_5 *legacy)
+{
+	struct kbase_ioctl_mem_jit_init init;
+
+	if (!kbase_uses_jit_11_5(kctx->api_version) ||
+	    (kctx->api_version < KBASE_API_VERSION(11, 14) && legacy->group_id))
+		return -EINVAL;
+
+	BUILD_BUG_ON(sizeof(*legacy) != offsetof(struct kbase_ioctl_mem_jit_init, phys_pages));
+	memcpy(&init, legacy, sizeof(*legacy));
+	init.phys_pages = init.va_pages;
+	return kbase_api_mem_jit_init(kctx, &init);
+}
+#endif
+
 static int kbase_api_mem_exec_init(struct kbase_context *kctx,
 				   struct kbase_ioctl_mem_exec_init *exec_init)
 {
@@ -1808,6 +1817,12 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_GET_DDK_VERSION, kbase_api_get_ddk_version,
 				      struct kbase_ioctl_get_ddk_version, kctx);
 		break;
+#if !MALI_USE_CSF
+	case KBASE_IOCTL_MEM_JIT_INIT_11_5:
+		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_MEM_JIT_INIT_11_5, kbase_api_mem_jit_init_11_5,
+				      struct kbase_ioctl_mem_jit_init_11_5, kctx);
+		break;
+#endif
 	case KBASE_IOCTL_MEM_JIT_INIT:
 		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_MEM_JIT_INIT, kbase_api_mem_jit_init,
 				      struct kbase_ioctl_mem_jit_init, kctx);

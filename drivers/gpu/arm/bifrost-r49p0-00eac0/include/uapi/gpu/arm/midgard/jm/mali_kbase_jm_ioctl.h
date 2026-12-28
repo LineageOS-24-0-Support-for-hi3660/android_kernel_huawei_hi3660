@@ -200,6 +200,19 @@ struct kbase_ioctl_job_submit {
 
 #define KBASE_IOCTL_POST_TERM _IO(KBASE_IOCTL_TYPE, 4)
 
+/* UK 11.5 through 11.19: no physical page limit. Before 11.14 the
+ * group_id byte was part of the zero padding.
+ */
+struct kbase_ioctl_mem_jit_init_11_5 {
+	__u64 va_pages;
+	__u8 max_allocations;
+	__u8 trim_level;
+	__u8 group_id;
+	__u8 padding[5];
+};
+
+#define KBASE_IOCTL_MEM_JIT_INIT_11_5 _IOW(KBASE_IOCTL_TYPE, 14, struct kbase_ioctl_mem_jit_init_11_5)
+
 /**
  * struct kbase_ioctl_soft_event_update - Update the status of a soft-event
  * @event: GPU address of the event which has been updated

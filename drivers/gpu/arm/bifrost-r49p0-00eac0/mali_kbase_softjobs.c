@@ -20,6 +20,7 @@
  */
 
 #include <mali_kbase.h>
+#include <mali_kbase_caps.h>
 
 #include <linux/dma-buf.h>
 #include <asm/cacheflush.h>
@@ -908,6 +909,9 @@ static int kbase_jit_allocate_prepare(struct kbase_jd_atom *katom)
 	struct base_jit_alloc_info *info;
 	struct kbase_context *kctx = katom->kctx;
 	struct kbase_device *kbdev = kctx->kbdev;
+	const size_t stride = kbase_uses_jit_11_5(kctx->api_version) ?
+				      offsetof(struct base_jit_alloc_info, heap_info_gpu_addr) :
+				      sizeof(*info);
 	u32 count;
 	int ret;
 	u32 i;
@@ -932,8 +936,8 @@ static int kbase_jit_allocate_prepare(struct kbase_jd_atom *katom)
 		goto fail;
 	}
 
-	/* Copy the information for safe access and future storage */
-	info = kmalloc_array(count, sizeof(*info), GFP_KERNEL);
+	/* UK 11.20 appended heap_info_gpu_addr. Leave it zero for older clients. */
+	info = kcalloc(count, sizeof(*info), GFP_KERNEL);
 	if (!info) {
 		ret = -ENOMEM;
 		goto fail;
@@ -941,8 +945,8 @@ static int kbase_jit_allocate_prepare(struct kbase_jd_atom *katom)
 
 	katom->softjob_data = info;
 
-	for (i = 0; i < count; i++, info++, data += sizeof(*info)) {
-		if (copy_from_user(info, data, sizeof(*info)) != 0) {
+	for (i = 0; i < count; i++, info++, data += stride) {
+		if (copy_from_user(info, data, stride) != 0) {
 			ret = -EINVAL;
 			goto free_info;
 		}
