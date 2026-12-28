@@ -392,6 +392,11 @@ static int mali_ondemand_init(struct devfreq *devfreq)
 	err = sysfs_create_group(&devfreq->dev.kobj, &dev_attr_group);
 	if (err) {
 		pr_err("%s: sysfs create err %d\n", __func__, err);
+#ifdef DFMO_REQUEST_QOS_CPU_DMA_LATENCY
+		pm_qos_remove_request(&data->qos_cpu_dma_latency_request);
+#endif
+		devfreq->data = NULL;
+		kfree(data);
 	}
 out:
 	return err;

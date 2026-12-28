@@ -539,38 +539,13 @@ static int devfreq_notifier_call(struct notifier_block *nb, unsigned long type,
 	return ret;
 }
 
-/**
- * _remove_devfreq() - Remove devfreq from the list and release its resources.
- * @devfreq:	the devfreq struct
- */
-static void _remove_devfreq(struct devfreq *devfreq)
-{
-	mutex_lock(&devfreq_list_lock);
-	list_del(&devfreq->node);
-	mutex_unlock(&devfreq_list_lock);
-
-	if (devfreq->governor)
-		devfreq->governor->event_handler(devfreq,
-						 DEVFREQ_GOV_STOP, NULL);
-
-	if (devfreq->profile->exit)
-		devfreq->profile->exit(devfreq->dev.parent);
-
-	mutex_destroy(&devfreq->lock);
-	kfree(devfreq);
-}
-
-/**
- * devfreq_dev_release() - Callback for struct device to release the device.
- * @dev:	the devfreq device
- *
- * This calls _remove_devfreq() if _remove_devfreq() is not called.
- */
 static void devfreq_dev_release(struct device *dev)
 {
 	struct devfreq *devfreq = to_devfreq(dev);
 
-	_remove_devfreq(devfreq);
+	srcu_cleanup_notifier_head(&devfreq->transition_notifier_list);
+	mutex_destroy(&devfreq->lock);
+	kfree(devfreq);
 }
 
 /**
@@ -631,11 +606,13 @@ struct devfreq *devfreq_add_device(struct device *dev,
 		mutex_lock(&devfreq->lock);
 	}
 
+	srcu_init_notifier_head(&devfreq->transition_notifier_list);
 	dev_set_name(&devfreq->dev, "%s", dev_name(dev));
 	err = device_register(&devfreq->dev);
 	if (err) {
 		mutex_unlock(&devfreq->lock);
-		goto err_dev;
+		put_device(&devfreq->dev);
+		goto err_out;
 	}
 
 	devfreq->trans_table =	devm_kzalloc(&devfreq->dev, sizeof(unsigned int) *
@@ -647,12 +624,9 @@ struct devfreq *devfreq_add_device(struct device *dev,
 						GFP_KERNEL);
 	devfreq->last_stat_updated = jiffies;
 
-	srcu_init_notifier_head(&devfreq->transition_notifier_list);
-
 	mutex_unlock(&devfreq->lock);
 
 	mutex_lock(&devfreq_list_lock);
-	list_add(&devfreq->node, &devfreq_list);
 
 	governor = find_devfreq_governor(devfreq->governor_name);
 	if (IS_ERR(governor)) {
@@ -668,20 +642,18 @@ struct devfreq *devfreq_add_device(struct device *dev,
 	if (err) {
 		dev_err(dev, "%s: Unable to start governor for the device\n",
 			__func__);
+		devfreq->governor = NULL;
 		goto err_init;
 	}
+	list_add(&devfreq->node, &devfreq_list);
 	mutex_unlock(&devfreq_list_lock);
 
 	return devfreq;
 
 err_init:
-	list_del(&devfreq->node);
 	mutex_unlock(&devfreq_list_lock);
 
-	device_unregister(&devfreq->dev);
-err_dev:
-	if (devfreq)
-		kfree(devfreq);
+	devfreq_remove_device(devfreq);
 err_out:
 	return ERR_PTR(err);
 }
@@ -697,6 +669,21 @@ int devfreq_remove_device(struct devfreq *devfreq)
 {
 	if (!devfreq)
 		return -EINVAL;
+
+	/* Stop polling and remove the governor's sysfs group while the
+	 * kobject and device-managed statistics are still available.
+	 */
+	mutex_lock(&devfreq_list_lock);
+	list_del_init(&devfreq->node);
+	if (devfreq->governor) {
+		devfreq->governor->event_handler(devfreq, DEVFREQ_GOV_STOP, NULL);
+		devfreq->governor = NULL;
+	}
+	mutex_unlock(&devfreq_list_lock);
+
+	/* A driver-owned profile may go away before the final put_device(). */
+	if (devfreq->profile->exit)
+		devfreq->profile->exit(devfreq->dev.parent);
 
 	device_unregister(&devfreq->dev);
 
