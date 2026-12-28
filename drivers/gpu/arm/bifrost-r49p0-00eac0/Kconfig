@@ -47,6 +47,14 @@ config MALI_PLATFORM_NAME
 config MALI_PLATFORM_HISILICON
 	def_bool MALI_PLATFORM_NAME = "hisilicon"
 
+config REPORT_VSYNC
+	bool "Report display vsync to the HiSilicon GPU governor"
+	depends on MALI_PLATFORM_HISILICON && MALI_MIDGARD = y
+	default y
+	help
+	  Let the built-in DSS driver report buffer updates so mali_ondemand
+	  can select the load thresholds for vsync-limited rendering.
+
 # These symbols are also defined as ordinary booleans by the r14p0 Kconfig.
 # Kconfig 4.9 cannot use such symbols as choice members in another driver.
 config MALI_REAL_HW

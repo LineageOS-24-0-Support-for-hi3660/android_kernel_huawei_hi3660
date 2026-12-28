@@ -23,5 +23,8 @@ void hisi_gpu_devfreq_init(struct kbase_device *kbdev);
 void hisi_gpu_devfreq_term(struct kbase_device *kbdev);
 void hisi_gpu_devfreq_suspend(struct kbase_device *kbdev);
 void hisi_gpu_devfreq_resume(struct kbase_device *kbdev);
+#ifdef CONFIG_REPORT_VSYNC
+void mali_kbase_pm_report_vsync(int buffer_updated);
+#endif
 
 #endif

@@ -11,6 +11,17 @@
 #include <backend/gpu/mali_kbase_pm_internal.h>
 #include "mali_kbase_hisilicon.h"
 
+#ifdef CONFIG_REPORT_VSYNC
+/* DSS reports a system-wide signal from IRQ context, even without a GPU. */
+static bool vsync_hit;
+
+void mali_kbase_pm_report_vsync(int buffer_updated)
+{
+	WRITE_ONCE(vsync_hit, buffer_updated != 0);
+}
+EXPORT_SYMBOL(mali_kbase_pm_report_vsync);
+#endif
+
 static int hisi_get_freq(struct device *dev, unsigned long *freq)
 {
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
@@ -85,6 +96,9 @@ static int hisi_get_status(struct device *dev, struct devfreq_dev_status *stat)
 	period = (u64)diff.time_busy + diff.time_idle;
 	stat->busy_time = div64_u64(100ULL * diff.time_busy, period ?: 1);
 	stat->total_time = 100;
+#ifdef CONFIG_REPORT_VSYNC
+	gpu->data.vsync_hit = READ_ONCE(vsync_hit);
+#endif
 
 	/* CL and GL slots can overlap. Boost if either compute group
 	 * accounts for at least one percent of the combined slot time.
