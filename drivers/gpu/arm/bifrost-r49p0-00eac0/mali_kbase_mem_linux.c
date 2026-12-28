@@ -1239,16 +1239,8 @@ int kbase_sync_imported_umm(struct kbase_context *kctx, struct kbase_va_region *
 	return ret;
 }
 
-/**
- * kbase_mem_umm_unmap_attachment - Unmap dma-buf attachment
- * @kctx: Pointer to kbase context
- * @alloc: Pointer to allocation with imported dma-buf memory to unmap
- *
- * This will unmap a dma-buf. Must be called after the GPU page tables for the
- * region have been torn down.
- */
-static void kbase_mem_umm_unmap_attachment(struct kbase_context *kctx,
-					   struct kbase_mem_phy_alloc *alloc)
+/* Also used when the exporter mapping failed validation, before accounting. */
+static void kbase_mem_umm_unmap_sgt(struct kbase_mem_phy_alloc *alloc)
 {
 	struct tagged_addr *pa = alloc->pages;
 
@@ -1261,10 +1253,14 @@ static void kbase_mem_umm_unmap_attachment(struct kbase_context *kctx,
 #endif
 	alloc->imported.umm.sgt = NULL;
 
-	kbase_remove_dma_buf_usage(kctx, alloc);
-
 	memset(pa, 0xff, sizeof(*pa) * alloc->nents);
 	alloc->nents = 0;
+}
+
+void kbase_mem_umm_unmap_attachment(struct kbase_mem_phy_alloc *alloc)
+{
+	kbase_remove_dma_buf_usage(alloc->imported.umm.kctx, alloc);
+	kbase_mem_umm_unmap_sgt(alloc);
 }
 
 /**
@@ -1283,7 +1279,6 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 	struct scatterlist *s;
 	int i;
 	struct tagged_addr *pa;
-	int err;
 	size_t count = 0;
 	struct kbase_mem_phy_alloc *alloc = reg->gpu_alloc;
 	const size_t header_pages = alloc->imported.umm.header_pages;
@@ -1328,24 +1323,18 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 			  alloc->imported.umm.dma_buf->size);
 	}
 
-	if (!(reg->flags & KBASE_REG_IMPORT_PAD) &&
-	    WARN_ONCE(count < reg->nr_pages,
-		      "sg list from dma_buf_map_attachment < dma_buf->size=%zu\n",
-		      alloc->imported.umm.dma_buf->size)) {
-		err = -EINVAL;
-		goto err_unmap_attachment;
+	/* Padding cannot replace missing payload pages. */
+	alloc->nents = count;
+	if (count < buf_pages) {
+		dev_warn_ratelimited(kctx->kbdev->dev, "DMA-BUF mapped %zu of %zu pages\n",
+				     count, buf_pages);
+		kbase_mem_umm_unmap_sgt(alloc);
+		return -EINVAL;
 	}
 
-	/* Update nents as we now have pages to map */
-	alloc->nents = count;
 	kbase_add_dma_buf_usage(kctx, alloc);
 
 	return 0;
-
-err_unmap_attachment:
-	kbase_mem_umm_unmap_attachment(kctx, alloc);
-
-	return err;
 }
 
 int kbase_mem_umm_map(struct kbase_context *kctx, struct kbase_va_region *reg)
@@ -1415,7 +1404,7 @@ bad_pad_insert:
 	kbase_mmu_teardown_imported_pages(kctx->kbdev, &kctx->mmu, reg->start_pfn, alloc->pages,
 					  alloc->nents, alloc->nents, kctx->as_nr);
 bad_insert:
-	kbase_mem_umm_unmap_attachment(kctx, alloc);
+	kbase_mem_umm_unmap_attachment(alloc);
 bad_map_attachment:
 	alloc->imported.umm.current_mapping_usage_count--;
 
@@ -1446,7 +1435,7 @@ void kbase_mem_umm_unmap(struct kbase_context *kctx, struct kbase_va_region *reg
 		WARN_ON(err);
 	}
 
-	kbase_mem_umm_unmap_attachment(kctx, alloc);
+	kbase_mem_umm_unmap_attachment(alloc);
 }
 
 static int get_umm_memory_group_id(struct kbase_context *kctx, struct dma_buf *dma_buf)

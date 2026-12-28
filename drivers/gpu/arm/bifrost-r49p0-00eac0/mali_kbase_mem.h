@@ -2506,6 +2506,14 @@ void kbase_mcu_shared_interface_region_tracker_term(struct kbase_device *kbdev);
 int kbase_mem_umm_map(struct kbase_context *kctx, struct kbase_va_region *reg);
 
 /**
+ * kbase_mem_umm_unmap_attachment - Release a successfully mapped dma-buf
+ * @alloc: Imported allocation whose GPU page tables have been torn down
+ *
+ * Drop the accounting reference and release the exporter mapping.
+ */
+void kbase_mem_umm_unmap_attachment(struct kbase_mem_phy_alloc *alloc);
+
+/**
  * kbase_mem_umm_unmap - Unmap dma-buf
  * @kctx: Pointer to the kbase context
  * @reg: Pointer to the region of the imported dma-buf to unmap
