@@ -557,9 +557,26 @@ static void devfreq_dev_release(struct device *dev)
  *		touch this value.
  */
 struct devfreq *devfreq_add_device(struct device *dev,
-				   struct devfreq_dev_profile *profile,
-				   const char *governor_name,
-				   void *data)
+				  struct devfreq_dev_profile *profile,
+				  const char *governor_name,
+				  void *data)
+{
+	return devfreq_add_device_named(dev, profile, governor_name, data, NULL);
+}
+EXPORT_SYMBOL(devfreq_add_device);
+
+/**
+ * devfreq_add_device_named() - Register a devfreq device with a stable class name
+ * @dev: Parent device, used for clock and OPP lookups
+ * @profile: Device-specific profile
+ * @governor_name: Initial governor
+ * @data: Private governor data
+ * @name: Name under /sys/class/devfreq, or NULL to use the parent name
+ */
+struct devfreq *devfreq_add_device_named(struct device *dev,
+					struct devfreq_dev_profile *profile,
+					const char *governor_name, void *data,
+					const char *name)
 {
 	struct devfreq *devfreq;
 	struct devfreq_governor *governor;
@@ -607,7 +624,7 @@ struct devfreq *devfreq_add_device(struct device *dev,
 	}
 
 	srcu_init_notifier_head(&devfreq->transition_notifier_list);
-	dev_set_name(&devfreq->dev, "%s", dev_name(dev));
+	dev_set_name(&devfreq->dev, "%s", name ?: dev_name(dev));
 	err = device_register(&devfreq->dev);
 	if (err) {
 		mutex_unlock(&devfreq->lock);
@@ -657,7 +674,7 @@ err_init:
 err_out:
 	return ERR_PTR(err);
 }
-EXPORT_SYMBOL(devfreq_add_device);
+EXPORT_SYMBOL_GPL(devfreq_add_device_named);
 
 /**
  * devfreq_remove_device() - Remove devfreq feature from a device.
