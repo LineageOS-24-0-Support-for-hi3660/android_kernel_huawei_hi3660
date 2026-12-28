@@ -93,21 +93,25 @@ static int devfreq_mali_ondemand_func(struct devfreq *df,
 					unsigned long *freq)
 {
 	struct devfreq_dev_status stat;
-	int err = df->profile->get_dev_status(df->dev.parent, &stat);
+	int err = devfreq_update_stats(df);
 	unsigned long long a, b;
 	unsigned int dfso_upthreshold = DFMO_VSYNC_UPTHRESHOLD;
 	unsigned int dfso_downdifferential = DFMO_VSYNC_DOWNDIFFERENCTIAL;
 	struct devfreq_mali_ondemand_data *data = df->data;
-	struct hisi_devfreq_data *priv_data = stat.private_data;
+	struct hisi_devfreq_data *priv_data;
 	unsigned long max = (df->max_freq) ? df->max_freq : UINT_MAX;
+
+	if (err)
+		return err;
+
+	/* Keep the unscaled sample in last_status for devfreq cooling. */
+	stat = df->last_status;
+	priv_data = stat.private_data;
 
 #ifdef CONFIG_HUAWEI_DUBAI
 	dubai_update_gpu_info(stat.current_frequency, stat.busy_time,
 		stat.total_time, df->profile->polling_ms);
 #endif
-
-	if (err)
-		return err;
 
 	/* Assume MAX if it is going to be divided by zero  &&
 	   Set MAX if we do not know the initial frequency */
@@ -147,7 +151,7 @@ static int devfreq_mali_ondemand_func(struct devfreq *df,
 	/* Set MAX if it's busy enough */
 	if (stat.busy_time * 100 >
 	    stat.total_time * dfso_upthreshold) {
-		if (*freq < data->hispeed_freq) {
+		if (stat.current_frequency < data->hispeed_freq) {
 			*freq = data->hispeed_freq;
 			goto check_barrier;
 		}
