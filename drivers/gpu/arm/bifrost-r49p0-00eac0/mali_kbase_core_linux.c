@@ -1180,7 +1180,8 @@ static int kbase_api_mem_alias(struct kbase_context *kctx, union kbase_ioctl_mem
 	return 0;
 }
 
-static int kbase_api_mem_import(struct kbase_context *kctx, union kbase_ioctl_mem_import *import)
+static int kbase_api_mem_import_common(struct kbase_context *kctx,
+				       union kbase_ioctl_mem_import *import, u64 header_pages)
 {
 	int ret;
 	u64 flags = import->in.flags;
@@ -1190,12 +1191,31 @@ static int kbase_api_mem_import(struct kbase_context *kctx, union kbase_ioctl_me
 
 	ret = kbase_mem_import(kctx, import->in.type, u64_to_user_ptr(import->in.phandle),
 			       import->in.padding, &import->out.gpu_va, &import->out.va_pages,
-			       &flags);
+			       &flags, header_pages);
 
 	import->out.flags = flags;
 
 	return ret;
 }
+
+static int kbase_api_mem_import(struct kbase_context *kctx, union kbase_ioctl_mem_import *import)
+{
+	return kbase_api_mem_import_common(kctx, import, 0);
+}
+
+#if !MALI_USE_CSF
+static int kbase_api_mem_import_hisi(struct kbase_context *kctx,
+				     struct kbase_ioctl_mem_import_hisi *hisi)
+{
+	if (!kbase_uses_hisi_mem_flags(kctx->api_version))
+		return -ENOTTY;
+	if (hisi->header_page_number && hisi->import.in.type != BASE_MEM_IMPORT_TYPE_UMM)
+		return -EINVAL;
+
+	hisi->import.in.flags &= ~BASE_MEM_HISI_LB_POLICY_MASK;
+	return kbase_api_mem_import_common(kctx, &hisi->import, hisi->header_page_number);
+}
+#endif
 
 static int kbase_api_mem_flags_change(struct kbase_context *kctx,
 				      struct kbase_ioctl_mem_flags_change *change)
@@ -1874,6 +1894,12 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 		KBASE_HANDLE_IOCTL_INOUT(KBASE_IOCTL_MEM_IMPORT, kbase_api_mem_import,
 					 union kbase_ioctl_mem_import, kctx);
 		break;
+#if !MALI_USE_CSF
+	case KBASE_IOCTL_MEM_IMPORT_HISI:
+		KBASE_HANDLE_IOCTL_INOUT(KBASE_IOCTL_MEM_IMPORT_HISI, kbase_api_mem_import_hisi,
+					 struct kbase_ioctl_mem_import_hisi, kctx);
+		break;
+#endif
 	case KBASE_IOCTL_MEM_FLAGS_CHANGE:
 		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_MEM_FLAGS_CHANGE, kbase_api_mem_flags_change,
 				      struct kbase_ioctl_mem_flags_change, kctx);

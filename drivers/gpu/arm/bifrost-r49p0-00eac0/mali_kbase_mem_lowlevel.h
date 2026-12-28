@@ -53,6 +53,7 @@ struct tagged_addr {
 #define HUGE_PAGE (1u << 0)
 #define HUGE_HEAD (1u << 1)
 #define FROM_PARTIAL (1u << 2)
+#define HISI_SCRAMBLED_PAGE (1u << 3)
 
 #define NUM_PAGES_IN_2MB_LARGE_PAGE (SZ_2M / PAGE_SIZE)
 

@@ -378,6 +378,18 @@ union kbase_ioctl_mem_import {
 
 #define KBASE_IOCTL_MEM_IMPORT _IOWR(KBASE_IOCTL_TYPE, 22, union kbase_ioctl_mem_import)
 
+#if !MALI_USE_CSF
+/* Huawei UK 11.10 appends the length of the plain DMA-BUF header.
+ * Zero means the entire buffer uses the ordinary, unscrambled alias.
+ */
+struct kbase_ioctl_mem_import_hisi {
+	union kbase_ioctl_mem_import import;
+	__u64 header_page_number;
+};
+
+#define KBASE_IOCTL_MEM_IMPORT_HISI _IOWR(KBASE_IOCTL_TYPE, 22, struct kbase_ioctl_mem_import_hisi)
+#endif
+
 /**
  * struct kbase_ioctl_mem_flags_change - Change the flags for a memory region
  * @gpu_va: The GPU region to modify

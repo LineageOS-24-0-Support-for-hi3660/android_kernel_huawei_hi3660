@@ -1287,6 +1287,8 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 	int err;
 	size_t count = 0;
 	struct kbase_mem_phy_alloc *alloc = reg->gpu_alloc;
+	const size_t header_pages = alloc->imported.umm.header_pages;
+	const size_t buf_pages = PFN_UP(alloc->imported.umm.dma_buf->size);
 
 	WARN_ON_ONCE(alloc->type != KBASE_MEM_TYPE_IMPORTED_UMM);
 	WARN_ON_ONCE(alloc->imported.umm.sgt);
@@ -1315,8 +1317,14 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 			  "sg_dma_address(s)=%llx is not aligned to PAGE_SIZE\n",
 			  (unsigned long long)sg_dma_address(s));
 
-		for (j = 0; (j < pages) && (count < reg->nr_pages); j++, count++)
-			*pa++ = as_tagged(sg_dma_address(s) + (j << PAGE_SHIFT));
+		for (j = 0; (j < pages) && (count < buf_pages); j++, count++) {
+			/* Keep the DMA address intact. Only GPU leaf entries for
+			 * payload pages use the HiSilicon scrambled DRAM alias.
+			 */
+			int tag = header_pages && count >= header_pages ? HISI_SCRAMBLED_PAGE : 0;
+
+			*pa++ = as_tagged_tag(sg_dma_address(s) + (j << PAGE_SHIFT), tag);
+		}
 		WARN_ONCE(j < pages, "sg list from dma_buf_map_attachment > dma_buf->size=%zu\n",
 			  alloc->imported.umm.dma_buf->size);
 	}
@@ -1467,6 +1475,7 @@ static int get_umm_memory_group_id(struct kbase_context *kctx, struct dma_buf *d
  * @flags: Pointer to memory flags
  * @padding: Number of read only padding pages to be inserted at the end of the
  * GPU mapping of the dma-buf
+ * @header_pages: Unscrambled header pages, or zero for a plain import
  *
  * Return: Pointer to new kbase_va_region object of the imported dma-buf, or
  * NULL on error.
@@ -1475,7 +1484,7 @@ static int get_umm_memory_group_id(struct kbase_context *kctx, struct dma_buf *d
  * object that wraps the dma-buf.
  */
 static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, int fd, u64 *va_pages,
-						  u64 *flags, u32 padding)
+						  u64 *flags, u32 padding, u64 header_pages)
 {
 	struct kbase_va_region *reg;
 	struct dma_buf *dma_buf;
@@ -1485,29 +1494,24 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 	bool need_sync = false;
 	int group_id;
 
-	/* 64-bit address range is the max */
-	if (*va_pages > (U64_MAX / PAGE_SIZE))
-		return NULL;
-
 	dma_buf = dma_buf_get(fd);
 	if (IS_ERR_OR_NULL(dma_buf))
 		return NULL;
+
+	/* Padding is not part of the buffer and cannot extend its header. */
+	*va_pages = PFN_UP(dma_buf->size);
+	if (!*va_pages || header_pages > *va_pages ||
+	    !kbase_import_size_is_valid(kctx->kbdev, *va_pages + padding)) {
+		dma_buf_put(dma_buf);
+		return NULL;
+	}
+	*va_pages += padding;
 
 	dma_attachment = dma_buf_attach(dma_buf, kctx->kbdev->dev);
 	if (IS_ERR_OR_NULL(dma_attachment)) {
 		dma_buf_put(dma_buf);
 		return NULL;
 	}
-
-	*va_pages = (PAGE_ALIGN(dma_buf->size) >> PAGE_SHIFT) + padding;
-	if (!*va_pages) {
-		dma_buf_detach(dma_buf, dma_attachment);
-		dma_buf_put(dma_buf);
-		return NULL;
-	}
-
-	if (!kbase_import_size_is_valid(kctx->kbdev, *va_pages))
-		return NULL;
 
 	/* ignore SAME_VA */
 	*flags &= ~BASE_MEM_SAME_VA;
@@ -1580,6 +1584,7 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 	reg->gpu_alloc->imported.umm.dma_buf = dma_buf;
 	reg->gpu_alloc->imported.umm.dma_attachment = dma_attachment;
 	reg->gpu_alloc->imported.umm.current_mapping_usage_count = 0;
+	reg->gpu_alloc->imported.umm.header_pages = header_pages;
 	reg->gpu_alloc->imported.umm.need_sync = need_sync;
 	reg->gpu_alloc->imported.umm.kctx = kctx;
 	reg->extension = 0;
@@ -1975,7 +1980,8 @@ bad_flags:
 }
 
 int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
-		     void __user *phandle, u32 padding, u64 *gpu_va, u64 *va_pages, u64 *flags)
+		     void __user *phandle, u32 padding, u64 *gpu_va, u64 *va_pages, u64 *flags,
+		     u64 header_pages)
 {
 	struct kbase_va_region *reg;
 
@@ -2030,7 +2036,7 @@ int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
 		if (get_user(fd, (int __user *)phandle))
 			reg = NULL;
 		else
-			reg = kbase_mem_from_umm(kctx, fd, va_pages, flags, padding);
+			reg = kbase_mem_from_umm(kctx, fd, va_pages, flags, padding, header_pages);
 	} break;
 	case BASE_MEM_IMPORT_TYPE_USER_BUFFER: {
 		struct base_mem_import_user_buffer user_buffer;

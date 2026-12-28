@@ -81,10 +81,12 @@ int kbase_mem_query(struct kbase_context *kctx, u64 gpu_addr, u64 query, u64 *co
  * @flags:    bitmask of BASE_MEM_* flags to convey special requirements &
  *            properties for the new allocation representing the external
  *            memory.
+ * @header_pages: Unscrambled DMA-BUF header pages, or zero for a plain import
  * Return: 0 on success or error code
  */
 int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
-		     void __user *phandle, u32 padding, u64 *gpu_va, u64 *va_pages, u64 *flags);
+		     void __user *phandle, u32 padding, u64 *gpu_va, u64 *va_pages, u64 *flags,
+		     u64 header_pages);
 
 /**
  * kbase_mem_alias - Create a new allocation for GPU, aliasing one or more

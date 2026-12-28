@@ -371,6 +371,7 @@ struct kbase_mem_phy_alloc {
 			struct dma_buf *dma_buf;
 			struct dma_buf_attachment *dma_attachment;
 			unsigned int current_mapping_usage_count;
+			size_t header_pages;
 			struct sg_table *sgt;
 			bool need_sync;
 		} umm;

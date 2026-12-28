@@ -58,6 +58,14 @@
 /* Macro to convert updated PDGs to flags indicating levels skip in flush */
 #define pgd_level_to_skip_flush(dirty_pgds) (~(dirty_pgds)&0xF)
 
+/* Apply per-page attributes before splitting CPU pages into GPU pages. */
+static inline unsigned long mmu_page_flags(unsigned long flags, struct tagged_addr page)
+{
+	if (IS_ENABLED(CONFIG_MALI_MIMIR) && (page.tagged_addr & HISI_SCRAMBLED_PAGE))
+		flags |= KBASE_REG_HISI_SCRAMBLE;
+	return flags;
+}
+
 static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mmu_table *mmut,
 				     const u64 start_vpfn, struct tagged_addr *phys, size_t nr,
 				     unsigned long flags, int const group_id, u64 *dirty_pgds,
@@ -2450,6 +2458,7 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 				struct tagged_addr base_tagged_addr =
 					phys[i / GPU_PAGES_PER_CPU_PAGE];
 				phys_addr_t base_phys_address = as_phys_addr_t(base_tagged_addr);
+				unsigned long ate_flags = mmu_page_flags(flags, base_tagged_addr);
 				unsigned int j;
 
 				for (j = 0; j < GPU_PAGES_PER_CPU_PAGE; j++) {
@@ -2467,9 +2476,8 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 					 */
 					WARN_ON_ONCE((*target & 1UL) != 0);
 
-					*target = kbase_mmu_create_ate(kbdev,
-								       as_tagged(page_address),
-								       flags, cur_level, group_id);
+					*target = kbase_mmu_create_ate(kbdev, as_tagged(page_address),
+								       ate_flags, cur_level, group_id);
 				}
 
 				/* If page migration is enabled, this is the right time
@@ -3262,8 +3270,9 @@ static int kbase_mmu_update_pages_no_flush(struct kbase_device *kbdev, struct kb
 					   sizeof(u64), KBASE_MMU_OP_NONE);
 		} else {
 			for (i = 0; i < count; i += GPU_PAGES_PER_CPU_PAGE) {
-				phys_addr_t base_phys_address =
-					as_phys_addr_t(phys[i / GPU_PAGES_PER_CPU_PAGE]);
+				struct tagged_addr base = phys[i / GPU_PAGES_PER_CPU_PAGE];
+				phys_addr_t base_phys_address = as_phys_addr_t(base);
+				unsigned long ate_flags = mmu_page_flags(flags, base);
 				unsigned int j;
 
 				for (j = 0; j < GPU_PAGES_PER_CPU_PAGE; j++) {
@@ -3274,7 +3283,7 @@ static int kbase_mmu_update_pages_no_flush(struct kbase_device *kbdev, struct kb
 						pgd_page[index + i + j], MIDGARD_MMU_BOTTOMLEVEL));
 #endif
 					pgd_page[index + i + j] = kbase_mmu_create_ate(
-						kbdev, as_tagged(page_address), flags,
+						kbdev, as_tagged(page_address), ate_flags,
 						MIDGARD_MMU_BOTTOMLEVEL, group_id);
 				}
 			}
