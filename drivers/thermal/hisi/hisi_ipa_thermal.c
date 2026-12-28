@@ -513,23 +513,6 @@ bool is_spm_mode_enabled(void)
 
 EXPORT_SYMBOL(is_spm_mode_enabled);
 
-int ipa_get_actor_id(const char *name)
-{
-	int ret = -ENODEV;
-	u32 id = 0;
-
-	for (id = 0; id < g_ipa_sensor_num; id++) {
-		if (!strncmp(name, ipa_actor_name[id], strlen(name))) {
-			ret = id;
-			return ret;
-		}
-	}
-
-	return ret;
-
-}
-EXPORT_SYMBOL_GPL(ipa_get_actor_id);
-
 unsigned int get_powerhal_profile(int actor)
 {
 	int cur_policy = -1;
@@ -568,6 +551,20 @@ unsigned int get_minfreq_profile(int actor)
 }
 EXPORT_SYMBOL(get_minfreq_profile);
 #endif
+
+/* Devfreq cooling also looks up the GPU actor on systems without SPM. */
+int ipa_get_actor_id(const char *name)
+{
+	u32 id;
+
+	/* The sensor count has a default value even if DT parsing failed. */
+	for (id = 0; id < g_ipa_sensor_num; id++) {
+		if (ipa_actor_name[id] && !strncmp(name, ipa_actor_name[id], strlen(name)))
+			return id;
+	}
+	return -ENODEV;
+}
+EXPORT_SYMBOL_GPL(ipa_get_actor_id);
 
 int get_soc_temp(void)
 {
@@ -937,6 +934,8 @@ int of_parse_ipa_sensor_index_table(void)
 {
 	int ret, i;
 	struct device_node *np;
+	const char *names[CAPACITY_OF_ARRAY];
+	u32 clusters, sensors;
 
 	np = of_find_node_by_name(NULL, "ipa_sensors_info");
 	if (!np) {
@@ -944,21 +943,26 @@ int of_parse_ipa_sensor_index_table(void)
 		return -ENODEV;
 	}
 
-	ret = of_property_read_u32(np, "hisilicon,cluster_num", &g_cluster_num);
+	ret = of_property_read_u32(np, "hisilicon,cluster_num", &clusters);
 	if (ret) {
 		pr_err("%s cluster_num read err\n", __func__);
 		goto node_put;
 	}
 
-	ret = of_property_read_u32(np, "hisilicon,ipa_sensor_num", &g_ipa_sensor_num);
+	ret = of_property_read_u32(np, "hisilicon,ipa_sensor_num", &sensors);
 	if (ret) {
 		pr_err("%s ipa_sensor_num read err\n", __func__);
 		goto node_put;
 	}
 
-	for (i = 0; i < (int)g_ipa_sensor_num; i++) {
-		ret =  of_property_read_string_index(np, "hisilicon,ipa_actor_name",
-			i, &ipa_actor_name[i]);
+	if (clusters > ARRAY_SIZE(ipa_cpufreq_table_index) || sensors > ARRAY_SIZE(names)) {
+		ret = -EINVAL;
+		goto node_put;
+	}
+
+	for (i = 0; i < sensors; i++) {
+		ret = of_property_read_string_index(np, "hisilicon,ipa_actor_name",
+			i, &names[i]);
 		if (ret) {
 			pr_err("%s ipa_actor_name [%d] read err\n",
 				__func__, i);
@@ -967,21 +971,23 @@ int of_parse_ipa_sensor_index_table(void)
 	}
 
 	ret = of_property_read_u32_array(np, "hisilicon,ipa_actor_index",
-		ipa_actor_index, g_ipa_sensor_num);
+		ipa_actor_index, sensors);
 	if (ret) {
 		pr_err("%s ipa_actor_index read err\n", __func__);
 		goto node_put;
 	}
 
 	ret = of_property_read_u32_array(np, "hisilicon,ipa_cpufreq_table_index",
-		ipa_cpufreq_table_index, g_cluster_num);
+		ipa_cpufreq_table_index, clusters);
 	if (ret) {
 		pr_err("%s ipa_cpufreq_table_index read err\n", __func__);
 		goto node_put;
 	}
 
-	of_node_put(np);
-	return 0;
+	/* A partial table means the thermal core will unregister its class. */
+	g_cluster_num = clusters;
+	g_ipa_sensor_num = sensors;
+	memcpy(ipa_actor_name, names, sensors * sizeof(*names));
 node_put:
 	of_node_put(np);
 	return ret;
