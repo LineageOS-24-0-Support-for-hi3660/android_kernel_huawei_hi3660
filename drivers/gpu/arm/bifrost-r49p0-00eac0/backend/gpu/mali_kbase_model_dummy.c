@@ -166,6 +166,20 @@ static const struct control_reg_values_t all_control_reg_values[] = {
 		.stack_present = DUMMY_IMPLEMENTATION_STACK_PRESENT,
 	},
 	{
+		/* Kirin 960: G71 MP8, r0p0 status 2. */
+		.name = "tMIx_r0p0",
+		.gpu_id = GPU_ID2_MAKE(6, 0, 10, 0, 0, 0, 2),
+		.as_present = 0xFF,
+		.thread_max_threads = 0x180,
+		.thread_max_workgroup_size = 0x180,
+		.thread_max_barrier_size = 0x180,
+		.thread_features = THREAD_FEATURES_PARTIAL(0x6000, 4, 10),
+		.tiler_features = 0x809,
+		.mmu_features = 0x2830,
+		.shader_present = 0xFF,
+		.stack_present = DUMMY_IMPLEMENTATION_STACK_PRESENT,
+	},
+	{
 		.name = "tHEx",
 		.gpu_id = GPU_ID2_MAKE(6, 2, 0, 1, 0, 3, 0),
 		.as_present = 0xFF,
