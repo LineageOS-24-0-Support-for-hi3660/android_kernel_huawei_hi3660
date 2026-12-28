@@ -14,11 +14,13 @@ struct hisi_gpu {
 	bool secure_master;
 	struct devfreq_dev_profile profile;
 	struct devfreq *devfreq;
+	struct thermal_cooling_device *cooling;
 	struct hisi_devfreq_data data;
 	struct kbasep_pm_metrics last;
 	int ipa_actor;
 };
 
+int hisi_gpu_cooling_init(struct kbase_device *kbdev);
 void hisi_gpu_devfreq_init(struct kbase_device *kbdev);
 void hisi_gpu_devfreq_term(struct kbase_device *kbdev);
 void hisi_gpu_devfreq_suspend(struct kbase_device *kbdev);

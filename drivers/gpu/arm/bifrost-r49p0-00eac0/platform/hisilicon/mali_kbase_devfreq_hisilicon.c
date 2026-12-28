@@ -2,6 +2,7 @@
 /* Kirin 960 G3D clock voting and Job Manager load sampling. */
 
 #include <linux/clk.h>
+#include <linux/devfreq_cooling.h>
 #include <linux/pm_opp.h>
 #include <linux/pm_runtime.h>
 #include <linux/thermal.h>
@@ -183,6 +184,12 @@ void hisi_gpu_devfreq_init(struct kbase_device *kbdev)
 	gpu->devfreq = df;
 	hisi_get_status(dev, &df->last_status);
 	mutex_unlock(&df->lock);
+
+	/* Don't start scaling without a way for IPA to throttle the GPU. */
+	if (hisi_gpu_cooling_init(kbdev)) {
+		devfreq_remove_device(df);
+		gpu->devfreq = NULL;
+	}
 }
 
 void hisi_gpu_devfreq_term(struct kbase_device *kbdev)
@@ -195,6 +202,8 @@ void hisi_gpu_devfreq_term(struct kbase_device *kbdev)
 	pm_runtime_get_noresume(kbdev->dev);
 	pm_runtime_barrier(kbdev->dev);
 	hisi_gpu_devfreq_suspend(kbdev);
+	devfreq_cooling_unregister(gpu->cooling);
+	gpu->cooling = NULL;
 	devfreq_remove_device(gpu->devfreq);
 	gpu->devfreq = NULL;
 	pm_runtime_put_noidle(kbdev->dev);
