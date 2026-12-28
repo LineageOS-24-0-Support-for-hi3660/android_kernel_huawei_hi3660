@@ -12,5 +12,6 @@ extern struct kbase_clk_rate_trace_op_conf clk_rate_trace_ops;
 #define PLATFORM_PROTECTED_CALLBACKS (&hisi_protected_ops)
 #define CLK_RATE_TRACE_OPS (&clk_rate_trace_ops)
 #define AUTO_SUSPEND_DELAY 30
+#define DEFAULT_PM_DVFS_PERIOD 20
 
 #endif

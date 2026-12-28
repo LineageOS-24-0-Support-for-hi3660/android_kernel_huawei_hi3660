@@ -151,8 +151,10 @@ static int hisi_runtime_on(struct kbase_device *kbdev)
 	struct hisi_gpu *gpu = kbdev->platform_context;
 	int err;
 
-	if (gpu->powered)
+	if (gpu->powered) {
+		hisi_gpu_devfreq_resume(kbdev);
 		return 0;
+	}
 	err = regulator_enable(kbdev->regulators[0]);
 	if (err)
 		return err;
@@ -161,6 +163,7 @@ static int hisi_runtime_on(struct kbase_device *kbdev)
 #endif
 	gpu->powered = true;
 	gpu->state_lost = true;
+	hisi_gpu_devfreq_resume(kbdev);
 	return 0;
 }
 
@@ -170,6 +173,7 @@ static void hisi_runtime_off(struct kbase_device *kbdev)
 
 	if (!gpu->powered)
 		return;
+	hisi_gpu_devfreq_suspend(kbdev);
 	if (regulator_disable(kbdev->regulators[0])) {
 		dev_err(kbdev->dev, "Failed to disable the GPU regulator\n");
 		return;

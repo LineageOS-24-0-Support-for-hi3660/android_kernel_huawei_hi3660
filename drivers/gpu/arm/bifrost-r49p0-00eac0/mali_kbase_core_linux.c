@@ -25,6 +25,9 @@
 #include <mali_kbase_gator.h>
 #include <mali_kbase_reg_track.h>
 #include <mali_kbase_mem_linux.h>
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+#include <mali_kbase_hisilicon.h>
+#endif
 #ifdef CONFIG_MALI_DEVFREQ
 #include <linux/devfreq.h>
 #include <backend/gpu/mali_kbase_devfreq.h>
@@ -5792,7 +5795,9 @@ static int kbase_platform_device_remove(struct platform_device *pdev)
 
 void kbase_backend_devfreq_term(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_DEVFREQ
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+	hisi_gpu_devfreq_term(kbdev);
+#elif defined(CONFIG_MALI_DEVFREQ)
 	if (kbdev->devfreq)
 		kbase_devfreq_term(kbdev);
 #endif
@@ -5800,7 +5805,9 @@ void kbase_backend_devfreq_term(struct kbase_device *kbdev)
 
 int kbase_backend_devfreq_init(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_DEVFREQ
+#ifdef CONFIG_MALI_PLATFORM_HISILICON
+	hisi_gpu_devfreq_init(kbdev);
+#elif defined(CONFIG_MALI_DEVFREQ)
 	/* Devfreq uses hardware counters, so must be initialized after it. */
 	int err = kbase_devfreq_init(kbdev);
 
