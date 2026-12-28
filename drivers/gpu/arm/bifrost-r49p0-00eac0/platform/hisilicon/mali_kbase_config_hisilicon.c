@@ -2,6 +2,7 @@
 /* Kirin 960 (HI3660) integration for the Bifrost Job Manager. */
 
 #include <linux/clk.h>
+#include <linux/hisi/hisi_drmdriver.h>
 #include <linux/io.h>
 #include <linux/pm_opp.h>
 #include <linux/pm_runtime.h>
@@ -9,21 +10,15 @@
 
 #include <mali_kbase.h>
 #include <mali_kbase_config.h>
+#include <mali_kbase_hwaccess_pm.h>
 #include <hw_access/mali_kbase_hw_access.h>
 #include "mali_kbase_config_platform.h"
+#include "mali_kbase_hisilicon.h"
 
 #define HI3660_PMCTRL 0xfff31000
 #define G3DHPMBYPASS 0x264
 #define G3DAUTOCLKDIVBYPASS 0x268
 #define VS_CTRL_2 0x46c
-
-struct hisi_gpu {
-	void __iomem *pmctrl;
-	bool powered;
-	bool state_lost;
-	bool suspended;
-	bool opp_table;
-};
 
 static struct kbase_platform_config hisi_config;
 
@@ -71,10 +66,54 @@ static int hisi_platform_init(struct kbase_device *kbdev)
 	return 0;
 }
 
+static void hisi_set_secure_master(struct hisi_gpu *gpu, bool secure)
+{
+	if (gpu->secure_master == secure)
+		return;
+	if (IS_ENABLED(CONFIG_MALI_REAL_HW))
+		configure_master_security(secure, MASTER_G3D_ID);
+	gpu->secure_master = secure;
+}
+
+static int hisi_protected_enable(struct protected_mode_device *pdev)
+{
+	struct kbase_device *kbdev = pdev->data;
+	int err;
+
+	lockdep_assert_held(&kbdev->hwaccess_lock);
+	if (IS_ENABLED(CONFIG_MALI_REAL_HW) && !IS_ENABLED(CONFIG_DRMDRIVER))
+		return -EOPNOTSUPP;
+
+	err = kbase_pm_protected_mode_enable(kbdev);
+	if (!err)
+		hisi_set_secure_master(kbdev->platform_context, true);
+	return err;
+}
+
+static int hisi_protected_disable(struct protected_mode_device *pdev)
+{
+	struct kbase_device *kbdev = pdev->data;
+	unsigned long flags;
+
+	/* JM clears protected_mode before calling the reset path. Keep the
+	 * G3D master's state separately and switch it back before reset.
+	 */
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
+	hisi_set_secure_master(kbdev->platform_context, false);
+	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+	return kbase_pm_protected_mode_disable(kbdev);
+}
+
+const struct protected_mode_ops hisi_protected_ops = {
+	.protected_mode_enable = hisi_protected_enable,
+	.protected_mode_disable = hisi_protected_disable,
+};
+
 static void hisi_platform_term(struct kbase_device *kbdev)
 {
 	struct hisi_gpu *gpu = kbdev->platform_context;
 
+	hisi_set_secure_master(gpu, false);
 	if (gpu->opp_table)
 		dev_pm_opp_of_remove_table(kbdev->dev);
 	kbdev->platform_context = NULL;
