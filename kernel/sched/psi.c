@@ -534,8 +534,8 @@ static u64 update_triggers(struct psi_group *group, u64 now)
 		if (growth < t->threshold)
 			continue;
 
-		/* Limit event signaling to once per window */
-		if (now < t->last_event_time + t->win.size)
+		/* Only rate-limit after the first event. */
+		if (t->last_event_time && now - t->last_event_time < t->win.size)
 			continue;
 
 		/* Generate an event */
