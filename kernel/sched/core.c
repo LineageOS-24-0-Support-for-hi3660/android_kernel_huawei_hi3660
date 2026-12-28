@@ -76,6 +76,7 @@
 #include <linux/objtool.h>
 #include <linux/prefetch.h>
 #include <linux/sched/loadavg.h>
+#include <linux/cgroup-defs.h>
 
 #include <asm/switch_to.h>
 #include <asm/tlb.h>
@@ -2990,6 +2991,17 @@ void sched_exit(struct task_struct *p)
 
 	task_rq_unlock(rq, p, &flags);
 #endif
+}
+
+void threadgroup_change_begin(struct task_struct *tsk)
+{
+	might_sleep();
+	cgroup_threadgroup_change_begin(tsk);
+}
+
+void threadgroup_change_end(struct task_struct *tsk)
+{
+	cgroup_threadgroup_change_end(tsk);
 }
 
 /*
