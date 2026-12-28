@@ -211,14 +211,14 @@ static int devfreq_cooling_set_cur_state(struct thermal_cooling_device *cdev,
 	g_ipa_freq_limit[gpu_id] = freq;
 	trace_IPA_actor_gpu_cooling(freq/1000, state);
 
-	if (df->max_freq != freq) {
-		/*NOTE use devfreq_qos_set_max,because gpufreq not support VOTE */
-		mutex_lock(&df->lock);
-		ret = update_devfreq(df);
-		mutex_unlock(&df->lock);
-		if (ret)
-			dev_dbg(dev, "update devfreq fail %d\n", ret);
-	}
+	/* The userspace ceiling is independent of the IPA limit. Even when
+	 * they match, the clock may still be at a lower cooling state.
+	 */
+	mutex_lock(&df->lock);
+	ret = update_devfreq(df);
+	mutex_unlock(&df->lock);
+	if (ret)
+		dev_dbg(dev, "update devfreq fail %d\n", ret);
 #else
 	if (state >= dfc->freq_table_size)
 		return -EINVAL;
