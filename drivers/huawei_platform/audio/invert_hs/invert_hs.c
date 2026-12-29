@@ -49,6 +49,8 @@ struct invert_hs_data {
 	struct delayed_work anc_hs_invert_ctl_delay_work;
 };
 
+/* Serialize the singleton control interface with probe and teardown. */
+static DEFINE_MUTEX(invert_hs_control_lock);
 static struct invert_hs_data *pdata;
 
 /*lint -save -e* */
@@ -92,8 +94,10 @@ static void anc_hs_invert_ctl_work(struct work_struct* work)
 /*lint -save -e* */
 int invert_hs_control(int connect)
 {
+	mutex_lock(&invert_hs_control_lock);
 	/* invert_hs driver not be probed, just return */
 	if (pdata == NULL) {
+		mutex_unlock(&invert_hs_control_lock);
 		return -ENODEV;
 	}
 
@@ -101,8 +105,7 @@ int invert_hs_control(int connect)
 
 	switch(connect) {
 		case INVERT_HS_MIC_GND_DISCONNECT:
-			cancel_delayed_work(&pdata->anc_hs_invert_ctl_delay_work);
-			flush_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
+			cancel_delayed_work_sync(&pdata->anc_hs_invert_ctl_delay_work);
 
 			wake_lock(&pdata->wake_lock);
 			mutex_lock(&pdata->invert_hs_lock);
@@ -125,6 +128,7 @@ int invert_hs_control(int connect)
 			break;
 	}
 
+	mutex_unlock(&invert_hs_control_lock);
 	return 0;
 }
 /*lint -restore*/
@@ -154,7 +158,7 @@ static void load_invert_hs_config(struct device_node *node)
 }
 
 /*lint -save -e* */
-static int invert_hs_probe(struct platform_device *pdev)
+static int invert_hs_probe_locked(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *node =  dev->of_node;
@@ -185,23 +189,28 @@ static int invert_hs_probe(struct platform_device *pdev)
 	hwlog_info("invert_hs:node name is %s\n", node->name);
 	if (IS_ERR(p)) {
 		hwlog_err("could not get pinctrl dev.\n");
-		ret = -1;
+		ret = PTR_ERR(p);
 		goto err_invert_ctl_delay_wq;
 	}
 	pinctrl_def = pinctrl_lookup_state(p, "default");
-	if (IS_ERR(pinctrl_def))
+	if (IS_ERR(pinctrl_def)) {
 		hwlog_err("could not get defstate.\n");
+		ret = PTR_ERR(pinctrl_def);
+		goto err_invert_ctl_delay_wq;
+	}
 
 	ret = pinctrl_select_state(p, pinctrl_def);
-	if (ret)
+	if (ret) {
 		hwlog_err("could not set pins to default state.\n");
+		goto err_invert_ctl_delay_wq;
+	}
 
 	/* get mic->gnd control gpio */
 	pdata->gpio_mic_gnd =  of_get_named_gpio(node, "gpios", 0);
 	if (pdata->gpio_mic_gnd < 0) {
 		hwlog_err("gpio_mic_gnd is unvalid!\n");
 		/*lint -save -e* */
-		ret = -ENOENT;
+		ret = pdata->gpio_mic_gnd;
 		/*lint -restore*/
 		goto err_invert_ctl_delay_wq;
 	}
@@ -211,16 +220,18 @@ static int invert_hs_probe(struct platform_device *pdev)
 		/*lint -save -e* */
 		ret = -ENOENT;
 		/*lint -restore*/
-		goto gpio_mic_gnd_err;
+		goto err_invert_ctl_delay_wq;
 	}
 
 	/* applay for mic->gnd gpio */
 	ret = gpio_request(pdata->gpio_mic_gnd, "gpio_mic_gnd");
 	if (ret) {
 		hwlog_err("error request GPIO for mic_gnd fail %d\n", ret);
-		goto gpio_mic_gnd_err;
+		goto err_invert_ctl_delay_wq;
 	}
-	gpio_direction_output(pdata->gpio_mic_gnd, INVERT_HS_MIC_GND_CONNECT);
+	ret = gpio_direction_output(pdata->gpio_mic_gnd, INVERT_HS_MIC_GND_CONNECT);
+	if (ret)
+		goto gpio_mic_gnd_err;
 
 	/* load dts config for board difference */
 	load_invert_hs_config(node);
@@ -233,13 +244,10 @@ static int invert_hs_probe(struct platform_device *pdev)
 gpio_mic_gnd_err:
 	gpio_free(pdata->gpio_mic_gnd);
 err_invert_ctl_delay_wq:
-	if (pdata->anc_hs_invert_ctl_delay_wq) {
-		cancel_delayed_work(&pdata->anc_hs_invert_ctl_delay_work);
-		flush_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
-		destroy_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
-	}
+	cancel_delayed_work_sync(&pdata->anc_hs_invert_ctl_delay_work);
+	destroy_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
 err_out:
-	kfree(pdata);
+	wake_lock_destroy(&pdata->wake_lock);
 	pdata = NULL;
 
 	return ret;
@@ -247,19 +255,25 @@ err_out:
 }
 /*lint -restore*/
 
+static int invert_hs_probe(struct platform_device *pdev)
+{
+	int ret;
+
+	mutex_lock(&invert_hs_control_lock);
+	ret = pdata ? -EBUSY : invert_hs_probe_locked(pdev);
+	mutex_unlock(&invert_hs_control_lock);
+	return ret;
+}
+
 static int invert_hs_remove(struct platform_device *pdev)
 {
-	if (pdata == NULL) {
-		return 0;
-	}
-
-	if (pdata->anc_hs_invert_ctl_delay_wq) {
-		cancel_delayed_work(&pdata->anc_hs_invert_ctl_delay_work);
-		flush_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
-		destroy_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
-	}
-
+	mutex_lock(&invert_hs_control_lock);
+	cancel_delayed_work_sync(&pdata->anc_hs_invert_ctl_delay_work);
+	destroy_workqueue(pdata->anc_hs_invert_ctl_delay_wq);
 	gpio_free(pdata->gpio_mic_gnd);
+	wake_lock_destroy(&pdata->wake_lock);
+	pdata = NULL;
+	mutex_unlock(&invert_hs_control_lock);
 
 	return 0;
 }
