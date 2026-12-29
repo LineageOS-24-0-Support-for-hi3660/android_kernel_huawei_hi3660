@@ -591,7 +591,7 @@ CONFIG_RANDOMIZE_BASE=y
 #
 # Boot options
 #
-CONFIG_CMDLINE="androidboot.android_dt_dir=/disabledtfstab androidboot.boot_devices=ff3b0000.ufs,hi_mci.0 slub_debug=F,kmalloc-512"
+CONFIG_CMDLINE="androidboot.android_dt_dir=/disabledtfstab androidboot.boot_devices=ff3b0000.ufs,hi_mci.0"
 # CONFIG_CMDLINE_FROM_BOOTLOADER is not set
 CONFIG_CMDLINE_EXTEND=y
 # CONFIG_CMDLINE_FORCE is not set
