@@ -1,4 +1,4 @@
 [submodule "KernelSU-Next"]
 	path = KernelSU-Next
-	url = https://github.com/KernelSU-Next/KernelSU-Next
+	url = https://github.com/LineageOS-24-0-Support-for-hi3660/KernelSU-Next.git
 	branch = legacy
